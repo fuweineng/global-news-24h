@@ -62,14 +62,40 @@ def fetch_one_call(cities: list[tuple]) -> list[dict]:
            "&daily=weather_code,temperature_2m_max,temperature_2m_min,"
            "precipitation_probability_max,precipitation_hours,precipitation_sum,"
            "uv_index_max,relative_humidity_2m_mean,cloud_cover_mean,sunrise,sunset"
-           "&hourly=precipitation_probability"
+           "&hourly=precipitation_probability,cloud_cover"
            f"&timezone=Asia%2FShanghai&forecast_days={DAYS}")
     data = http_json(url)
     # 多坐标时返回 list，单坐标返回 dict
     return data if isinstance(data, list) else [data]
 
 
-def _day_row(daily: dict, hourly: dict, idx: int, nxt_code: int | None) -> dict:
+def day_cloud(hourly: dict, date: str, h0: int = 7, h1: int = 18) -> float | None:
+    """日间（07–18 时）平均云量 %。
+
+    Open-Meteo 的 daily weather_code 是「当天最恶劣的一小时」，深夜一小段阴云
+    就能把整日判成阴天 —— 2026-11-29 广州：00 时云量 85% → daily code=3「阴天」，
+    而日间云量 0–2%、日照 10.5 小时，太阳好晒。所以天色要用日间云量判，不用 daily code。
+    """
+    vals = []
+    for t, c in zip(hourly.get("time") or [], hourly.get("cloud_cover") or []):
+        if t.startswith(date) and h0 <= int(t[11:13]) <= h1 and c is not None:
+            vals.append(float(c))
+    return sum(vals) / len(vals) if vals else None
+
+
+def sky_from_cloud(cloud: float) -> str:
+    """按日间云量给 WMO 口径的天色词（供 refine_weather_text 细化）。"""
+    if cloud <= 20:
+        return "晴"
+    if cloud <= 45:
+        return "大致天晴"
+    if cloud <= 70:
+        return "多云"
+    return "阴"
+
+
+def _day_row(daily: dict, hourly: dict, idx: int, nxt_code: int | None,
+             cloud_day: float | None = None) -> dict:
     date = daily["time"][idx]
     code = int(daily["weather_code"][idx])
     t_min = round(float(daily["temperature_2m_min"][idx]))
@@ -86,11 +112,16 @@ def _day_row(daily: dict, hourly: dict, idx: int, nxt_code: int | None) -> dict:
 
     rain_am, rain_pm = window_prob(7, 9), window_prob(17, 19)
     hum_day = int(float((daily.get("relative_humidity_2m_mean") or [0])[idx] or 0))
+    cloud_mean = round(float((daily.get("cloud_cover_mean") or [0])[idx] or 0))
     base = WMO.get(code, "多云")
     # 每日 code 取「当天最恶劣的一小时」：会出现「毛毛雨 / 概率 0%」，画面与旁白打架。
-    # 概率（含早晚通勤窗）都不到 20% 就不算雨天，回落到次日的非雨描述。
-    if code in RAIN_CODES and max(rain_prob, rain_am, rain_pm) < 20:
-        base = WMO.get(nxt_code or code, "多云") if (nxt_code or 0) not in RAIN_CODES else "多云"
+    # 概率（含早晚通勤窗）都不到 20% 就不算雨天 → 改用日间云量定天色。
+    if code in RAIN_CODES and max(rain_prob, rain_am, rain_pm) >= 20:
+        base = WMO.get(code, "多云")
+    elif code in (45, 48):      # 雾/雾凇照报，不拿云量顶掉
+        base = WMO.get(code, "多云")
+    else:
+        base = sky_from_cloud(cloud_day if cloud_day is not None else cloud_mean)
     return {
         "date": date,
         "code": code,
@@ -99,7 +130,8 @@ def _day_row(daily: dict, hourly: dict, idx: int, nxt_code: int | None) -> dict:
         "rain_prob": rain_prob, "rain_am": rain_am, "rain_pm": rain_pm,
         "rain_hours": round(float((daily.get("precipitation_hours") or [0])[idx] or 0)),
         "rain_mm": round(float((daily.get("precipitation_sum") or [0])[idx] or 0), 1),
-        "cloud": round(float((daily.get("cloud_cover_mean") or [0])[idx] or 0)),
+        "cloud": cloud_mean,
+        "cloud_day": round(cloud_day) if cloud_day is not None else None,
         "humidity_day": hum_day,
         "uv": round(float((daily.get("uv_index_max") or [0])[idx] or 0), 1),
         "sunrise": (daily["sunrise"][idx] or "")[11:16],
@@ -111,7 +143,8 @@ def build_city(meta: tuple, resp: dict) -> dict:
     key, name, lat, lon = meta
     cur, daily, hourly = resp["current"], resp["daily"], resp["hourly"]
     codes = [int(c) for c in daily["weather_code"]]
-    days = [_day_row(daily, hourly, i, codes[i + 1] if i + 1 < len(codes) else None)
+    days = [_day_row(daily, hourly, i, codes[i + 1] if i + 1 < len(codes) else None,
+                     day_cloud(hourly, daily["time"][i]))
             for i in range(len(daily["time"]))]
     today = days[0]
     cur_code = int(cur["weather_code"])
