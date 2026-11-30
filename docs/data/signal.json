@@ -1,12 +1,12 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-12-01T05:20:34+08:00",
- "as_of": "2026-12-01T05:20:34+08:00",
+ "generated_at": "2026-12-01T06:21:02+08:00",
+ "as_of": "2026-12-01T06:21:02+08:00",
  "counts": {
   "act": 31,
-  "watch": 81,
-  "read": 257,
-  "sideline": 867
+  "watch": 80,
+  "read": 255,
+  "sideline": 870
  },
  "overview": "",
  "sections": [
@@ -14,29 +14,29 @@
    "key": "security",
    "name": "🔐 安全漏洞",
    "sub": "内核 / 发行版 / 容器 / 你的栈",
-   "total": 67,
+   "total": 70,
    "items": [
     {
-     "id": "sig-4a9a8b1b8456b522",
+     "id": "sig-2df8f5c664b2f122",
      "category": "security",
      "kind": "signal",
      "tier": "act",
-     "score": 236.2,
-     "title": "CVE-2026-138117 HyperSpy from 1.2.0 before 2.6.0 contains a code execution vulnerability that allows attackers to run Python code by embedding malicious expression strings eval",
-     "summary": "HyperSpy from 1.2.0 before 2.6.0 contains a code execution vulnerability that allows attackers to run Python code by embedding malicious expression strings evaluated with sympy.sympify(). Attackers can craft .hspy or .zspy files with malicious axis, Expression component, or twin function expressions",
-     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138117",
+     "score": 619.8,
+     "title": "CVE-2026-138445 Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix f",
+     "summary": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Attackers can send crafted filters to /api/reports/ endpoints, which getFilterQuery concatenates unquote",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138445",
      "source_name": "NVD 严重/高危",
      "source_id": "nvd-critical",
-     "published_at": "2026-11-28T02:17:33+08:00",
-     "age_h": 75.0,
-     "cvss": 7.8,
+     "published_at": "2026-11-29T23:17:01+08:00",
+     "age_h": 31.1,
+     "cvss": 9.9,
      "in_the_wild": false,
      "flags": [
-      "cvss7.8",
-      "stack:py",
+      "cvss9.9",
+      "stack:data",
       "core"
      ],
-     "why": "命中你嘅栈：py；核心包；CVSS 7.8",
+     "why": "命中你嘅栈：data；核心包；CVSS 9.9",
      "action": "先查受影响版本，再决定即刻打补丁",
      "region": {
       "level": "global",
@@ -46,13 +46,53 @@
      "sources": [
       {
        "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/920",
+       "url": "https://seclists.org/oss-sec/2026/q4/945",
+       "published_at": "2026-12-01T06:20:03+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/931",
+       "published_at": "2026-12-01T00:20:03+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/938",
+       "published_at": "2026-12-01T00:20:03+08:00"
+      },
+      {
+       "name": "Linux 内核 CVE 公告",
+       "url": "https://lore.kernel.org/linux-cve-announce/2026113000-CVE-2026-139576-1d31@gregkh/",
+       "published_at": "2026-11-30T22:19:17+08:00"
+      },
+      {
+       "name": "Linux 内核 CVE 公告",
+       "url": "https://lore.kernel.org/linux-cve-announce/2026113000-CVE-2026-139575-96da@gregkh/",
+       "published_at": "2026-11-30T22:19:14+08:00"
+      },
+      {
+       "name": "Linux 内核 CVE 公告",
+       "url": "https://lore.kernel.org/linux-cve-announce/2026113059-CVE-2026-139571-e193@gregkh/",
+       "published_at": "2026-11-30T22:19:01+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/924",
+       "published_at": "2026-11-30T09:20:04+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/923",
+       "published_at": "2026-11-30T09:20:04+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/922",
        "published_at": "2026-11-30T08:20:02+08:00"
       },
       {
        "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/916",
-       "published_at": "2026-11-30T07:20:01+08:00"
+       "url": "https://seclists.org/oss-sec/2026/q4/920",
+       "published_at": "2026-11-30T08:20:02+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -61,17 +101,22 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120359",
-       "published_at": "2026-11-30T01:17:03+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138355",
+       "published_at": "2026-11-30T01:17:04+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120361",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120359",
        "published_at": "2026-11-30T01:17:03+08:00"
       },
       {
        "name": "oss-security 邮件列表",
        "url": "https://seclists.org/oss-sec/2026/q4/903",
+       "published_at": "2026-11-30T00:20:04+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/902",
        "published_at": "2026-11-30T00:20:04+08:00"
       },
       {
@@ -111,12 +156,22 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138546",
+       "published_at": "2026-11-30T00:18:00+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124303",
        "published_at": "2026-11-30T00:17:59+08:00"
       },
       {
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124304",
+       "published_at": "2026-11-30T00:17:59+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124305",
        "published_at": "2026-11-30T00:17:59+08:00"
       },
       {
@@ -131,7 +186,22 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124294",
+       "published_at": "2026-11-30T00:17:58+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124295",
+       "published_at": "2026-11-30T00:17:58+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124296",
+       "published_at": "2026-11-30T00:17:58+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124297",
        "published_at": "2026-11-30T00:17:58+08:00"
       },
       {
@@ -146,6 +216,11 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124300",
+       "published_at": "2026-11-30T00:17:58+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124301",
        "published_at": "2026-11-30T00:17:58+08:00"
       },
@@ -153,6 +228,11 @@
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124302",
        "published_at": "2026-11-30T00:17:58+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124290",
+       "published_at": "2026-11-30T00:17:57+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -176,6 +256,26 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138445",
+       "published_at": "2026-11-29T23:17:01+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138257",
+       "published_at": "2026-11-29T23:17:00+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138258",
+       "published_at": "2026-11-29T23:17:00+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138259",
+       "published_at": "2026-11-29T23:17:00+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130488",
        "published_at": "2026-11-29T22:18:15+08:00"
       },
@@ -183,6 +283,16 @@
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138406",
        "published_at": "2026-11-29T19:17:02+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138374",
+       "published_at": "2026-11-29T14:17:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138225",
+       "published_at": "2026-11-29T13:17:05+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -201,33 +311,88 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138294",
+       "published_at": "2026-11-28T17:16:44+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112232",
+       "published_at": "2026-11-28T06:16:42+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112233",
+       "published_at": "2026-11-28T06:16:42+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112234",
+       "published_at": "2026-11-28T06:16:42+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112235",
+       "published_at": "2026-11-28T06:16:42+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112231",
+       "published_at": "2026-11-28T06:16:40+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138162",
+       "published_at": "2026-11-28T03:17:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138163",
        "published_at": "2026-11-28T03:17:08+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138154",
-       "published_at": "2026-11-28T03:17:06+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138160",
+       "published_at": "2026-11-28T03:17:07+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138117",
-       "published_at": "2026-11-28T02:17:33+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137941",
+       "published_at": "2026-11-27T21:17:14+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138118",
-       "published_at": "2026-11-28T02:17:33+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138034",
+       "published_at": "2026-11-27T20:18:19+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137978",
-       "published_at": "2026-11-27T16:18:10+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138027",
+       "published_at": "2026-11-27T20:18:18+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137952",
-       "published_at": "2026-11-27T16:18:07+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138028",
+       "published_at": "2026-11-27T20:18:18+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136113",
+       "published_at": "2026-11-27T19:16:59+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137964",
+       "published_at": "2026-11-27T16:18:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137959",
+       "published_at": "2026-11-27T16:18:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137963",
+       "published_at": "2026-11-27T16:18:08+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -236,13 +401,23 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137957",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137954",
        "published_at": "2026-11-27T16:18:07+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80500",
-       "published_at": "2026-11-27T14:17:06+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85252",
+       "published_at": "2026-11-27T15:17:41+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110739",
+       "published_at": "2026-11-27T15:17:33+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85258",
+       "published_at": "2026-11-27T14:17:07+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -251,8 +426,23 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135930",
-       "published_at": "2026-11-27T13:17:23+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137938",
+       "published_at": "2026-11-27T14:17:04+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135009",
+       "published_at": "2026-11-27T14:17:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106169",
+       "published_at": "2026-11-27T13:17:21+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80477",
+       "published_at": "2026-11-27T10:17:30+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -261,13 +451,38 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80453",
-       "published_at": "2026-11-27T09:17:04+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133941",
+       "published_at": "2026-11-27T09:17:02+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133938",
-       "published_at": "2026-11-27T09:17:01+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77682",
+       "published_at": "2026-11-27T07:17:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137721",
+       "published_at": "2026-11-27T06:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137723",
+       "published_at": "2026-11-27T06:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137724",
+       "published_at": "2026-11-27T06:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137738",
+       "published_at": "2026-11-27T06:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124802",
+       "published_at": "2026-11-27T06:17:08+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -276,23 +491,58 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115288",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136995",
+       "published_at": "2026-11-27T05:19:01+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119071",
        "published_at": "2026-11-27T05:19:00+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115283",
-       "published_at": "2026-11-27T05:18:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115284",
-       "published_at": "2026-11-27T05:18:59+08:00"
       },
       {
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105917",
        "published_at": "2026-11-27T05:18:58+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135626",
+       "published_at": "2026-11-27T04:16:40+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135627",
+       "published_at": "2026-11-27T04:16:40+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137041",
+       "published_at": "2026-11-27T03:17:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135616",
+       "published_at": "2026-11-27T02:16:45+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126717",
+       "published_at": "2026-11-27T02:16:44+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106125",
+       "published_at": "2026-11-27T02:16:43+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113774",
+       "published_at": "2026-11-27T02:16:43+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115867",
+       "published_at": "2026-11-27T02:16:43+08:00"
       },
       {
        "name": "oss-security 邮件列表",
@@ -311,17 +561,72 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135385",
-       "published_at": "2026-11-27T00:16:43+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127162",
+       "published_at": "2026-11-27T00:16:41+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114454",
-       "published_at": "2026-11-27T00:16:39+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137539",
+       "published_at": "2026-11-26T20:17:24+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137506",
+       "published_at": "2026-11-26T20:17:23+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134955",
+       "published_at": "2026-11-26T19:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135230",
+       "published_at": "2026-11-26T17:17:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135264",
+       "published_at": "2026-11-26T17:17:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135270",
+       "published_at": "2026-11-26T17:17:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135279",
+       "published_at": "2026-11-26T17:17:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135280",
+       "published_at": "2026-11-26T17:17:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135205",
+       "published_at": "2026-11-26T17:17:05+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137490",
+       "published_at": "2026-11-26T16:17:59+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137491",
+       "published_at": "2026-11-26T16:17:59+08:00"
       },
       {
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137478",
+       "published_at": "2026-11-26T16:17:57+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137479",
        "published_at": "2026-11-26T16:17:57+08:00"
       },
       {
@@ -331,12 +636,17 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137474",
-       "published_at": "2026-11-26T16:17:56+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137481",
+       "published_at": "2026-11-26T16:17:57+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137468",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137467",
+       "published_at": "2026-11-26T16:17:55+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137469",
        "published_at": "2026-11-26T16:17:55+08:00"
       },
       {
@@ -346,502 +656,8 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109921",
-       "published_at": "2026-11-26T16:17:49+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130637",
-       "published_at": "2026-11-26T14:17:23+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124842",
-       "published_at": "2026-11-26T13:16:38+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124843",
-       "published_at": "2026-11-26T13:16:38+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124756",
-       "published_at": "2026-11-26T13:16:37+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124839",
-       "published_at": "2026-11-26T13:16:37+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103383",
-       "published_at": "2026-11-26T08:17:06+08:00"
-      }
-     ],
-     "source_count": 67,
-     "tags": [
-      "cve",
-      "oss"
-     ]
-    },
-    {
-     "id": "sig-2df8f5c664b2f122",
-     "category": "security",
-     "kind": "signal",
-     "tier": "act",
-     "score": 214.8,
-     "title": "CVE-2026-138445 Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix f",
-     "summary": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Attackers can send crafted filters to /api/reports/ endpoints, which getFilterQuery concatenates unquote",
-     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138445",
-     "source_name": "NVD 严重/高危",
-     "source_id": "nvd-critical",
-     "published_at": "2026-11-29T23:17:01+08:00",
-     "age_h": 30.1,
-     "cvss": 9.9,
-     "in_the_wild": false,
-     "flags": [
-      "cvss9.9",
-      "stack:data",
-      "core"
-     ],
-     "why": "命中你嘅栈：data；核心包；CVSS 9.9",
-     "action": "先查受影响版本，再决定即刻打补丁",
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138445",
-       "published_at": "2026-11-29T23:17:01+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-20292",
-       "published_at": "2026-11-29T16:17:51+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138378",
-       "published_at": "2026-11-29T14:17:04+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138161",
-       "published_at": "2026-11-28T03:17:08+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138162",
-       "published_at": "2026-11-28T03:17:08+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138159",
-       "published_at": "2026-11-28T03:17:07+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138160",
-       "published_at": "2026-11-28T03:17:07+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138119",
-       "published_at": "2026-11-28T02:17:33+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138028",
-       "published_at": "2026-11-27T20:18:18+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136117",
-       "published_at": "2026-11-27T19:17:00+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134129",
-       "published_at": "2026-11-27T19:16:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136113",
-       "published_at": "2026-11-27T19:16:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136115",
-       "published_at": "2026-11-27T19:16:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136116",
-       "published_at": "2026-11-27T19:16:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137997",
-       "published_at": "2026-11-27T17:17:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137998",
-       "published_at": "2026-11-27T17:17:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137999",
-       "published_at": "2026-11-27T17:17:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137992",
-       "published_at": "2026-11-27T17:17:58+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80510",
-       "published_at": "2026-11-27T16:18:12+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137977",
-       "published_at": "2026-11-27T16:18:10+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135939",
-       "published_at": "2026-11-27T16:18:05+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134992",
-       "published_at": "2026-11-27T16:18:04+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134483",
-       "published_at": "2026-11-27T16:18:03+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135009",
-       "published_at": "2026-11-27T14:17:03+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134708",
-       "published_at": "2026-11-27T14:17:02+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134982",
-       "published_at": "2026-11-27T14:17:02+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137907",
-       "published_at": "2026-11-27T13:17:25+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135948",
-       "published_at": "2026-11-27T13:17:24+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134717",
-       "published_at": "2026-11-27T13:17:22+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135951",
-       "published_at": "2026-11-27T12:17:06+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135958",
-       "published_at": "2026-11-27T12:17:06+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129052",
-       "published_at": "2026-11-27T12:17:05+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135949",
-       "published_at": "2026-11-27T12:17:05+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80477",
-       "published_at": "2026-11-27T10:17:30+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137518",
-       "published_at": "2026-11-26T20:17:23+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134720",
-       "published_at": "2026-11-26T20:17:22+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135037",
-       "published_at": "2026-11-26T19:17:10+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135039",
-       "published_at": "2026-11-26T19:17:10+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134470",
-       "published_at": "2026-11-26T19:17:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134488",
-       "published_at": "2026-11-26T19:17:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134712",
-       "published_at": "2026-11-26T19:17:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137491",
-       "published_at": "2026-11-26T16:17:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137470",
-       "published_at": "2026-11-26T16:17:55+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137452",
-       "published_at": "2026-11-26T16:17:52+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137584",
-       "published_at": "2026-11-26T14:17:27+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137577",
-       "published_at": "2026-11-26T14:17:26+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136760",
-       "published_at": "2026-11-26T14:17:24+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134711",
-       "published_at": "2026-11-26T14:17:23+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134490",
-       "published_at": "2026-11-26T13:16:42+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134479",
-       "published_at": "2026-11-26T13:16:41+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134486",
-       "published_at": "2026-11-26T13:16:41+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133698",
-       "published_at": "2026-11-26T13:16:40+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131758",
-       "published_at": "2026-11-26T13:16:39+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111846",
-       "published_at": "2026-11-26T13:16:35+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133342",
-       "published_at": "2026-11-26T11:17:03+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133339",
-       "published_at": "2026-11-26T09:17:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133337",
-       "published_at": "2026-11-26T08:17:07+08:00"
-      }
-     ],
-     "source_count": 57,
-     "tags": [
-      "cve"
-     ]
-    },
-    {
-     "id": "sig-f6e74b40251b88da",
-     "category": "security",
-     "kind": "signal",
-     "tier": "act",
-     "score": 176.9,
-     "title": "CVE-2026-104376 The kernel object core framework (kernel/obj_core.c) linked every participating kernel object (semaphores, mutexes, message queues, stacks, pipes, events, and s",
-     "summary": "The kernel object core framework (kernel/obj_core.c) linked every participating kernel object (semaphores, mutexes, message queues, stacks, pipes, events, and so on) into a per-type singly linked list through a sys_snode_t embedded in the object itself. k_obj_core_link() appended the object with sys",
-     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104376",
-     "source_name": "NVD 严重/高危",
-     "source_id": "nvd-critical",
-     "published_at": "2026-11-29T21:17:01+08:00",
-     "age_h": 32.1,
-     "cvss": 7.7,
-     "in_the_wild": false,
-     "flags": [
-      "cvss7.7",
-      "stack:kernel",
-      "core"
-     ],
-     "why": "命中你嘅栈：kernel；核心包；CVSS 7.7",
-     "action": "先查受影响版本，再决定即刻打补丁",
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/928",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/927",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/934",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/933",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/932",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/931",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/930",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/929",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/939",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/938",
-       "published_at": "2026-12-01T00:20:03+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104376",
-       "published_at": "2026-11-29T21:17:01+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112232",
-       "published_at": "2026-11-28T06:16:42+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112231",
-       "published_at": "2026-11-28T06:16:40+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124802",
-       "published_at": "2026-11-27T06:17:08+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136995",
-       "published_at": "2026-11-27T05:19:01+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119071",
-       "published_at": "2026-11-27T05:19:00+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135626",
-       "published_at": "2026-11-27T04:16:40+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135616",
-       "published_at": "2026-11-27T02:16:45+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113774",
-       "published_at": "2026-11-27T02:16:43+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115867",
-       "published_at": "2026-11-27T02:16:43+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120353",
-       "published_at": "2026-11-26T19:17:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135205",
-       "published_at": "2026-11-26T17:17:05+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137460",
+       "published_at": "2026-11-26T16:17:54+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -850,12 +666,57 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137465",
+       "published_at": "2026-11-26T16:17:54+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137455",
+       "published_at": "2026-11-26T16:17:53+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137456",
+       "published_at": "2026-11-26T16:17:53+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137457",
+       "published_at": "2026-11-26T16:17:53+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137459",
+       "published_at": "2026-11-26T16:17:53+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124072",
        "published_at": "2026-11-26T16:17:50+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122039",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126342",
+       "published_at": "2026-11-26T16:17:50+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131803",
+       "published_at": "2026-11-26T16:17:50+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109921",
+       "published_at": "2026-11-26T16:17:49+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119153",
+       "published_at": "2026-11-26T16:17:49+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119159",
        "published_at": "2026-11-26T16:17:49+08:00"
       },
       {
@@ -870,12 +731,37 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95810",
+       "published_at": "2026-11-26T15:17:45+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93087",
+       "published_at": "2026-11-26T15:17:42+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137122",
+       "published_at": "2026-11-26T15:17:28+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136488",
        "published_at": "2026-11-26T15:17:27+08:00"
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136610",
+       "published_at": "2026-11-26T15:17:27+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135641",
+       "published_at": "2026-11-26T15:17:26+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135654",
        "published_at": "2026-11-26T15:17:26+08:00"
       },
       {
@@ -900,7 +786,22 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123827",
+       "published_at": "2026-11-26T15:17:24+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125001",
+       "published_at": "2026-11-26T15:17:24+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126089",
+       "published_at": "2026-11-26T15:17:24+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130321",
        "published_at": "2026-11-26T15:17:24+08:00"
       },
       {
@@ -915,33 +816,138 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137585",
+       "published_at": "2026-11-26T14:17:27+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137586",
        "published_at": "2026-11-26T14:17:27+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123910",
-       "published_at": "2026-11-26T11:17:01+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136760",
+       "published_at": "2026-11-26T14:17:24+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123912",
-       "published_at": "2026-11-26T11:17:01+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137566",
+       "published_at": "2026-11-26T14:17:24+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123913",
-       "published_at": "2026-11-26T11:17:01+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137567",
+       "published_at": "2026-11-26T14:17:24+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
-       "published_at": "2026-11-26T11:17:00+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130637",
+       "published_at": "2026-11-26T14:17:23+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123904",
-       "published_at": "2026-11-26T11:17:00+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136221",
+       "published_at": "2026-11-26T13:16:44+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135630",
+       "published_at": "2026-11-26T13:16:43+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135666",
+       "published_at": "2026-11-26T13:16:43+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135669",
+       "published_at": "2026-11-26T13:16:43+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131838",
+       "published_at": "2026-11-26T13:16:40+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133409",
+       "published_at": "2026-11-26T13:16:40+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129329",
+       "published_at": "2026-11-26T13:16:39+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124842",
+       "published_at": "2026-11-26T13:16:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124843",
+       "published_at": "2026-11-26T13:16:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124844",
+       "published_at": "2026-11-26T13:16:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127113",
+       "published_at": "2026-11-26T13:16:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128097",
+       "published_at": "2026-11-26T13:16:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110702",
+       "published_at": "2026-11-26T13:16:35+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135655",
+       "published_at": "2026-11-26T12:17:12+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136519",
+       "published_at": "2026-11-26T12:17:12+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131806",
+       "published_at": "2026-11-26T12:17:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131613",
+       "published_at": "2026-11-26T12:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131688",
+       "published_at": "2026-11-26T12:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128111",
+       "published_at": "2026-11-26T12:17:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133342",
+       "published_at": "2026-11-26T11:17:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135203",
+       "published_at": "2026-11-26T11:17:03+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -955,206 +961,82 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127041",
+       "published_at": "2026-11-26T10:17:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130805",
+       "published_at": "2026-11-26T10:17:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131589",
        "published_at": "2026-11-26T10:17:07+08:00"
       },
       {
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124211",
        "published_at": "2026-11-26T10:17:06+08:00"
-      }
-     ],
-     "source_count": 46,
-     "tags": [
-      "cve",
-      "oss"
-     ]
-    },
-    {
-     "id": "sig-f21f9144d18ce17c",
-     "category": "security",
-     "kind": "signal",
-     "tier": "act",
-     "score": 115.0,
-     "title": "CVE-2026-126984 A **server-side request forgery** flaw has been found in the get_remote_artifact_url() function in pulp_python/app/models.py of the pull-through caching feature",
-     "summary": "A **server-side request forgery** flaw has been found in the get_remote_artifact_url() function in pulp_python/app/models.py of the pull-through caching feature in the **pulp_python** package. The function uses the redirect query parameter from the client request as the URL to download. A network at",
-     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126984",
-     "source_name": "NVD 严重/高危",
-     "source_id": "nvd-critical",
-     "published_at": "2026-11-26T16:17:50+08:00",
-     "age_h": 109.0,
-     "cvss": 10.0,
-     "in_the_wild": false,
-     "flags": [
-      "cvss10",
-      "stack:py",
-      "core"
-     ],
-     "why": "命中你嘅栈：py；核心包；CVSS 10",
-     "action": "先查受影响版本，再决定即刻打补丁",
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137390",
+       "published_at": "2026-11-26T09:17:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133339",
+       "published_at": "2026-11-26T09:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137389",
+       "published_at": "2026-11-26T09:17:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133337",
+       "published_at": "2026-11-26T08:17:07+08:00"
+      },
       {
        "name": "GitHub Advisory（critical）",
-       "url": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9",
-       "published_at": "2026-12-01T04:39:44+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/922",
-       "published_at": "2026-11-30T08:20:02+08:00"
-      },
-      {
-       "name": "RustSec advisory 提交",
-       "url": "https://github.com/rustsec/advisory-db/commit/a878ed55dc4d81d1cb3e578458bc9ab697ddadfa",
-       "published_at": "2026-11-30T05:44:02+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/915",
-       "published_at": "2026-11-30T00:20:04+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124305",
-       "published_at": "2026-11-30T00:17:59+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124294",
-       "published_at": "2026-11-30T00:17:58+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124296",
-       "published_at": "2026-11-30T00:17:58+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124297",
-       "published_at": "2026-11-30T00:17:58+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124300",
-       "published_at": "2026-11-30T00:17:58+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124290",
-       "published_at": "2026-11-30T00:17:57+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138258",
-       "published_at": "2026-11-29T23:17:00+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138289",
-       "published_at": "2026-11-29T17:17:28+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138374",
-       "published_at": "2026-11-29T14:17:03+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112234",
-       "published_at": "2026-11-28T06:16:42+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138034",
-       "published_at": "2026-11-27T20:18:19+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138027",
-       "published_at": "2026-11-27T20:18:18+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138026",
-       "published_at": "2026-11-27T20:18:17+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137954",
-       "published_at": "2026-11-27T16:18:07+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137738",
-       "published_at": "2026-11-27T06:17:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137465",
-       "published_at": "2026-11-26T16:17:54+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137457",
-       "published_at": "2026-11-26T16:17:53+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126984",
-       "published_at": "2026-11-26T16:17:50+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137567",
-       "published_at": "2026-11-26T14:17:24+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131688",
-       "published_at": "2026-11-26T12:17:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131589",
-       "published_at": "2026-11-26T10:17:07+08:00"
+       "url": "https://github.com/advisories/GHSA-743w-g9pf-8p94",
+       "published_at": "2026-11-26T06:24:13+08:00"
       }
      ],
-     "source_count": 25,
+     "source_count": 192,
      "tags": [
-      "GHSA-f8rf-rcrx-h6r9",
+      "GHSA-743w-g9pf-8p94",
       "critical",
       "cve",
       "deps",
       "ghsa",
-      "oss",
-      "rust"
+      "kernel",
+      "oss"
      ]
     },
     {
-     "id": "sig-7173b2a97d6c37ad",
+     "id": "sig-3de8ebdd40443020",
      "category": "security",
      "kind": "signal",
      "tier": "act",
-     "score": 45.0,
-     "title": "CVE-2026-62840 Linux Kernel Elevation of Privilege Vulnerability",
-     "summary": "Information published.",
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62840",
-     "source_name": "微软更新指南 MSRC",
-     "source_id": "msrc",
-     "published_at": "2026-12-01T00:20:17+08:00",
-     "age_h": 5.0,
-     "cvss": null,
+     "score": 95.2,
+     "title": "CVE-2026-138118 HyperSpy from 1.4.0 before 2.6.0 contains an insecure deserialization vulnerability that allows attackers to execute arbitrary Python code by supplying crafted",
+     "summary": "HyperSpy from 1.4.0 before 2.6.0 contains an insecure deserialization vulnerability that allows attackers to execute arbitrary Python code by supplying crafted stored-model data in .hspy or .zspy files. Attackers can embed a malicious pickle payload in a component's _class_dump or a 'fn'-flagged _wh",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138118",
+     "source_name": "NVD 严重/高危",
+     "source_id": "nvd-critical",
+     "published_at": "2026-11-28T02:17:33+08:00",
+     "age_h": 76.1,
+     "cvss": 7.8,
      "in_the_wild": false,
      "flags": [
-      "stack:kernel",
+      "cvss7.8",
+      "stack:py",
       "core"
      ],
-     "why": "命中你嘅栈：kernel；核心包",
+     "why": "命中你嘅栈：py；核心包；CVSS 7.8",
      "action": "先查受影响版本，再决定即刻打补丁",
      "region": {
       "level": "global",
@@ -1163,45 +1045,272 @@
      },
      "sources": [
       {
-       "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70175",
-       "published_at": "2026-12-01T00:20:17+08:00"
-      },
-      {
-       "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96225",
-       "published_at": "2026-12-01T00:20:17+08:00"
-      },
-      {
-       "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96233",
-       "published_at": "2026-12-01T00:20:17+08:00"
-      },
-      {
-       "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62840",
-       "published_at": "2026-12-01T00:20:17+08:00"
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138408",
+       "published_at": "2026-11-29T18:17:08+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137974",
-       "published_at": "2026-11-27T21:17:14+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138161",
+       "published_at": "2026-11-28T03:17:08+08:00"
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135627",
-       "published_at": "2026-11-27T04:16:40+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138154",
+       "published_at": "2026-11-28T03:17:06+08:00"
       },
       {
-       "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109481",
-       "published_at": "2026-11-27T00:20:22+08:00"
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138118",
+       "published_at": "2026-11-28T02:17:33+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138119",
+       "published_at": "2026-11-28T02:17:33+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134129",
+       "published_at": "2026-11-27T19:16:59+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137977",
+       "published_at": "2026-11-27T16:18:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137978",
+       "published_at": "2026-11-27T16:18:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137952",
+       "published_at": "2026-11-27T16:18:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137957",
+       "published_at": "2026-11-27T16:18:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124728",
+       "published_at": "2026-11-27T14:17:02+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123757",
+       "published_at": "2026-11-27T14:17:01+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137706",
+       "published_at": "2026-11-27T03:17:04+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137702",
+       "published_at": "2026-11-27T02:16:45+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135385",
+       "published_at": "2026-11-27T00:16:43+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137468",
+       "published_at": "2026-11-26T16:17:55+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137470",
+       "published_at": "2026-11-26T16:17:55+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137452",
+       "published_at": "2026-11-26T16:17:52+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137587",
+       "published_at": "2026-11-26T14:17:27+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124839",
+       "published_at": "2026-11-26T13:16:37+08:00"
+      }
+     ],
+     "source_count": 20,
+     "tags": [
+      "cve"
+     ]
+    },
+    {
+     "id": "sig-ecb03985ff154078",
+     "category": "security",
+     "kind": "signal",
+     "tier": "act",
+     "score": 71.2,
+     "title": "CVE-2026-137999 JSONSchema2PoPo2 through 3.0.3 contains a code injection vulnerability that allows attackers to inject Python code by supplying JSON Schema default or format va",
+     "summary": "JSONSchema2PoPo2 through 3.0.3 contains a code injection vulnerability that allows attackers to inject Python code by supplying JSON Schema default or format values that are written unescaped. Attackers can place a single quote in a string property default to break out of the literal in the generate",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137999",
+     "source_name": "NVD 严重/高危",
+     "source_id": "nvd-critical",
+     "published_at": "2026-11-27T17:17:59+08:00",
+     "age_h": 85.0,
+     "cvss": 7.8,
+     "in_the_wild": false,
+     "flags": [
+      "cvss7.8",
+      "stack:py",
+      "core"
+     ],
+     "why": "命中你嘅栈：py；核心包；CVSS 7.8",
+     "action": "先查受影响版本，再决定即刻打补丁",
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-20292",
+       "published_at": "2026-11-29T16:17:51+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138159",
+       "published_at": "2026-11-28T03:17:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137997",
+       "published_at": "2026-11-27T17:17:59+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137998",
+       "published_at": "2026-11-27T17:17:59+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137999",
+       "published_at": "2026-11-27T17:17:59+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137992",
+       "published_at": "2026-11-27T17:17:58+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80498",
+       "published_at": "2026-11-27T14:17:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80451",
+       "published_at": "2026-11-27T09:17:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137529",
+       "published_at": "2026-11-26T20:17:24+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137518",
+       "published_at": "2026-11-26T20:17:23+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137584",
+       "published_at": "2026-11-26T14:17:27+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137577",
+       "published_at": "2026-11-26T14:17:26+08:00"
+      }
+     ],
+     "source_count": 12,
+     "tags": [
+      "cve"
+     ]
+    },
+    {
+     "id": "sig-4a67ff3245ec39a4",
+     "category": "security",
+     "kind": "signal",
+     "tier": "act",
+     "score": 62.4,
+     "title": "CVE-2026-130477 In the kernel's user-mode object management, unref_check() in kernel/userspace/userspace.c frees a dynamically allocated kernel object as soon as its permission",
+     "summary": "In the kernel's user-mode object management, unref_check() in kernel/userspace/userspace.c frees a dynamically allocated kernel object as soon as its permission bitmap becomes empty. It does not check the object type or whether the kernel still uses the object. k_thread_create() keeps pointers to a ",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130477",
+     "source_name": "NVD 严重/高危",
+     "source_id": "nvd-critical",
+     "published_at": "2026-11-29T21:17:02+08:00",
+     "age_h": 33.1,
+     "cvss": 8.8,
+     "in_the_wild": false,
+     "flags": [
+      "cvss8.8",
+      "stack:kernel",
+      "core"
+     ],
+     "why": "命中你嘅栈：kernel；核心包；CVSS 8.8",
+     "action": "先查受影响版本，再决定即刻打补丁",
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130477",
+       "published_at": "2026-11-29T21:17:02+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104376",
+       "published_at": "2026-11-29T21:17:01+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105415",
+       "published_at": "2026-11-29T21:17:01+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59103",
+       "published_at": "2026-11-27T09:17:02+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114454",
+       "published_at": "2026-11-27T00:16:39+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137474",
+       "published_at": "2026-11-26T16:17:56+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122039",
+       "published_at": "2026-11-26T16:17:49+08:00"
       }
      ],
      "source_count": 7,
      "tags": [
-      "cve",
-      "ms"
+      "cve"
      ]
     },
     {
@@ -1216,7 +1325,7 @@
      "source_name": "Google News · 漏洞",
      "source_id": "gnews-sec",
      "published_at": "2026-12-01T00:20:02+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1267,14 +1376,14 @@
      "category": "security",
      "kind": "signal",
      "tier": "act",
-     "score": 34.5,
+     "score": 31.5,
      "title": "USN-9190-2: Linux kernel (HWE) vulnerabilities",
      "summary": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - S390 architecture; - x86 architecture; - Block layer subsystem; - Cryptographic API; - Compute Acceleration Framework;",
      "url": "https://ubuntu.com/security/notices/USN-9190-2",
      "source_name": "Ubuntu 安全公告",
      "source_id": "ubuntu-usn",
      "published_at": "2026-12-01T00:20:02+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1293,14 +1402,9 @@
        "name": "Ubuntu 安全公告",
        "url": "https://ubuntu.com/security/notices/USN-9190-2",
        "published_at": "2026-12-01T00:20:02+08:00"
-      },
-      {
-       "name": "Ubuntu 安全公告",
-       "url": "https://ubuntu.com/security/notices/USN-9202-1",
-       "published_at": "2026-11-27T00:20:03+08:00"
       }
      ],
-     "source_count": 2,
+     "source_count": 1,
      "tags": [
       "ubuntu"
      ]
@@ -1317,7 +1421,7 @@
      "source_name": "Google News · 漏洞",
      "source_id": "gnews-sec",
      "published_at": "2026-11-29T00:20:01+08:00",
-     "age_h": 53.0,
+     "age_h": 54.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1365,7 +1469,7 @@
      "source_name": "阿里云先知社区",
      "source_id": "xz-aliyun",
      "published_at": "2026-11-26T09:57:16+08:00",
-     "age_h": 115.4,
+     "age_h": 116.4,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1413,7 +1517,7 @@
      "source_name": "Google News · 漏洞",
      "source_id": "gnews-sec",
      "published_at": "2026-11-30T00:20:04+08:00",
-     "age_h": 29.0,
+     "age_h": 30.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1456,7 +1560,7 @@
      "source_name": "Google News · 漏洞",
      "source_id": "gnews-sec",
      "published_at": "2026-11-30T00:20:04+08:00",
-     "age_h": 29.0,
+     "age_h": 30.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1499,7 +1603,7 @@
      "source_name": "Microsoft 安全博客",
      "source_id": "mssecblog",
      "published_at": "2026-11-30T00:20:13+08:00",
-     "age_h": 29.0,
+     "age_h": 30.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1524,6 +1628,44 @@
      "tags": [
       "ms"
      ]
+    },
+    {
+     "id": "sig-0d2b0fb41e8ef00d",
+     "category": "security",
+     "kind": "signal",
+     "tier": "act",
+     "score": 23.5,
+     "title": "Slow Ubuntu security response times",
+     "summary": "Posted by Hanno Böck on Nov 25 Hello, Lately, I m observing that Ubuntu s response to severe security flaws is concerning. On November 16th, details about a remote memory corruption called NoisyTCP (CVE-2026-99288) in the Linux kernel s TCP stack were published: https://www.openwall.com/lists/oss-se",
+     "url": "https://seclists.org/oss-sec/2026/q4/890",
+     "source_name": "oss-security 邮件列表",
+     "source_id": "oss-sec",
+     "published_at": "2026-11-27T00:20:03+08:00",
+     "age_h": 102.0,
+     "cvss": null,
+     "in_the_wild": false,
+     "flags": [
+      "stack:kernel",
+      "core"
+     ],
+     "why": "命中你嘅栈：kernel；核心包",
+     "action": "先查受影响版本，再决定即刻打补丁",
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/890",
+       "published_at": "2026-11-27T00:20:03+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "oss"
+     ]
     }
    ]
   },
@@ -1544,7 +1686,7 @@
      "url": "https://www.nmc.cn/publish/alarm/44022441600000_20261130085432.html",
      "source_name": "中央气象台 · 预警信号",
      "published_at": "2026-11-30T08:52:00+08:00",
-     "age_h": 20.5,
+     "age_h": 21.5,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1576,7 +1718,7 @@
      "url": "https://www.nmc.cn/publish/alarm/44142241600000_20261130083246.html",
      "source_name": "中央气象台 · 预警信号",
      "published_at": "2026-11-30T08:30:00+08:00",
-     "age_h": 20.8,
+     "age_h": 21.8,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1608,7 +1750,7 @@
      "url": "https://www.nmc.cn/publish/alarm/44023341600000_20261130092430.html",
      "source_name": "中央气象台 · 预警信号",
      "published_at": "2026-11-30T09:25:00+08:00",
-     "age_h": 19.9,
+     "age_h": 20.9,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1640,7 +1782,7 @@
      "url": "https://www.nmc.cn/publish/alarm/44022241600000_20261130091910.html",
      "source_name": "中央气象台 · 预警信号",
      "published_at": "2026-11-30T09:15:00+08:00",
-     "age_h": 20.1,
+     "age_h": 21.1,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1673,7 +1815,7 @@
      "source_name": "香港天文台天气警告",
      "source_id": "hko-warning",
      "published_at": "2026-12-01T00:20:27+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [],
@@ -1703,12 +1845,12 @@
      "kind": "signal",
      "tier": "watch",
      "score": 13.0,
-     "title": "香港天文台於2026年12月01日05時02分發出之天氣報告",
-     "summary": "上 午 5 時 天 文 台 錄 得： 氣 溫 ： 22 度 相 對 濕 度 ： 百 分 之 83 本 港 其 他 地 區 的 氣 溫 ： 天 文 台 22 度 ， 京 士 柏 21 度 ， 黃 竹 坑 22 度 ， 打 鼓 嶺 19 度 ， 流 浮 山 19 度 ， 大 埔 20 度 ， 沙 田 20 度 ， 屯 門 20 度 ， 將 軍 澳 20 度 ， 西 貢 20 度 ， 長 洲 21 度 ， 赤 鱲 角 22 度 ， 青 衣 21 度 ， 石 崗 19 度 ， 荃 灣 可 觀 18 度 ， 荃 灣 城 門 谷 19 度 ， 香 港 公 園 21 度 ， 筲 箕 灣 21 度 ， 九 龍",
+     "title": "香港天文台於2026年12月01日06時02分發出之天氣報告",
+     "summary": "上 午 6 時 天 文 台 錄 得： 氣 溫 ： 22 度 相 對 濕 度 ： 百 分 之 82 本 港 其 他 地 區 的 氣 溫 ： 天 文 台 22 度 ， 京 士 柏 21 度 ， 黃 竹 坑 22 度 ， 打 鼓 嶺 18 度 ， 流 浮 山 19 度 ， 大 埔 20 度 ， 沙 田 20 度 ， 屯 門 21 度 ， 將 軍 澳 21 度 ， 西 貢 21 度 ， 長 洲 21 度 ， 赤 鱲 角 23 度 ， 青 衣 22 度 ， 石 崗 18 度 ， 荃 灣 可 觀 19 度 ， 荃 灣 城 門 谷 19 度 ， 香 港 公 園 21 度 ， 筲 箕 灣 21 度 ， 九 龍",
      "url": "https://www.weather.gov.hk/tc/wxinfo/currwx/current.htm",
      "source_name": "香港天文台实时天气",
      "source_id": "hko-current",
-     "published_at": "2026-12-01T05:20:16+08:00",
+     "published_at": "2026-12-01T06:20:18+08:00",
      "age_h": 0.0,
      "cvss": null,
      "in_the_wild": false,
@@ -1724,7 +1866,7 @@
       {
        "name": "香港天文台实时天气",
        "url": "https://www.weather.gov.hk/tc/wxinfo/currwx/current.htm",
-       "published_at": "2026-12-01T05:20:16+08:00"
+       "published_at": "2026-12-01T06:20:18+08:00"
       }
      ],
      "source_count": 1,
@@ -1738,21 +1880,21 @@
    "key": "health",
    "name": "🦠 疫情与公共卫生",
    "sub": "广东本地优先，其次 WHO",
-   "total": 75,
+   "total": 72,
    "items": [
     {
      "id": "sig-374032af6ae1176c",
      "category": "health",
      "kind": "signal",
      "tier": "read",
-     "score": 52.5,
+     "score": 55.5,
      "title": "RFK Jr. says cyclosporiasis outbreak is 'under control' amid at least 1,600 cases in 5 states - ABC News - Breaking News, Latest News and Videos",
      "summary": "RFK Jr. says cyclosporiasis outbreak is 'under control' amid at least 1,600 cases in 5 states ABC News - Breaking News, Latest News and Videos",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQVpoN0llaXNHWHZ6OWk0endMWXVfNGRJdXBXSlN6MG9ubDFNQjNFM3ppUG41Y1c2X1ViNVdpSG80WEp1akI5QTI3N0FpNlBSZ0p6Mk5rcjhGQWJ5S09ib1A4ZHZaMTFObHpRY2lrQzhBcFVDeWhmVlhubUtoZkZjb21iUkVpODdxdjZ1VUhsUkFhd21GbnRfdG5xUm9NUVBIaUHSAacBQVVfeXFMTzRGX3dQUGxMZWNwOTd2UF8xWW5SeWQ4R0VVZTl5Tld1YUFTYjNvYm5RckdLbTI3VDJ2ZVdkTUl6Zk9WbE0yRXJNRTAwZW9NaVcxOUFSZWVQMmtyZlh3WWhrdFNjcjhBamtpODZkdEptUDJaaEFLaHcyQXVyWElfR2k0cXVQa3FXVzRwa293VlFQRXJ3N29NVll5SS1SZGlfd1E1S1p0ZG8?oc=5",
      "source_name": "Google News · WHO 疫情通报",
      "source_id": "gnews-who",
      "published_at": "2026-12-01T00:20:12+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1808,6 +1950,11 @@
       },
       {
        "name": "Google News · WHO 疫情通报",
+       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWWZnWjVwU3ZKQ19SWkFOWTVrb2FIMUhadkN5bHBIc0JxUWV1c09mTDBiVElxRFE1WEhITHRVZWNqZlFxM2Rxb2FoWGFZeTk2Q0lKT1Q2dDYxdkREVGR3Tmk3d3Vzd0lWWER0M2FSSGxDVWNmRW41WHdEajBycklPSjhRMUl5dEhEc0tTc1RTTVVtdy1lODhMdEgyZm12SXJoeFNBYXI1RF9xX3hPQnZfWtIBtgFBVV95cUxQWWpCTk1xMHhwU2JrQVVmNGlod1R6cmVIdTd0ZzlMVUIyT2hGUmE4RXF1UllUS1FfQ0RxYlppUEk0MTVidmdQQ2J2LVZJMG9mUTJ2YlR5dEM0Z0xiQkxYTTdSVGE4Q2R6VjZ3dDQzSFBQT0RMblBfZVd0bXhkNVlzWG41LS1fdWRPY290STN3MWpDNzhWa3NpcUVSMGNfeWVXRGpNNElyTC1tZTJnX0c5Q3hhUGdYdw?oc=5",
+       "published_at": "2026-11-28T12:20:04+08:00"
+      },
+      {
+       "name": "Google News · WHO 疫情通报",
        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNM3BjODZZSDd0eHFXOVNIaGZpazY2OFZPWjJRUGpudU9hLXV5TExZUWhsS0xLeWFteG5ERlBSanh0TmJNTGRUVjR5cDllN1NWeUJsZUNJX1RkWkVuTGZRZW9jZ2Y1Q1lkSXB4LXdnTm1RZzJBQVNQdU0xWHY5YnFZQmx6bk5IRUVuLTg5LVdySWpKc1VrTDB1UkE4V0lmTlR6ZEVF0gGoAUFVX3lxTE1mcXJiOEhyZzVjUk9DeW80XzZ3VXdxUW9uekRkekZGbkJuMVFVSDQxUUkwUlpRUHdsMVRqVDkwODB3WFJFVnZJbkNaWWNoc3doTFU3dWUySml5cVZ1OUNoaERvcTRKd29mdEJINFZfWHlMQTdMWUJwajA5dWlLWkpYU1lWSEt6Q29US2RieHlPM1Zjb1RMbWh6M3pMejd1eEpWekVRZ3R3dw?oc=5",
        "published_at": "2026-11-28T02:20:06+08:00"
       },
@@ -1832,83 +1979,10 @@
        "published_at": "2026-11-26T09:20:06+08:00"
       }
      ],
-     "source_count": 13,
+     "source_count": 14,
      "tags": [
       "gnews",
       "who"
-     ]
-    },
-    {
-     "id": "sig-b93668e5eb250fa3",
-     "category": "health",
-     "kind": "signal",
-     "tier": "watch",
-     "score": 33.0,
-     "title": "粤港澳防治传染病联席会议达成八项共识 - 国务院港澳事务办公室",
-     "summary": "粤港澳防治传染病联席会议达成八项共识 国务院港澳事务办公室",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tZ0VaU0lUUmoyRFFEYU9YcTBwbTB6WHBDOFV1T2RxZm5TR1FyclNOcVlmODllR2lnQXBxcUtWZGdzUWdGS0VTcUFjR2N5a25MX3JNckY5WVMzR3JNeldxMFF1WWxrLXNaZ1MwODBvaG9qdDRwS0g2aVRn?oc=5",
-     "source_name": "Google News · 广东疫情",
-     "source_id": "gnews-health-gd",
-     "published_at": "2026-11-29T00:20:03+08:00",
-     "age_h": 53.0,
-     "cvss": null,
-     "in_the_wild": false,
-     "flags": [
-      "传染病"
-     ],
-     "why": "传染病通报，留意会否扩散到本地",
-     "action": "知会即可",
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tZ0VaU0lUUmoyRFFEYU9YcTBwbTB6WHBDOFV1T2RxZm5TR1FyclNOcVlmODllR2lnQXBxcUtWZGdzUWdGS0VTcUFjR2N5a25MX3JNckY5WVMzR3JNeldxMFF1WWxrLXNaZ1MwODBvaG9qdDRwS0g2aVRn?oc=5",
-       "published_at": "2026-11-29T00:20:03+08:00"
-      },
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1zR2ozdGpBOVRHYmJCOGlRZFQ5bmVzdFpPeGU4TnBRTEQzRHZTNTBHd0xLMVItOWkwU0UtWHEzUjVDcWdEcmtlazJyY0lOR2Q0azB6TlFKT2F5cndlZktlRFFuWmNoTldMcEw0RmRXMnBsc0c1alNNQ09B?oc=5",
-       "published_at": "2026-11-28T00:20:06+08:00"
-      },
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS2Y0YUhwcnZQTXVVUkd3bjFvYUxycjRGdnlmQ0xnQm92aGl6WUF2SHBTZFJOVjVQR2FsWXkxcEl3cDd3Q3FqbFdYU3UyZGhtM0kxdFU5RjVTajNCN2x5SmNJRXJwZ0dlYWhSaVRqdHFMeXhoT0RHM3FtcTNNUnZjeTFpM3laNWFWS2xpZDRCOHA2YU9oUWVhRFhCdVloMkdDaUxsRjBB?oc=5",
-       "published_at": "2026-11-27T15:20:06+08:00"
-      },
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPS080NzF1MWhHNFQ3eE1zOVNnZ0FCSjZVbk1ROERmOHcxVEhqNUZHbEVhMFdWYzRUZWoydjQ5WnBoOUpReUI1Q1Ayak1PbnBqcHVLT05Jby1oMW8zNS1UdTM4aGhQWGtuNHlremhtQ1hLOXl1V2lyVmUtd1FhUFlZRGlpaVJmZ0U2VllpZmppbmN2SlZQZ0NoVk9KU1pYUlk?oc=5",
-       "published_at": "2026-11-27T06:20:04+08:00"
-      },
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQemdPQnhUOENIY3I2MjRfdWQtTHhraEhnUXgwVlhVV2U1QUdQQ3NudUtMN2NSZUxtTllzT3pPbXFOSm01d3lhMlh3TUNVS09kZm1FbFg2VEZKMUlaMmFZVFVkbWlWNkZNbEtTMFJ5aTFrT3VJLVM1ZlFOem84dEdhSUExZw?oc=5",
-       "published_at": "2026-11-27T01:20:04+08:00"
-      },
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPU0UtTFR6Uk9Nb0FkU0cySGUtYVBaQjYtRFRnUUZZYTg0dk1jNkV6eG1DWW5tSXBuUHQzdHpYV0R5Q25tRHJHemRic0VjNVl4WERoN092ZnR2dlh2YzZXaXNfWFRoZXpSc1F3VUpHeUt0RzE5X3g2R1FHbGN0QkxLU002dXVtSUNjVlZaRnVlNzdFZWI2?oc=5",
-       "published_at": "2026-11-26T15:20:07+08:00"
-      },
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBaZ2lfRUdpVEk3R21SWEh2YllVeWJVWjR0T0xPdm43WEp0UW44dXZJaG1mbXdzM2YzTnlLM083cXhqYXFzYjBRMkkxMnE4WnFxWmhLM0VlNTYyWmc2YWlhSmJBUC0xaW84?oc=5",
-       "published_at": "2026-11-26T12:20:04+08:00"
-      },
-      {
-       "name": "Google News · 广东疫情",
-       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQU2o4aElTcTQ3eE0wQTZZNWNWSGVMemEwNU56MVRSa0oxZTNtV2s1VjV1b2RaY1JjQ1lEek5ncERBUEVxVnNaajhseDJ5ZjVMZXBCVmlZaVptUHE3R0EwbW9aOFRoM3hhUF9CS0R2aGVzdHpxT2RuWmhPV2xrRUxuZTlybjJyVUtubkZnRzU0alFWUW5hRTFiWkxWU3kwZw?oc=5",
-       "published_at": "2026-11-26T10:20:01+08:00"
-      }
-     ],
-     "source_count": 8,
-     "tags": [
-      "gd",
-      "gnews"
      ]
     },
     {
@@ -1923,7 +1997,7 @@
      "source_name": "Google News · WHO 疫情通报",
      "source_id": "gnews-who",
      "published_at": "2026-12-01T03:20:02+08:00",
-     "age_h": 2.0,
+     "age_h": 3.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -1981,7 +2055,7 @@
      "source_name": "WHO 新闻稿",
      "source_id": "who-news",
      "published_at": "2026-12-01T00:20:29+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2027,6 +2101,69 @@
      ]
     },
     {
+     "id": "sig-b93668e5eb250fa3",
+     "category": "health",
+     "kind": "signal",
+     "tier": "watch",
+     "score": 27.0,
+     "title": "粤港澳防治传染病联席会议达成八项共识 - 国务院港澳事务办公室",
+     "summary": "粤港澳防治传染病联席会议达成八项共识 国务院港澳事务办公室",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tZ0VaU0lUUmoyRFFEYU9YcTBwbTB6WHBDOFV1T2RxZm5TR1FyclNOcVlmODllR2lnQXBxcUtWZGdzUWdGS0VTcUFjR2N5a25MX3JNckY5WVMzR3JNeldxMFF1WWxrLXNaZ1MwODBvaG9qdDRwS0g2aVRn?oc=5",
+     "source_name": "Google News · 广东疫情",
+     "source_id": "gnews-health-gd",
+     "published_at": "2026-11-29T00:20:03+08:00",
+     "age_h": 54.0,
+     "cvss": null,
+     "in_the_wild": false,
+     "flags": [
+      "传染病"
+     ],
+     "why": "传染病通报，留意会否扩散到本地",
+     "action": "知会即可",
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Google News · 广东疫情",
+       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tZ0VaU0lUUmoyRFFEYU9YcTBwbTB6WHBDOFV1T2RxZm5TR1FyclNOcVlmODllR2lnQXBxcUtWZGdzUWdGS0VTcUFjR2N5a25MX3JNckY5WVMzR3JNeldxMFF1WWxrLXNaZ1MwODBvaG9qdDRwS0g2aVRn?oc=5",
+       "published_at": "2026-11-29T00:20:03+08:00"
+      },
+      {
+       "name": "Google News · 广东疫情",
+       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1zR2ozdGpBOVRHYmJCOGlRZFQ5bmVzdFpPeGU4TnBRTEQzRHZTNTBHd0xLMVItOWkwU0UtWHEzUjVDcWdEcmtlazJyY0lOR2Q0azB6TlFKT2F5cndlZktlRFFuWmNoTldMcEw0RmRXMnBsc0c1alNNQ09B?oc=5",
+       "published_at": "2026-11-28T00:20:06+08:00"
+      },
+      {
+       "name": "Google News · 广东疫情",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS2Y0YUhwcnZQTXVVUkd3bjFvYUxycjRGdnlmQ0xnQm92aGl6WUF2SHBTZFJOVjVQR2FsWXkxcEl3cDd3Q3FqbFdYU3UyZGhtM0kxdFU5RjVTajNCN2x5SmNJRXJwZ0dlYWhSaVRqdHFMeXhoT0RHM3FtcTNNUnZjeTFpM3laNWFWS2xpZDRCOHA2YU9oUWVhRFhCdVloMkdDaUxsRjBB?oc=5",
+       "published_at": "2026-11-27T15:20:06+08:00"
+      },
+      {
+       "name": "Google News · 广东疫情",
+       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPS080NzF1MWhHNFQ3eE1zOVNnZ0FCSjZVbk1ROERmOHcxVEhqNUZHbEVhMFdWYzRUZWoydjQ5WnBoOUpReUI1Q1Ayak1PbnBqcHVLT05Jby1oMW8zNS1UdTM4aGhQWGtuNHlremhtQ1hLOXl1V2lyVmUtd1FhUFlZRGlpaVJmZ0U2VllpZmppbmN2SlZQZ0NoVk9KU1pYUlk?oc=5",
+       "published_at": "2026-11-27T06:20:04+08:00"
+      },
+      {
+       "name": "Google News · 广东疫情",
+       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQemdPQnhUOENIY3I2MjRfdWQtTHhraEhnUXgwVlhVV2U1QUdQQ3NudUtMN2NSZUxtTllzT3pPbXFOSm01d3lhMlh3TUNVS09kZm1FbFg2VEZKMUlaMmFZVFVkbWlWNkZNbEtTMFJ5aTFrT3VJLVM1ZlFOem84dEdhSUExZw?oc=5",
+       "published_at": "2026-11-27T01:20:04+08:00"
+      },
+      {
+       "name": "Google News · 广东疫情",
+       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBaZ2lfRUdpVEk3R21SWEh2YllVeWJVWjR0T0xPdm43WEp0UW44dXZJaG1mbXdzM2YzTnlLM083cXhqYXFzYjBRMkkxMnE4WnFxWmhLM0VlNTYyWmc2YWlhSmJBUC0xaW84?oc=5",
+       "published_at": "2026-11-26T12:20:04+08:00"
+      }
+     ],
+     "source_count": 6,
+     "tags": [
+      "gd",
+      "gnews"
+     ]
+    },
+    {
      "id": "sig-950e53d0c2ce443f",
      "category": "health",
      "kind": "signal",
@@ -2038,7 +2175,7 @@
      "source_name": "Google News · 广东疫情",
      "source_id": "gnews-health-gd",
      "published_at": "2026-12-01T00:20:06+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2077,7 +2214,7 @@
      "source_name": "Google News · 广东疫情",
      "source_id": "gnews-health-gd",
      "published_at": "2026-11-30T17:20:03+08:00",
-     "age_h": 12.0,
+     "age_h": 13.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2105,64 +2242,6 @@
      ]
     },
     {
-     "id": "sig-af8d83721880681b",
-     "category": "health",
-     "kind": "signal",
-     "tier": "read",
-     "score": 24.5,
-     "title": "Congo's Ebola outbreak passes 12,000 confirmed cases and 5,904 deaths - MLQ.ai",
-     "summary": "Congo's Ebola outbreak passes 12,000 confirmed cases and 5,904 deaths MLQ.ai",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVkRoaEQ2aVdDSHJwNF8yM3kzeVlOZUQ2R1Z0eE9zMnBXU2NUckw3R3JSNWUzN0pZaVYwYnFBcXBUTkN5cUthR2lIcGNKNHc3OFExd2dEZ010dFhJQ3NMQmNJRGxhN0JUbHZ3NXZpYW5rWG1rXzNfc1ZwMURpZWJuODhVT2dpeWVSSWM3SVhPajQ?oc=5",
-     "source_name": "Google News · WHO 疫情通报",
-     "source_id": "gnews-who",
-     "published_at": "2026-11-30T00:20:11+08:00",
-     "age_h": 29.0,
-     "cvss": null,
-     "in_the_wild": false,
-     "flags": [
-      "传染病"
-     ],
-     "why": "疫情相关通报",
-     "action": "",
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Google News · WHO 疫情通报",
-       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVkRoaEQ2aVdDSHJwNF8yM3kzeVlOZUQ2R1Z0eE9zMnBXU2NUckw3R3JSNWUzN0pZaVYwYnFBcXBUTkN5cUthR2lIcGNKNHc3OFExd2dEZ010dFhJQ3NMQmNJRGxhN0JUbHZ3NXZpYW5rWG1rXzNfc1ZwMURpZWJuODhVT2dpeWVSSWM3SVhPajQ?oc=5",
-       "published_at": "2026-11-30T00:20:11+08:00"
-      },
-      {
-       "name": "Google News · WHO 疫情通报",
-       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5uQzZ2Z05RVGJOSUNFUUc5MkFqWG01c2FkQjA0TllLdGY2cGc2MFplakYwWFVlcGFiWVlIdy1FWnAzVkJIejNtMk9FU0Z2QWhfUXFVSW9Qd2UwV1JiaGlKRjVVYi1qZ0NYOE1yT1BTRlNRdGc?oc=5",
-       "published_at": "2026-11-29T12:20:04+08:00"
-      },
-      {
-       "name": "Google News · WHO 疫情通报",
-       "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPaEpNcnRpRFlRX21GRW9DeTYwcXdILWdhWjYzNU03YUlQQXFBTFN5Z05Vc1B0MlRRa0NmZmQ0Y1JMYnNSTDlCb1BBTGZ4X25DOEZOVldpOUtHX1NXNF9ZXzZ3SUVGRE9SeDhsbEVvbzQ2dmxQYVBXUmdUYm9UdmNjM0x4NWdzSjNPZGFYQWtUUWZrdDZOTWdtVVNoSDdMU1E4OFhaSjEwcERVT3NCU3RJc1E1QnRHeDZ2UXpLdzdEZnhlaVFhNlAwX1YyZ3NIYWpGc2lfTDZVNTNFdHlHUVV3X01IUG5DM1laLXRXa3Q1dzNPc2ZybzgzSWV6ZEx5NWNqZEMzQlFDT3FPanJiUEE?oc=5",
-       "published_at": "2026-11-29T08:20:03+08:00"
-      },
-      {
-       "name": "Google News · WHO 疫情通报",
-       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5Cdk1qbkU5dEpLRVNybXVHcU1LNGdGQngxRGwwUzk1WG9KWVUzRWROM04yUXhaZjViazBISWptSkg2SFNubG56TEFQYUZBY3A0NjFxWFowNUNDemMyNktFQmRWU0RRTmdyTkxfLUY1ZV83b2FTQ0NKdlVKQmM?oc=5",
-       "published_at": "2026-11-29T03:20:06+08:00"
-      },
-      {
-       "name": "Google News · WHO 疫情通报",
-       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWWZnWjVwU3ZKQ19SWkFOWTVrb2FIMUhadkN5bHBIc0JxUWV1c09mTDBiVElxRFE1WEhITHRVZWNqZlFxM2Rxb2FoWGFZeTk2Q0lKT1Q2dDYxdkREVGR3Tmk3d3Vzd0lWWER0M2FSSGxDVWNmRW41WHdEajBycklPSjhRMUl5dEhEc0tTc1RTTVVtdy1lODhMdEgyZm12SXJoeFNBYXI1RF9xX3hPQnZfWtIBtgFBVV95cUxQWWpCTk1xMHhwU2JrQVVmNGlod1R6cmVIdTd0ZzlMVUIyT2hGUmE4RXF1UllUS1FfQ0RxYlppUEk0MTVidmdQQ2J2LVZJMG9mUTJ2YlR5dEM0Z0xiQkxYTTdSVGE4Q2R6VjZ3dDQzSFBQT0RMblBfZVd0bXhkNVlzWG41LS1fdWRPY290STN3MWpDNzhWa3NpcUVSMGNfeWVXRGpNNElyTC1tZTJnX0c5Q3hhUGdYdw?oc=5",
-       "published_at": "2026-11-28T12:20:04+08:00"
-      }
-     ],
-     "source_count": 5,
-     "tags": [
-      "gnews",
-      "who"
-     ]
-    },
-    {
      "id": "sig-e53db6b38e17b31f",
      "category": "health",
      "kind": "signal",
@@ -2174,7 +2253,7 @@
      "source_name": "Google News · 广东疫情",
      "source_id": "gnews-health-gd",
      "published_at": "2026-11-28T15:20:04+08:00",
-     "age_h": 62.0,
+     "age_h": 63.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2221,6 +2300,59 @@
      ]
     },
     {
+     "id": "sig-af8d83721880681b",
+     "category": "health",
+     "kind": "signal",
+     "tier": "read",
+     "score": 21.5,
+     "title": "Congo's Ebola outbreak passes 12,000 confirmed cases and 5,904 deaths - MLQ.ai",
+     "summary": "Congo's Ebola outbreak passes 12,000 confirmed cases and 5,904 deaths MLQ.ai",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVkRoaEQ2aVdDSHJwNF8yM3kzeVlOZUQ2R1Z0eE9zMnBXU2NUckw3R3JSNWUzN0pZaVYwYnFBcXBUTkN5cUthR2lIcGNKNHc3OFExd2dEZ010dFhJQ3NMQmNJRGxhN0JUbHZ3NXZpYW5rWG1rXzNfc1ZwMURpZWJuODhVT2dpeWVSSWM3SVhPajQ?oc=5",
+     "source_name": "Google News · WHO 疫情通报",
+     "source_id": "gnews-who",
+     "published_at": "2026-11-30T00:20:11+08:00",
+     "age_h": 30.0,
+     "cvss": null,
+     "in_the_wild": false,
+     "flags": [
+      "传染病"
+     ],
+     "why": "疫情相关通报",
+     "action": "",
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Google News · WHO 疫情通报",
+       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVkRoaEQ2aVdDSHJwNF8yM3kzeVlOZUQ2R1Z0eE9zMnBXU2NUckw3R3JSNWUzN0pZaVYwYnFBcXBUTkN5cUthR2lIcGNKNHc3OFExd2dEZ010dFhJQ3NMQmNJRGxhN0JUbHZ3NXZpYW5rWG1rXzNfc1ZwMURpZWJuODhVT2dpeWVSSWM3SVhPajQ?oc=5",
+       "published_at": "2026-11-30T00:20:11+08:00"
+      },
+      {
+       "name": "Google News · WHO 疫情通报",
+       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5uQzZ2Z05RVGJOSUNFUUc5MkFqWG01c2FkQjA0TllLdGY2cGc2MFplakYwWFVlcGFiWVlIdy1FWnAzVkJIejNtMk9FU0Z2QWhfUXFVSW9Qd2UwV1JiaGlKRjVVYi1qZ0NYOE1yT1BTRlNRdGc?oc=5",
+       "published_at": "2026-11-29T12:20:04+08:00"
+      },
+      {
+       "name": "Google News · WHO 疫情通报",
+       "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPaEpNcnRpRFlRX21GRW9DeTYwcXdILWdhWjYzNU03YUlQQXFBTFN5Z05Vc1B0MlRRa0NmZmQ0Y1JMYnNSTDlCb1BBTGZ4X25DOEZOVldpOUtHX1NXNF9ZXzZ3SUVGRE9SeDhsbEVvbzQ2dmxQYVBXUmdUYm9UdmNjM0x4NWdzSjNPZGFYQWtUUWZrdDZOTWdtVVNoSDdMU1E4OFhaSjEwcERVT3NCU3RJc1E1QnRHeDZ2UXpLdzdEZnhlaVFhNlAwX1YyZ3NIYWpGc2lfTDZVNTNFdHlHUVV3X01IUG5DM1laLXRXa3Q1dzNPc2ZybzgzSWV6ZEx5NWNqZEMzQlFDT3FPanJiUEE?oc=5",
+       "published_at": "2026-11-29T08:20:03+08:00"
+      },
+      {
+       "name": "Google News · WHO 疫情通报",
+       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5Cdk1qbkU5dEpLRVNybXVHcU1LNGdGQngxRGwwUzk1WG9KWVUzRWROM04yUXhaZjViazBISWptSkg2SFNubG56TEFQYUZBY3A0NjFxWFowNUNDemMyNktFQmRWU0RRTmdyTkxfLUY1ZV83b2FTQ0NKdlVKQmM?oc=5",
+       "published_at": "2026-11-29T03:20:06+08:00"
+      }
+     ],
+     "source_count": 4,
+     "tags": [
+      "gnews",
+      "who"
+     ]
+    },
+    {
      "id": "sig-2b88f956ddb99d48",
      "category": "health",
      "kind": "signal",
@@ -2232,7 +2364,7 @@
      "source_name": "Google News · WHO 疫情通报",
      "source_id": "gnews-who",
      "published_at": "2026-12-01T03:20:02+08:00",
-     "age_h": 2.0,
+     "age_h": 3.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2275,7 +2407,7 @@
      "source_name": "WHO 新闻稿",
      "source_id": "who-news",
      "published_at": "2026-12-01T00:20:29+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2312,7 +2444,7 @@
      "source_name": "WHO 新闻稿",
      "source_id": "who-news",
      "published_at": "2026-12-01T00:20:29+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2349,7 +2481,7 @@
      "source_name": "WHO 新闻稿",
      "source_id": "who-news",
      "published_at": "2026-12-01T00:20:29+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2380,7 +2512,7 @@
    "key": "tech",
    "name": "🧠 科技圈热点",
    "sub": "Techmeme / HN / Lobsters / Phoronix",
-   "total": 215,
+   "total": 212,
    "items": [
     {
      "id": "sig-501f3815cb039ef9",
@@ -2394,7 +2526,7 @@
      "source_name": "Proxmox 官方论坛",
      "source_id": "proxmox-forum",
      "published_at": "2026-12-01T00:20:16+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2437,7 +2569,7 @@
      "source_name": "PostgreSQL 新闻",
      "source_id": "postgres-news",
      "published_at": "2026-11-30T00:20:19+08:00",
-     "age_h": 29.0,
+     "age_h": 30.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2475,7 +2607,7 @@
      "source_name": "Proxmox 官方论坛",
      "source_id": "proxmox-forum",
      "published_at": "2026-11-27T16:20:11+08:00",
-     "age_h": 85.0,
+     "age_h": 86.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2513,7 +2645,7 @@
      "source_name": "Proxmox 官方论坛",
      "source_id": "proxmox-forum",
      "published_at": "2026-12-01T04:20:08+08:00",
-     "age_h": 1.0,
+     "age_h": 2.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [],
@@ -2558,81 +2690,6 @@
      ]
     },
     {
-     "id": "sig-0b95762c998a074e",
-     "category": "tech",
-     "kind": "signal",
-     "tier": "read",
-     "score": 40.0,
-     "title": "UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was \"AI-enabled\" and he is \"drawing a line in the sand\" on AI control (Financial Times)",
-     "summary": "Financial Times : UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was AI-enabled and he is drawing a line in the sand on AI control Prime minister warns development of the technology without human controls poses potentially significant consequences for harm",
-     "url": "https://www.techmeme.com/261130/p27#a261130p27",
-     "source_name": "Techmeme（推特科技圈人工版）",
-     "source_id": "techmeme",
-     "published_at": "2026-12-01T01:20:04+08:00",
-     "age_h": 4.0,
-     "cvss": null,
-     "in_the_wild": false,
-     "flags": [],
-     "why": "圈内在聊嘅大事",
-     "action": "",
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261130/p27#a261130p27",
-       "published_at": "2026-12-01T01:20:04+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261129/p20#a261129p20",
-       "published_at": "2026-11-30T12:20:05+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261129/p2#a261129p2",
-       "published_at": "2026-11-30T00:20:08+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261129/p8#a261129p8",
-       "published_at": "2026-11-30T00:20:08+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261128/p7#a261128p7",
-       "published_at": "2026-11-29T00:21:23+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261127/p12#a261127p12",
-       "published_at": "2026-11-28T03:20:05+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261127/p11#a261127p11",
-       "published_at": "2026-11-28T03:20:05+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261126/p14#a261126p14",
-       "published_at": "2026-11-27T00:21:03+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
-       "url": "https://www.techmeme.com/261126/p4#a261126p4",
-       "published_at": "2026-11-26T15:20:10+08:00"
-      }
-     ],
-     "source_count": 9,
-     "tags": [
-      "buzz"
-     ]
-    },
-    {
      "id": "sig-cd23978a76ed0891",
      "category": "tech",
      "kind": "signal",
@@ -2644,7 +2701,7 @@
      "source_name": "Proxmox 官方论坛",
      "source_id": "proxmox-forum",
      "published_at": "2026-12-01T00:20:16+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [],
@@ -2690,7 +2747,7 @@
      "source_name": "Techmeme（推特科技圈人工版）",
      "source_id": "techmeme",
      "published_at": "2026-12-01T04:20:03+08:00",
-     "age_h": 1.0,
+     "age_h": 2.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [],
@@ -2749,6 +2806,76 @@
      ]
     },
     {
+     "id": "sig-0b95762c998a074e",
+     "category": "tech",
+     "kind": "signal",
+     "tier": "read",
+     "score": 37.0,
+     "title": "UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was \"AI-enabled\" and he is \"drawing a line in the sand\" on AI control (Financial Times)",
+     "summary": "Financial Times : UK PM Andy Burnham says a cyber attack on the Department for Work and Pensions last week was AI-enabled and he is drawing a line in the sand on AI control Prime minister warns development of the technology without human controls poses potentially significant consequences for harm",
+     "url": "https://www.techmeme.com/261130/p27#a261130p27",
+     "source_name": "Techmeme（推特科技圈人工版）",
+     "source_id": "techmeme",
+     "published_at": "2026-12-01T01:20:04+08:00",
+     "age_h": 5.0,
+     "cvss": null,
+     "in_the_wild": false,
+     "flags": [],
+     "why": "圈内在聊嘅大事",
+     "action": "",
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261130/p27#a261130p27",
+       "published_at": "2026-12-01T01:20:04+08:00"
+      },
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261129/p20#a261129p20",
+       "published_at": "2026-11-30T12:20:05+08:00"
+      },
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261129/p2#a261129p2",
+       "published_at": "2026-11-30T00:20:08+08:00"
+      },
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261129/p8#a261129p8",
+       "published_at": "2026-11-30T00:20:08+08:00"
+      },
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261128/p7#a261128p7",
+       "published_at": "2026-11-29T00:21:23+08:00"
+      },
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261127/p12#a261127p12",
+       "published_at": "2026-11-28T03:20:05+08:00"
+      },
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261126/p14#a261126p14",
+       "published_at": "2026-11-27T00:21:03+08:00"
+      },
+      {
+       "name": "Techmeme（推特科技圈人工版）",
+       "url": "https://www.techmeme.com/261126/p4#a261126p4",
+       "published_at": "2026-11-26T15:20:10+08:00"
+      }
+     ],
+     "source_count": 8,
+     "tags": [
+      "buzz"
+     ]
+    },
+    {
      "id": "sig-af17318c693b84ad",
      "category": "tech",
      "kind": "signal",
@@ -2760,7 +2887,7 @@
      "source_name": "Cloudflare 博客",
      "source_id": "cloudflare-blog",
      "published_at": "2026-12-01T00:20:20+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2808,7 +2935,7 @@
      "source_name": "Techmeme（推特科技圈人工版）",
      "source_id": "techmeme",
      "published_at": "2026-12-01T03:20:02+08:00",
-     "age_h": 2.0,
+     "age_h": 3.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [],
@@ -2873,7 +3000,7 @@
      "source_name": "Techmeme（推特科技圈人工版）",
      "source_id": "techmeme",
      "published_at": "2026-12-01T01:20:04+08:00",
-     "age_h": 4.0,
+     "age_h": 5.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [],
@@ -2938,7 +3065,7 @@
      "source_name": "Cloudflare 博客",
      "source_id": "cloudflare-blog",
      "published_at": "2026-12-01T00:20:20+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -2981,7 +3108,7 @@
      "source_name": "InfoQ 中文",
      "source_id": "infoq-cn",
      "published_at": "2026-12-01T00:20:25+08:00",
-     "age_h": 5.0,
+     "age_h": 6.0,
      "cvss": null,
      "in_the_wild": false,
      "flags": [
@@ -3011,18 +3138,18 @@
  ],
  "sideline": [
   {
-   "id": "sig-ba28061b5f7e24f9",
+   "id": "sig-56d8efb414f1110a",
    "category": "health",
    "kind": "signal",
    "tier": "sideline",
-   "score": 106.5,
-   "title": "Hand hygiene in Ebola care facilities - WHO | Regional Office for Africa",
-   "summary": "Hand hygiene in Ebola care facilities WHO | Regional Office for Africa",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUkkyWUZpS0hoZndqTTNxTVBhY2I3ek45dExXdUw2alJkZFNTSmJDdHU2eHZfZzJiY1lyM1ZCa252c2NnMG9oTHpCNlBYOXJzWWhxN3pOYkstRUR6VFQwZTJXYkZCWGIxX0xyZWZVTnRTNEJXalNIYXJ6N2tTVmtkOTlUZXRSWXgxN3lvMTRpVTlXaDFDNHBFUQ?oc=5",
+   "score": 109.5,
+   "title": "Zambia — News - WHO | Regional Office for Africa",
+   "summary": "Zambia — News WHO | Regional Office for Africa",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9MaW1mMVBwc1JELWJaSTA2TWpjSmtsN0xfUU1Vd3lteXF4TDNwNkp4RG91SXlITEtDTVYtUWdmMWVPY2s1YmdUbmNYQjMyTmZRQWN6Mk5qMVpxSElPMWV4dXBlb2g?oc=5",
    "source_name": "Google News · WHO 疫情通报",
    "source_id": "gnews-who",
-   "published_at": "2026-12-01T04:20:03+08:00",
-   "age_h": 1.0,
+   "published_at": "2026-12-01T06:20:04+08:00",
+   "age_h": 0.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3034,6 +3161,11 @@
     "parents": []
    },
    "sources": [
+    {
+     "name": "Google News · WHO 疫情通报",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9MaW1mMVBwc1JELWJaSTA2TWpjSmtsN0xfUU1Vd3lteXF4TDNwNkp4RG91SXlITEtDTVYtUWdmMWVPY2s1YmdUbmNYQjMyTmZRQWN6Mk5qMVpxSElPMWV4dXBlb2g?oc=5",
+     "published_at": "2026-12-01T06:20:04+08:00"
+    },
     {
      "name": "Google News · WHO 疫情通报",
      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUkkyWUZpS0hoZndqTTNxTVBhY2I3ek45dExXdUw2alJkZFNTSmJDdHU2eHZfZzJiY1lyM1ZCa252c2NnMG9oTHpCNlBYOXJzWWhxN3pOYkstRUR6VFQwZTJXYkZCWGIxX0xyZWZVTnRTNEJXalNIYXJ6N2tTVmtkOTlUZXRSWXgxN3lvMTRpVTlXaDFDNHBFUQ?oc=5",
@@ -3190,7 +3322,7 @@
      "published_at": "2026-11-28T00:20:06+08:00"
     }
    ],
-   "source_count": 31,
+   "source_count": 32,
    "tags": [
     "gnews",
     "who"
@@ -3201,14 +3333,14 @@
    "category": "health",
    "kind": "signal",
    "tier": "sideline",
-   "score": 91.5,
+   "score": 88.5,
    "title": "Universal Health Coverage (UHC) High-level Forum 2026 - Affordable health care, right here, right now - World Health Organization (WHO)",
    "summary": "Universal Health Coverage (UHC) High-level Forum 2026 - Affordable health care, right here, right now World Health Organization (WHO)",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNV1VMQXk5Z2MtRGNPY1hFbl9IVm5vbFRyWkowaVYzM000eUh3blphYnVMalc5TXQ3cDZTbVZLb0F6MnhYU3d2OUwya3U5NzNBR2hxc0UyYkpoanRrakxDSVR3MlRsc21sbE1sakJkckpfWU94YXRHWGpRV1FOaUVJangzN2NaOHhXcFZ5TzlDRl9jMTBPbFl0dFdzODUzT2tEdk9sSC1Ub2FBM0M0NmNyZ01GSVJoSUxIV250VHN5dmhKV1E?oc=5",
    "source_name": "Google News · WHO 疫情通报",
    "source_id": "gnews-who",
    "published_at": "2026-12-01T05:20:03+08:00",
-   "age_h": 0.0,
+   "age_h": 1.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3327,11 +3459,6 @@
     },
     {
      "name": "Google News · WHO 疫情通报",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ua3liQ2Vnc0FXWjVvN2FhOXV4T0tfTU9aX05hLUIxZVJnaHdlV2wyTVVQR2wtWFEwOFEyWHE5VElNbWZVZzlQaXMzVnZwaXVEWmF2azBzZlhJNzZ4WHVFSVpBR1VWV2FFNFM5b0VQSnZyRVFMbzFSWEtn?oc=5",
-     "published_at": "2026-11-27T00:20:18+08:00"
-    },
-    {
-     "name": "Google News · WHO 疫情通报",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdWtTaUw2R20zb1NZNzAxVlNBaGpmb0JHWlYtWm1odXVheldwWktPeWNnaW9PekQtTm1CVXFOdm1ReUpBeDVjVy1GaHBvV3JtMHBJc0x6VG0ybUhrNm5pNTJ5Ukp6My1BeGRDVUV0OFZ5Y0xERjhjbmdtZFc4czEwZFk4MHBFX3B3TnpCRlg3azNfVnFUSXlLSmd4cm1Xa2MtbHd1aDJxWHRsSFZO?oc=5",
      "published_at": "2026-11-27T00:20:18+08:00"
     },
@@ -3351,7 +3478,7 @@
      "published_at": "2026-11-27T00:20:18+08:00"
     }
    ],
-   "source_count": 26,
+   "source_count": 25,
    "tags": [
     "gnews",
     "who"
@@ -3369,7 +3496,7 @@
    "source_name": "selfh.st 自托管周报",
    "source_id": "selfh-st",
    "published_at": "2026-12-01T00:20:59+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3469,7 +3596,7 @@
    "source_name": "LWN 头条",
    "source_id": "lwn-headlines",
    "published_at": "2026-12-01T00:20:23+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3534,7 +3661,7 @@
    "source_name": "Google News · WHO 疫情通报",
    "source_id": "gnews-who",
    "published_at": "2026-12-01T04:20:03+08:00",
-   "age_h": 1.0,
+   "age_h": 2.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3615,7 +3742,7 @@
    "source_name": "PostgreSQL 新闻",
    "source_id": "postgres-news",
    "published_at": "2026-12-01T00:20:19+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3652,12 +3779,12 @@
    "tier": "sideline",
    "score": 32.0,
    "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-   "summary": "HN 693 分 · 367 评论",
+   "summary": "HN 729 分 · 380 评论",
    "url": "https://github.com/QuixiAI/nvdriver",
    "source_name": "Hacker News 头条",
    "source_id": "hn",
    "published_at": "2026-11-30T20:24:47+08:00",
-   "age_h": 8.9,
+   "age_h": 9.9,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3699,7 +3826,7 @@
    "source_name": "Google News · 广东疫情",
    "source_id": "gnews-health-gd",
    "published_at": "2026-12-01T04:20:02+08:00",
-   "age_h": 1.0,
+   "age_h": 2.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3760,7 +3887,7 @@
    "source_name": "LWN 头条",
    "source_id": "lwn-headlines",
    "published_at": "2026-12-01T00:20:23+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3800,7 +3927,7 @@
    "source_name": "Caddy 社区",
    "source_id": "caddy-community",
    "published_at": "2026-12-01T00:20:19+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3836,7 +3963,7 @@
    "source_name": "Caddy 社区",
    "source_id": "caddy-community",
    "published_at": "2026-12-01T00:20:19+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3872,7 +3999,7 @@
    "source_name": "PostgreSQL 新闻",
    "source_id": "postgres-news",
    "published_at": "2026-12-01T00:20:19+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3908,7 +4035,7 @@
    "source_name": "Caddy 社区",
    "source_id": "caddy-community",
    "published_at": "2026-12-01T00:20:19+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3944,7 +4071,7 @@
    "source_name": "Docker 博客",
    "source_id": "docker-blog",
    "published_at": "2026-12-01T00:20:22+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -3985,7 +4112,7 @@
    "source_name": "Phoronix（Linux 硬件/内核）",
    "source_id": "phoronix",
    "published_at": "2026-12-01T00:20:06+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -4025,7 +4152,7 @@
    "source_name": "Phoronix（Linux 硬件/内核）",
    "source_id": "phoronix",
    "published_at": "2026-12-01T00:20:06+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -4065,7 +4192,7 @@
    "source_name": "Phoronix（Linux 硬件/内核）",
    "source_id": "phoronix",
    "published_at": "2026-12-01T00:20:06+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -4105,7 +4232,7 @@
    "source_name": "Google News · 广东疫情",
    "source_id": "gnews-health-gd",
    "published_at": "2026-12-01T04:20:02+08:00",
-   "age_h": 1.0,
+   "age_h": 2.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [
@@ -4148,7 +4275,7 @@
    "source_name": "Google News · 广东疫情",
    "source_id": "gnews-health-gd",
    "published_at": "2026-12-01T02:20:09+08:00",
-   "age_h": 3.0,
+   "age_h": 4.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [
@@ -4191,7 +4318,7 @@
    "source_name": "Cloudflare 博客",
    "source_id": "cloudflare-blog",
    "published_at": "2026-12-01T00:20:20+08:00",
-   "age_h": 5.0,
+   "age_h": 6.0,
    "cvss": null,
    "in_the_wild": false,
    "flags": [],
@@ -4242,7 +4369,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 0.8
+   "seconds": 1.2
   },
   {
    "id": "nvd-critical",
@@ -4250,8 +4377,8 @@
    "category": "security",
    "ok": true,
    "error": null,
-   "items": 46,
-   "seconds": 1.3
+   "items": 49,
+   "seconds": 1.5
   },
   {
    "id": "cisa-kev",
@@ -4268,8 +4395,8 @@
    "category": "security",
    "ok": true,
    "error": null,
-   "items": 6,
-   "seconds": 1.3
+   "items": 8,
+   "seconds": 8.1
   },
   {
    "id": "gnews-health-gd",
@@ -4278,7 +4405,7 @@
    "ok": true,
    "error": null,
    "items": 13,
-   "seconds": 0.9
+   "seconds": 7.5
   },
   {
    "id": "gnews-who",
@@ -4286,8 +4413,8 @@
    "category": "health",
    "ok": true,
    "error": null,
-   "items": 17,
-   "seconds": 1.4
+   "items": 24,
+   "seconds": 7.7
   },
   {
    "id": "techmeme",
@@ -4296,7 +4423,7 @@
    "ok": true,
    "error": null,
    "items": 12,
-   "seconds": 0.8
+   "seconds": 0.6
   },
   {
    "id": "hn",
@@ -4304,8 +4431,8 @@
    "category": "tech",
    "ok": true,
    "error": null,
-   "items": 22,
-   "seconds": 1.4
+   "items": 24,
+   "seconds": 2.2
   },
   {
    "id": "lobsters",
@@ -4323,7 +4450,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.7
+   "seconds": 0.6
   },
   {
    "id": "debian-dsa",
@@ -4341,7 +4468,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.4
+   "seconds": 1.5
   },
   {
    "id": "gentoo-glsa",
@@ -4350,7 +4477,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "ghsa-critical",
@@ -4359,7 +4486,7 @@
    "ok": true,
    "error": null,
    "items": 6,
-   "seconds": 1.4
+   "seconds": 1.2
   },
   {
    "id": "rustsec",
@@ -4377,7 +4504,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.1
+   "seconds": 1.6
   },
   {
    "id": "sans-isc",
@@ -4404,7 +4531,7 @@
    "ok": true,
    "error": null,
    "items": 5,
-   "seconds": 1.8
+   "seconds": 1.6
   },
   {
    "id": "unit42",
@@ -4413,7 +4540,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.6
+   "seconds": 1.8
   },
   {
    "id": "securelist",
@@ -4422,7 +4549,7 @@
    "ok": true,
    "error": null,
    "items": 8,
-   "seconds": 1.9
+   "seconds": 1.7
   },
   {
    "id": "mssecblog",
@@ -4431,7 +4558,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 3.4
+   "seconds": 4.0
   },
   {
    "id": "msrc",
@@ -4440,7 +4567,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 9.1
+   "seconds": 7.1
   },
   {
    "id": "schneier",
@@ -4458,7 +4585,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.0
+   "seconds": 0.9
   },
   {
    "id": "anquanke",
@@ -4467,7 +4594,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.6
+   "seconds": 0.7
   },
   {
    "id": "xz-aliyun",
@@ -4476,7 +4603,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
    "id": "freebuf",
@@ -4494,7 +4621,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.8
+   "seconds": 0.9
   },
   {
    "id": "caddy-community",
@@ -4503,7 +4630,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 3.3
+   "seconds": 3.0
   },
   {
    "id": "caddy-releases",
@@ -4512,7 +4639,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 3.3
+   "seconds": 3.0
   },
   {
    "id": "redis-releases",
@@ -4521,7 +4648,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.3
+   "seconds": 1.1
   },
   {
    "id": "grafana-rel",
@@ -4539,7 +4666,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.1
+   "seconds": 2.0
   },
   {
    "id": "postgres-news",
@@ -4548,7 +4675,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.1
+   "seconds": 1.4
   },
   {
    "id": "docker-blog",
@@ -4557,7 +4684,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 4.8
+   "seconds": 2.1
   },
   {
    "id": "cloudflare-blog",
@@ -4566,7 +4693,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 1.0
   },
   {
    "id": "mihomo-rel",
@@ -4575,7 +4702,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.3
+   "seconds": 2.0
   },
   {
    "id": "immich-rel",
@@ -4584,7 +4711,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.3
+   "seconds": 1.6
   },
   {
    "id": "selfh-st",
@@ -4593,7 +4720,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.1
+   "seconds": 1.9
   },
   {
    "id": "jeffgeerling",
@@ -4602,7 +4729,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.7
+   "seconds": 1.0
   },
   {
    "id": "linux-kernel-releases",
@@ -4611,7 +4738,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 0.7
+   "seconds": 0.8
   },
   {
    "id": "lwn-headlines",
@@ -4629,7 +4756,7 @@
    "ok": true,
    "error": null,
    "items": 6,
-   "seconds": 0.8
+   "seconds": 0.9
   },
   {
    "id": "ars-technica",
@@ -4647,7 +4774,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 1.0
   },
   {
    "id": "go-blog",
@@ -4656,7 +4783,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.9
+   "seconds": 28.9
   },
   {
    "id": "rust-blog",
@@ -4674,7 +4801,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.4
+   "seconds": 2.0
   },
   {
    "id": "solidot",
@@ -4683,7 +4810,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
    "id": "infoq-cn",
@@ -4710,7 +4837,7 @@
    "ok": true,
    "error": null,
    "items": 3,
-   "seconds": 1.1
+   "seconds": 0.8
   },
   {
    "id": "hko-warning",
@@ -4719,7 +4846,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 1.1
+   "seconds": 1.0
   },
   {
    "id": "hko-current",
@@ -4728,7 +4855,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 1.1
+   "seconds": 1.0
   },
   {
    "id": "who-news",
@@ -4737,15 +4864,15 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.6
+   "seconds": 1.5
   }
  ],
  "stats": {
-  "facts_in": 2062,
+  "facts_in": 2067,
   "clusters": 1230,
   "items": 1236,
   "dropped_noise": 4,
-  "ledger_rows": "10734→10632"
+  "ledger_rows": "10758→10650"
  },
  "disclaimer": "只做信息整理，不替代官方公告；行动建议需人判断。"
 }
