@@ -1,69 +1,63 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-09T06:11:35+00:00",
-  "source_updated": "2026-12-09T01:40:22.729090+00:00",
+  "generated_at": "2026-12-09T21:46:32+00:00",
+  "source_updated": "2026-12-09T09:48:51.328652+00:00",
   "summary": {
     "status": "warn",
-    "checks_passed": 3,
+    "checks_passed": 2,
     "checks_total": 4
   },
   "checks": [
     {
       "id": "coverage.title",
       "label": "标题中立化覆盖率",
-      "status": "pass",
+      "status": "warn",
       "threshold": ">= 0.90",
-      "observed": 0.94,
+      "observed": 0.8467,
       "metric": {
-        "processed": 282,
+        "processed": 254,
         "total": 300
       },
-      "detail": "18/300 条标题与英文原文完全相同，未走中立化"
+      "detail": "46/300 条标题与英文原文完全相同，未走中立化"
     },
     {
       "id": "coverage.summary",
       "label": "摘要中立化覆盖率",
       "status": "pass",
       "threshold": ">= 0.90",
-      "observed": 1.0,
+      "observed": 0.9733,
       "metric": {
-        "processed": 300,
+        "processed": 292,
         "total": 300
       },
-      "detail": "0/300 条摘要与英文原文完全相同，未走中立化"
+      "detail": "8/300 条摘要与英文原文完全相同，未走中立化"
     },
     {
       "id": "coverage.by_source",
       "label": "按来源覆盖率",
       "status": "warn",
       "threshold": "0% 源占比 < 0.50",
-      "observed": 0.94,
+      "observed": 0.8467,
       "metric": {
         "zero_rate_sources": 1,
-        "sources_total": 28
+        "sources_total": 32
       },
-      "detail": "1 个源加工率为 0（共 28 个源）：中新网健康"
+      "detail": "1 个源加工率为 0（共 32 个源）：中新网生活"
     },
     {
       "id": "neutrality",
       "label": "中立度残留",
       "status": "pass",
       "threshold": "<= 0.05",
-      "observed": 0.0035,
+      "observed": 0.0039,
       "metric": {
-        "processed": 282,
+        "processed": 254,
         "hits": 1
       },
-      "detail": "已加工 282 条中 1 条仍含情绪/反讽残留（0.4%）"
+      "detail": "已加工 254 条中 1 条仍含情绪/反讽残留（0.4%）"
     }
   ],
   "by_source": [
-    {
-      "source": "Al Jazeera",
-      "total": 20,
-      "processed": 20,
-      "rate": 1.0
-    },
     {
       "source": "Phys.org",
       "total": 20,
@@ -71,45 +65,57 @@
       "rate": 1.0
     },
     {
-      "source": "TechRadar",
+      "source": "界面新闻",
       "total": 20,
-      "processed": 20,
+      "processed": 17,
+      "rate": 0.85
+    },
+    {
+      "source": "Al Jazeera",
+      "total": 19,
+      "processed": 19,
       "rate": 1.0
     },
     {
       "source": "Variety",
-      "total": 20,
-      "processed": 20,
+      "total": 19,
+      "processed": 19,
       "rate": 1.0
+    },
+    {
+      "source": "中新网社会",
+      "total": 17,
+      "processed": 4,
+      "rate": 0.2353
+    },
+    {
+      "source": "中新网财经",
+      "total": 16,
+      "processed": 8,
+      "rate": 0.5
+    },
+    {
+      "source": "BBC",
+      "total": 15,
+      "processed": 15,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网",
+      "total": 15,
+      "processed": 5,
+      "rate": 0.3333
     },
     {
       "source": "Deadline",
-      "total": 19,
-      "processed": 19,
+      "total": 14,
+      "processed": 14,
       "rate": 1.0
     },
     {
-      "source": "Engadget",
-      "total": 19,
-      "processed": 19,
-      "rate": 1.0
-    },
-    {
-      "source": "Hollywood Reporter",
-      "total": 18,
-      "processed": 18,
-      "rate": 1.0
-    },
-    {
-      "source": "MarketWatch",
-      "total": 17,
-      "processed": 17,
-      "rate": 1.0
-    },
-    {
-      "source": "France 24",
-      "total": 16,
-      "processed": 16,
+      "source": "TechRadar",
+      "total": 13,
+      "processed": 13,
       "rate": 1.0
     },
     {
@@ -119,21 +125,27 @@
       "rate": 1.0
     },
     {
-      "source": "CNET",
+      "source": "中新网文化",
+      "total": 12,
+      "processed": 3,
+      "rate": 0.25
+    },
+    {
+      "source": "Financial Times",
       "total": 11,
       "processed": 11,
       "rate": 1.0
     },
     {
-      "source": "TechCrunch",
+      "source": "Hollywood Reporter",
       "total": 11,
       "processed": 11,
       "rate": 1.0
     },
     {
-      "source": "The Verge",
-      "total": 11,
-      "processed": 11,
+      "source": "France 24",
+      "total": 10,
+      "processed": 10,
       "rate": 1.0
     },
     {
@@ -143,95 +155,107 @@
       "rate": 1.0
     },
     {
-      "source": "中新网",
+      "source": "Wired",
       "total": 10,
-      "processed": 3,
-      "rate": 0.3
+      "processed": 10,
+      "rate": 1.0
     },
     {
-      "source": "界面新闻",
-      "total": 10,
-      "processed": 8,
-      "rate": 0.8
-    },
-    {
-      "source": "BBC",
+      "source": "中新网健康",
       "total": 9,
-      "processed": 9,
-      "rate": 1.0
-    },
-    {
-      "source": "Ars Technica",
-      "total": 7,
       "processed": 7,
+      "rate": 0.7778
+    },
+    {
+      "source": "MarketWatch",
+      "total": 8,
+      "processed": 8,
       "rate": 1.0
     },
     {
-      "source": "中新网社会",
-      "total": 7,
-      "processed": 2,
-      "rate": 0.2857
-    },
-    {
-      "source": "Financial Times",
+      "source": "DW",
       "total": 6,
       "processed": 6,
       "rate": 1.0
     },
     {
-      "source": "NPR",
-      "total": 6,
-      "processed": 6,
-      "rate": 1.0
-    },
-    {
-      "source": "中新网财经",
-      "total": 6,
-      "processed": 5,
-      "rate": 0.8333
-    },
-    {
-      "source": "The Next Web",
+      "source": "CNET",
       "total": 5,
       "processed": 5,
       "rate": 1.0
     },
     {
-      "source": "ZDNet",
+      "source": "Engadget",
+      "total": 5,
+      "processed": 5,
+      "rate": 1.0
+    },
+    {
+      "source": "CBS News",
       "total": 4,
       "processed": 4,
       "rate": 1.0
     },
     {
-      "source": "中新网健康",
+      "source": "NPR",
+      "total": 4,
+      "processed": 4,
+      "rate": 1.0
+    },
+    {
+      "source": "ScienceDaily",
+      "total": 4,
+      "processed": 4,
+      "rate": 1.0
+    },
+    {
+      "source": "TechCrunch",
+      "total": 3,
+      "processed": 3,
+      "rate": 1.0
+    },
+    {
+      "source": "Ars Technica",
       "total": 2,
+      "processed": 2,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网教育",
+      "total": 2,
+      "processed": 2,
+      "rate": 1.0
+    },
+    {
+      "source": "Nature",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
+    },
+    {
+      "source": "The Next Web",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
+    },
+    {
+      "source": "The Verge",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网生活",
+      "total": 1,
       "processed": 0,
       "rate": 0.0
-    },
-    {
-      "source": "中新网文化",
-      "total": 2,
-      "processed": 1,
-      "rate": 0.5
-    },
-    {
-      "source": "CBS News",
-      "total": 1,
-      "processed": 1,
-      "rate": 1.0
-    },
-    {
-      "source": "DW",
-      "total": 1,
-      "processed": 1,
-      "rate": 1.0
     }
   ],
   "neutrality_hits": [
     {
       "source": "MarketWatch",
-      "title": "How to stop money anxiety from ruining your holidays — without ignoring your finances",
-      "zh_title": "如何在不忽视财务状况的情况下，避免金钱焦虑毁掉用户的假期",
+      "title": "How to stop money anxiety from ruining your holidays",
+      "zh_title": "如何避免金钱焦虑毁掉用户的假期",
       "rule": "emotion",
       "matched": "毁掉"
     }
@@ -250,34 +274,38 @@
       "加载中…"
     ],
     "actually_producing": [
-      "Al Jazeera",
       "Phys.org",
-      "TechRadar",
-      "Variety",
-      "Deadline",
-      "Engadget",
-      "Hollywood Reporter",
-      "MarketWatch",
-      "France 24",
-      "CNBC",
-      "CNET",
-      "TechCrunch",
-      "The Verge",
-      "Mashable",
-      "中新网",
       "界面新闻",
-      "BBC",
-      "Ars Technica",
+      "Al Jazeera",
+      "Variety",
       "中新网社会",
-      "Financial Times",
-      "NPR",
       "中新网财经",
-      "The Next Web",
-      "ZDNet",
-      "中新网健康",
+      "BBC",
+      "中新网",
+      "Deadline",
+      "TechRadar",
+      "CNBC",
       "中新网文化",
+      "Financial Times",
+      "Hollywood Reporter",
+      "France 24",
+      "Mashable",
+      "Wired",
+      "中新网健康",
+      "MarketWatch",
+      "DW",
+      "CNET",
+      "Engadget",
       "CBS News",
-      "DW"
+      "NPR",
+      "ScienceDaily",
+      "TechCrunch",
+      "Ars Technica",
+      "中新网教育",
+      "Nature",
+      "The Next Web",
+      "The Verge",
+      "中新网生活"
     ],
     "false_claims": []
   }
