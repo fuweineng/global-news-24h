@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-11T21:29:06+00:00",
-  "source_updated": "2026-12-11T07:56:38.508629+00:00",
+  "generated_at": "2026-12-12T11:31:42+00:00",
+  "source_updated": "2026-12-12T07:59:01.732817+00:00",
   "summary": {
     "status": "pass",
     "checks_passed": 4,
@@ -13,53 +13,59 @@
       "label": "标题中立化覆盖率",
       "status": "pass",
       "threshold": ">= 0.90",
-      "observed": 0.9333,
+      "observed": 1.0,
       "metric": {
-        "processed": 280,
+        "processed": 300,
         "total": 300
       },
-      "detail": "20/300 条标题与英文原文完全相同，未走中立化"
+      "detail": "0/300 条标题与英文原文完全相同，未走中立化"
     },
     {
       "id": "coverage.summary",
       "label": "摘要中立化覆盖率",
       "status": "pass",
       "threshold": ">= 0.90",
-      "observed": 0.9667,
+      "observed": 0.9533,
       "metric": {
-        "processed": 290,
+        "processed": 286,
         "total": 300
       },
-      "detail": "10/300 条摘要与英文原文完全相同，未走中立化"
+      "detail": "14/300 条摘要与英文原文完全相同，未走中立化"
     },
     {
       "id": "coverage.by_source",
       "label": "按来源覆盖率",
       "status": "pass",
       "threshold": "0% 源占比 < 0.50",
-      "observed": 0.9333,
+      "observed": 1.0,
       "metric": {
         "zero_rate_sources": 0,
-        "sources_total": 31
+        "sources_total": 32
       },
-      "detail": "全部 31 个来源均有中立化产出"
+      "detail": "全部 32 个来源均有中立化产出"
     },
     {
       "id": "neutrality",
       "label": "中立度残留",
       "status": "pass",
       "threshold": "<= 0.05",
-      "observed": 0.0036,
+      "observed": 0.0,
       "metric": {
-        "processed": 280,
-        "hits": 1
+        "processed": 300,
+        "hits": 0
       },
-      "detail": "已加工 280 条中 1 条仍含情绪/反讽残留（0.4%）"
+      "detail": "已加工 300 条中 0 条仍含情绪/反讽残留（0.0%）"
     }
   ],
   "by_source": [
     {
-      "source": "BBC",
+      "source": "Al Jazeera",
+      "total": 20,
+      "processed": 20,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网",
       "total": 20,
       "processed": 20,
       "rate": 1.0
@@ -67,47 +73,65 @@
     {
       "source": "界面新闻",
       "total": 20,
-      "processed": 14,
-      "rate": 0.7
+      "processed": 20,
+      "rate": 1.0
     },
     {
-      "source": "中新网财经",
-      "total": 14,
-      "processed": 13,
-      "rate": 0.9286
+      "source": "Phys.org",
+      "total": 19,
+      "processed": 19,
+      "rate": 1.0
+    },
+    {
+      "source": "Mashable",
+      "total": 15,
+      "processed": 15,
+      "rate": 1.0
+    },
+    {
+      "source": "Variety",
+      "total": 15,
+      "processed": 15,
+      "rate": 1.0
     },
     {
       "source": "Deadline",
+      "total": 14,
+      "processed": 14,
+      "rate": 1.0
+    },
+    {
+      "source": "TechRadar",
+      "total": 13,
+      "processed": 13,
+      "rate": 1.0
+    },
+    {
+      "source": "Hollywood Reporter",
+      "total": 12,
+      "processed": 12,
+      "rate": 1.0
+    },
+    {
+      "source": "MarketWatch",
+      "total": 12,
+      "processed": 12,
+      "rate": 1.0
+    },
+    {
+      "source": "CNBC",
       "total": 11,
       "processed": 11,
       "rate": 1.0
     },
     {
-      "source": "TechCrunch",
+      "source": "Wired",
       "total": 11,
       "processed": 11,
       "rate": 1.0
     },
     {
-      "source": "中新网社会",
-      "total": 11,
-      "processed": 3,
-      "rate": 0.2727
-    },
-    {
-      "source": "Al Jazeera",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "CBS News",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "Engadget",
+      "source": "BBC",
       "total": 10,
       "processed": 10,
       "rate": 1.0
@@ -119,55 +143,13 @@
       "rate": 1.0
     },
     {
-      "source": "Hollywood Reporter",
+      "source": "中新网社会",
       "total": 10,
       "processed": 10,
       "rate": 1.0
     },
     {
-      "source": "MarketWatch",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "Mashable",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "Phys.org",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "TechRadar",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "The Next Web",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "The Verge",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "Variety",
-      "total": 10,
-      "processed": 10,
-      "rate": 1.0
-    },
-    {
-      "source": "Wired",
+      "source": "中新网财经",
       "total": 10,
       "processed": 10,
       "rate": 1.0
@@ -179,81 +161,97 @@
       "rate": 1.0
     },
     {
+      "source": "Ars Technica",
+      "total": 8,
+      "processed": 8,
+      "rate": 1.0
+    },
+    {
       "source": "DW",
-      "total": 9,
-      "processed": 9,
+      "total": 8,
+      "processed": 8,
       "rate": 1.0
     },
     {
       "source": "France 24",
-      "total": 9,
-      "processed": 9,
-      "rate": 1.0
-    },
-    {
-      "source": "CNBC",
       "total": 8,
       "processed": 8,
       "rate": 1.0
     },
     {
-      "source": "中新网",
+      "source": "The Verge",
       "total": 8,
       "processed": 8,
-      "rate": 1.0
-    },
-    {
-      "source": "Ars Technica",
-      "total": 7,
-      "processed": 7,
-      "rate": 1.0
-    },
-    {
-      "source": "NPR",
-      "total": 7,
-      "processed": 7,
-      "rate": 1.0
-    },
-    {
-      "source": "中新网健康",
-      "total": 7,
-      "processed": 7,
       "rate": 1.0
     },
     {
       "source": "中新网文化",
       "total": 7,
-      "processed": 4,
-      "rate": 0.5714
+      "processed": 7,
+      "rate": 1.0
     },
     {
-      "source": "中新网教育",
+      "source": "CBS News",
       "total": 5,
       "processed": 5,
       "rate": 1.0
     },
     {
-      "source": "ZDNet",
+      "source": "NPR",
+      "total": 5,
+      "processed": 5,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网教育",
       "total": 4,
       "processed": 4,
       "rate": 1.0
     },
     {
-      "source": "中新网生活",
+      "source": "Engadget",
       "total": 3,
-      "processed": 1,
-      "rate": 0.3333
-    }
-  ],
-  "neutrality_hits": [
+      "processed": 3,
+      "rate": 1.0
+    },
     {
-      "source": "CNET",
-      "title": "Lady Gaga Joins Witcher 4, Shocks The Game Awards Audience",
-      "zh_title": "Lady Gaga 加盟《巫师 4》，震惊 The Game Awards 观众",
-      "rule": "emotion",
-      "matched": "震惊"
+      "source": "The Next Web",
+      "total": 3,
+      "processed": 3,
+      "rate": 1.0
+    },
+    {
+      "source": "ZDNet",
+      "total": 3,
+      "processed": 3,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网健康",
+      "total": 3,
+      "processed": 3,
+      "rate": 1.0
+    },
+    {
+      "source": "TechCrunch",
+      "total": 2,
+      "processed": 2,
+      "rate": 1.0
+    },
+    {
+      "source": "Nature",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网生活",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
     }
   ],
+  "neutrality_hits": [],
   "dead_sources": [
     "Reuters",
     "AP News",
@@ -268,36 +266,37 @@
       "加载中…"
     ],
     "actually_producing": [
-      "BBC",
-      "界面新闻",
-      "中新网财经",
-      "Deadline",
-      "TechCrunch",
-      "中新网社会",
       "Al Jazeera",
-      "CBS News",
-      "Engadget",
-      "Financial Times",
+      "中新网",
+      "界面新闻",
+      "Phys.org",
+      "Mashable",
+      "Variety",
+      "Deadline",
+      "TechRadar",
       "Hollywood Reporter",
       "MarketWatch",
-      "Mashable",
-      "Phys.org",
-      "TechRadar",
-      "The Next Web",
-      "The Verge",
-      "Variety",
+      "CNBC",
       "Wired",
+      "BBC",
+      "Financial Times",
+      "中新网社会",
+      "中新网财经",
       "CNET",
+      "Ars Technica",
       "DW",
       "France 24",
-      "CNBC",
-      "中新网",
-      "Ars Technica",
-      "NPR",
-      "中新网健康",
+      "The Verge",
       "中新网文化",
+      "CBS News",
+      "NPR",
       "中新网教育",
+      "Engadget",
+      "The Next Web",
       "ZDNet",
+      "中新网健康",
+      "TechCrunch",
+      "Nature",
       "中新网生活"
     ],
     "false_claims": []
