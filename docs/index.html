@@ -71,14 +71,15 @@
 <script src="js/app.v2.js"></script>
 <script>
 (function(){
-  fetch('data/signal.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  fetch('data/signal_brief.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     var c=d.counts||{}, act=c.act||0, watch=c.watch||0;
     var box=document.getElementById('sg-strip'); if(!box) return;
     if(!act && !watch){ return; }
     var parts=[];
     if(act) parts.push('要动手 '+act);
     if(watch) parts.push('要留意 '+watch);
-    parts.push('宏观/加密/安全/天气');
+    var top=(d.top||[]).filter(function(x){return x.tier==='act'})[0]||(d.top||[])[0];
+    if(top&&top.title) parts.push(String(top.title).slice(0,42));
     document.getElementById('sg-strip-text').textContent=parts.join(' · ');
     box.classList.toggle('has-act', act>0);
     box.hidden=false;
