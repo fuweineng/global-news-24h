@@ -15,7 +15,6 @@ concurrency:
 
 permissions:
   contents: write
-  models: read
 
 jobs:
   fetch-news:
@@ -35,9 +34,6 @@ jobs:
           pip install feedparser
       
       - name: Fetch news (with smart dedup)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AI_MODEL: openai/gpt-4o-mini
         run: python src/fetch_news.py
       
       - name: Copy to docs directory

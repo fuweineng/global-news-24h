@@ -41,21 +41,12 @@ TRANSLATE_STATE = {
 }
 
 # ── LLM 批量翻译（优先百炼/DashScope，失败再回退 MyMemory）────────────
-# 只要设置 DASHSCOPE_API_KEY（或 AI_API_KEY）就走 LLM 批量翻译标题：
-# 一次 10 条，成本远低于逐条调 MyMemory，也不会被免费额度卡在 25% 覆盖率。
-# GitHub Actions 里优先用 GitHub Models（GITHUB_TOKEN + permissions: models: read），
-# 不需要额外密钥；本地仍可用 DASHSCOPE_API_KEY / AI_API_KEY。
-GITHUB_TOKEN = os.environ.get('GITHUB_TOKEN', '').strip()
-DASHSCOPE_KEY = (os.environ.get('DASHSCOPE_API_KEY') or os.environ.get('AI_API_KEY') or '').strip()
-if GITHUB_TOKEN and not os.environ.get('AI_BASE_URL'):
-    AI_API_KEY = GITHUB_TOKEN
-    AI_ENDPOINT = 'https://models.github.ai/inference/chat/completions'
-    AI_MODEL = os.environ.get('AI_MODEL') or 'openai/gpt-4o-mini'
-else:
-    AI_API_KEY = DASHSCOPE_KEY
-    AI_ENDPOINT = (os.environ.get('AI_BASE_URL')
-                   or 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions')
-    AI_MODEL = os.environ.get('AI_MODEL') or 'qwen-turbo'
+# 优先用 DASHSCOPE_API_KEY / AI_API_KEY 走 LLM 批量翻译；没有 key 时用 MyMemory 批量
+# （多标题用换行拼成一次请求，把免费额度从「一条一请求」压到「8~10 条一请求」）。
+AI_API_KEY = (os.environ.get('DASHSCOPE_API_KEY') or os.environ.get('AI_API_KEY') or '').strip()
+AI_ENDPOINT = (os.environ.get('AI_BASE_URL')
+               or 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions')
+AI_MODEL = os.environ.get('AI_MODEL') or 'qwen-turbo'
 AI_BATCH = int(os.environ.get('AI_BATCH', '10'))
 AI_TIMEOUT = int(os.environ.get('AI_TIMEOUT', '90'))
 AI_MAX_CHARS = int(os.environ.get('AI_MAX_CHARS', '400000'))
@@ -449,6 +440,81 @@ def llm_translate_titles(articles):
     print(f"✅ LLM 批量翻译：{done}/{len(todo)}")
     return done
 
+def _mymemory_batch(texts):
+    """MyMemory 批量翻译：换行拼接，一次最多 ~450 字符。返回等长列表或 None。"""
+    if not texts:
+        return None
+    q = '\n'.join(texts)
+    if len(q) > 480:
+        return None
+    url = f"{MYMEMORY_API}?q={urllib.parse.quote(q)}&langpair=en|zh-CN"
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            result = json.loads(resp.read().decode())
+        status = result.get('responseStatus')
+        translated = result.get('responseData', {}).get('translatedText', '')
+        if status in (403, 429) or MYMEMORY_QUOTA_MARK in str(translated).upper():
+            TRANSLATE_STATE['quota_exhausted'] = True
+            return None
+        if status not in (200, '200') or not translated:
+            return None
+        parts = [p.strip() for p in translated.split('\n')]
+        if len(parts) != len(texts):
+            return None
+        return parts
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            TRANSLATE_STATE['quota_exhausted'] = True
+        return None
+    except Exception:
+        return None
+
+
+def mymemory_translate_titles(articles):
+    """MyMemory 批量补 zh_title（无 LLM key 时的主力）。返回成功条数。"""
+    todo = []
+    for a in articles:
+        if is_chinese(a.get('zh_title')):
+            continue
+        title = clean_text(a.get('title', ''))
+        if not title:
+            continue
+        if a.get('original_lang') == 'zh':
+            a['zh_title'] = title
+            a['one_line'] = title
+            continue
+        neutral = rewrite_english_for_neutrality(neutralize_title(title), is_title=True)
+        todo.append((a, neutral))
+    if not todo or TRANSLATE_STATE['quota_exhausted']:
+        return 0
+
+    done = 0
+    i = 0
+    while i < len(todo):
+        if TRANSLATE_STATE['quota_exhausted']:
+            break
+        chunk, size = [], 0
+        while i < len(todo) and len(chunk) < 8:
+            text = todo[i][1]
+            if chunk and size + len(text) + 1 > 450:
+                break
+            chunk.append(todo[i])
+            size += len(text) + 1
+            i += 1
+        out = _mymemory_batch([t for _, t in chunk])
+        if out:
+            for (article, _), zh in zip(chunk, out):
+                if zh and is_chinese(zh):
+                    article['zh_title'] = polish_chinese(zh, is_title=True)
+                    article['one_line'] = article['zh_title']
+                    TRANSLATE_STATE['chars'] += len(zh)
+                    TRANSLATE_STATE['translated'] += 1
+                    done += 1
+        time.sleep(0.3)
+    print(f"✅ MyMemory 批量翻译：{done}/{len(todo)}")
+    return done
+
 def translate_title(article):
     """只补 zh_title：非中文（或为空）才翻；中文源直接用原文。"""
     title = clean_text(article.get('title', ''))
@@ -495,10 +561,14 @@ def translate_articles(articles, what='both'):
     if not articles:
         return articles
 
-    # 优先用 LLM 批量翻译标题（百炼 qwen-turbo）：一次 20 条，绕开 MyMemory 免费额度
+    # 优先用 LLM 批量翻译标题（百炼 qwen-turbo）：一次 10 条，绕开 MyMemory 免费额度
     if AI_API_KEY and what in ('both', 'title'):
         print(f"🤖 LLM 批量翻译标题 {len(articles)} 篇...")
         llm_translate_titles(articles)
+
+    # 没有可用 LLM key / LLM 失败时，用 MyMemory 批量（多标题一次请求）
+    if what in ('both', 'title'):
+        mymemory_translate_titles(articles)
 
     phases = [('标题', translate_title)]
     if what == 'both':

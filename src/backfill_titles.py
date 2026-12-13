@@ -38,6 +38,7 @@ def main():
 
     print(f'待补译 {len(pending)}/{len(articles)} 篇（模型 {fn.AI_MODEL}）')
     done = fn.llm_translate_titles(pending)
+    done += fn.mymemory_translate_titles(pending)
 
     zh = sum(1 for a in articles if fn.is_chinese(a.get('zh_title')))
     data['zh_coverage'] = round(zh / len(articles), 4) if articles else 0.0
