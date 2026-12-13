@@ -1,0 +1,20 @@
+name: Feed health check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每周一 11:00 北京（03:00 UTC）
+    - cron: '0 3 * * 1'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install feedparser
+      - name: Check RSS feeds
+        run: python src/check_sources.py
