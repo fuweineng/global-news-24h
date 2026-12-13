@@ -42,11 +42,20 @@ TRANSLATE_STATE = {
 
 # ── LLM 批量翻译（优先百炼/DashScope，失败再回退 MyMemory）────────────
 # 只要设置 DASHSCOPE_API_KEY（或 AI_API_KEY）就走 LLM 批量翻译标题：
-# 一次 20 条，成本远低于逐条调 MyMemory，也不会被免费额度卡在 25% 覆盖率。
-AI_API_KEY = (os.environ.get('DASHSCOPE_API_KEY') or os.environ.get('AI_API_KEY') or '').strip()
-AI_ENDPOINT = (os.environ.get('AI_BASE_URL')
-               or 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions')
-AI_MODEL = os.environ.get('AI_MODEL') or 'qwen-turbo'
+# 一次 10 条，成本远低于逐条调 MyMemory，也不会被免费额度卡在 25% 覆盖率。
+# GitHub Actions 里优先用 GitHub Models（GITHUB_TOKEN + permissions: models: read），
+# 不需要额外密钥；本地仍可用 DASHSCOPE_API_KEY / AI_API_KEY。
+GITHUB_TOKEN = os.environ.get('GITHUB_TOKEN', '').strip()
+DASHSCOPE_KEY = (os.environ.get('DASHSCOPE_API_KEY') or os.environ.get('AI_API_KEY') or '').strip()
+if GITHUB_TOKEN and not os.environ.get('AI_BASE_URL'):
+    AI_API_KEY = GITHUB_TOKEN
+    AI_ENDPOINT = 'https://models.github.ai/inference/chat/completions'
+    AI_MODEL = os.environ.get('AI_MODEL') or 'openai/gpt-4o-mini'
+else:
+    AI_API_KEY = DASHSCOPE_KEY
+    AI_ENDPOINT = (os.environ.get('AI_BASE_URL')
+                   or 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions')
+    AI_MODEL = os.environ.get('AI_MODEL') or 'qwen-turbo'
 AI_BATCH = int(os.environ.get('AI_BATCH', '10'))
 AI_TIMEOUT = int(os.environ.get('AI_TIMEOUT', '90'))
 AI_MAX_CHARS = int(os.environ.get('AI_MAX_CHARS', '400000'))

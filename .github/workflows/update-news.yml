@@ -13,6 +13,10 @@ concurrency:
   group: news-update
   cancel-in-progress: false
 
+permissions:
+  contents: write
+  models: read
+
 jobs:
   fetch-news:
     runs-on: ubuntu-latest
@@ -32,8 +36,8 @@ jobs:
       
       - name: Fetch news (with smart dedup)
         env:
-          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
-          AI_MODEL: qwen-turbo
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AI_MODEL: openai/gpt-4o-mini
         run: python src/fetch_news.py
       
       - name: Copy to docs directory
