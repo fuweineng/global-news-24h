@@ -464,7 +464,12 @@ def _mymemory_batch(texts):
             return None
         return parts
     except urllib.error.HTTPError as e:
-        if e.code in (403, 429):
+        # 403/429 多半是每分钟限流，不是当日额度；不在这里判死刑，交给调用方退避重试
+        try:
+            body = e.read().decode('utf-8', 'replace')
+        except Exception:
+            body = ''
+        if MYMEMORY_QUOTA_MARK in body.upper():
             TRANSLATE_STATE['quota_exhausted'] = True
         return None
     except Exception:
@@ -503,6 +508,9 @@ def mymemory_translate_titles(articles):
             size += len(text) + 1
             i += 1
         out = _mymemory_batch([t for _, t in chunk])
+        if out is None and not TRANSLATE_STATE['quota_exhausted']:
+            time.sleep(4)  # 退避一次，避开每分钟限流
+            out = _mymemory_batch([t for _, t in chunk])
         if out:
             for (article, _), zh in zip(chunk, out):
                 if zh and is_chinese(zh):
@@ -511,7 +519,7 @@ def mymemory_translate_titles(articles):
                     TRANSLATE_STATE['chars'] += len(zh)
                     TRANSLATE_STATE['translated'] += 1
                     done += 1
-        time.sleep(0.3)
+        time.sleep(0.8)
     print(f"✅ MyMemory 批量翻译：{done}/{len(todo)}")
     return done
 
