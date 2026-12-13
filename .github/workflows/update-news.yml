@@ -31,6 +31,9 @@ jobs:
           pip install feedparser
       
       - name: Fetch news (with smart dedup)
+        env:
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          AI_MODEL: qwen-turbo
         run: python src/fetch_news.py
       
       - name: Copy to docs directory

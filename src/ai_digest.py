@@ -51,7 +51,7 @@ DOCS_OUT_FILE = DOCS_DATA_DIR / 'ai_digest.json'
 
 ENDPOINT = __import__('os').environ.get('AI_BASE_URL') or 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'
 DEFAULT_MODEL = __import__('os').environ.get('AI_MODEL') or 'qwen-plus'
-TIMEOUT = 90          # 单次请求超时（秒）
+TIMEOUT = int(os.environ.get('AI_TIMEOUT', '90'))  # 单次请求超时（秒），可由 AI_TIMEOUT 覆盖
 RETRIES = 2           # 失败后额外重试次数（总尝试 = RETRIES + 1）
 PROMPT_VERSION = 'v2-multi-period'
 PERIOD_KEYS = ('day', 'week', 'month', 'year')

@@ -3,6 +3,7 @@
 
 import feedparser
 import json
+import os
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -23,7 +24,7 @@ MAX_PER_SOURCE = 10  # 每源最多取几条（回退：800+30 组合使 news.js
 MAX_TOTAL = 300      # 全库总量上限，防止仓库无限膨胀（回退：保证 news.json < 300KB，先恢复可用）
 
 # ── 翻译规模控制 ─────────────────────────────────────
-RETRANSLATE_LIMIT = 120      # 每轮最多补译多少条历史文章（额度有限，分轮自愈）
+RETRANSLATE_LIMIT = int(os.environ.get('RETRANSLATE_LIMIT', '120'))  # 每轮最多补译多少条历史文章（额度有限，分轮自愈）
 TRANSLATE_MAX_CHARS = 150000 # 单轮送进翻译 API 的字符上限，防止额度被瞬间打穿
 COVERAGE_TARGET = 0.90       # 中文标题覆盖率告警阈值
 TRANSLATE_RETRY_DELAYS = (0.5, 1.5, 4.0)  # 失败重试的指数退避
@@ -38,6 +39,17 @@ TRANSLATE_STATE = {
     'translated': 0,
     'failed': 0,
 }
+
+# ── LLM 批量翻译（优先百炼/DashScope，失败再回退 MyMemory）────────────
+# 只要设置 DASHSCOPE_API_KEY（或 AI_API_KEY）就走 LLM 批量翻译标题：
+# 一次 20 条，成本远低于逐条调 MyMemory，也不会被免费额度卡在 25% 覆盖率。
+AI_API_KEY = (os.environ.get('DASHSCOPE_API_KEY') or os.environ.get('AI_API_KEY') or '').strip()
+AI_ENDPOINT = (os.environ.get('AI_BASE_URL')
+               or 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions')
+AI_MODEL = os.environ.get('AI_MODEL') or 'qwen-turbo'
+AI_BATCH = int(os.environ.get('AI_BATCH', '10'))
+AI_TIMEOUT = int(os.environ.get('AI_TIMEOUT', '90'))
+AI_MAX_CHARS = int(os.environ.get('AI_MAX_CHARS', '400000'))
 
 # ── 标感词/头缀 过滤 ─────────────────────────────────
 SENSATIONAL_PREFIXES = [
@@ -342,6 +354,92 @@ def translate_text(text, src_lang='en'):
     print(f"⚠️ 翻译失败（已重试 {len(TRANSLATE_RETRY_DELAYS)} 次）：{text[:40]} —— {last_error[:120]}")
     return None, False
 
+def _llm_translate_batch(texts):
+    """LLM 批量翻译标题；返回与 texts 等长的中文列表，失败返回 None。"""
+    if not AI_API_KEY or not texts:
+        return None
+    payload = {
+        'model': AI_MODEL,
+        'messages': [
+            {'role': 'system',
+             'content': ('你是中文新闻编辑。把用户给出的英文新闻标题逐条翻译成简洁、中立、'
+                         '不夸张的中文标题。必须只输出 JSON 对象 {"translations": ["...", ...]}，'
+                         '数组长度与输入完全一致，不要解释。')},
+            {'role': 'user', 'content': json.dumps({'titles': texts}, ensure_ascii=False)},
+        ],
+        'temperature': 0.2,
+        'max_tokens': 4000,
+    }
+    req = urllib.request.Request(
+        AI_ENDPOINT,
+        data=json.dumps(payload).encode('utf-8'),
+        headers={'Authorization': f'Bearer {AI_API_KEY}',
+                 'Content-Type': 'application/json'},
+        method='POST',
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=AI_TIMEOUT) as resp:
+            body = json.loads(resp.read().decode('utf-8'))
+        content = body['choices'][0]['message']['content']
+        content = re.sub(r'^```(?:json)?\s*|\s*```$', '', content.strip())
+        data = json.loads(content)
+        out = data.get('translations') if isinstance(data, dict) else data
+        if isinstance(out, list) and len(out) == len(texts):
+            return [clean_text(str(x)) for x in out]
+        raise ValueError(f'返回条数不符：{len(out) if isinstance(out, list) else type(out).__name__}')
+    except (json.JSONDecodeError, ValueError, KeyError, IndexError) as e:
+        # 模型偶尔会截断/吐出不完整 JSON：把这一批拆成两半再试，保证其余条目还能补上
+        if len(texts) > 1:
+            mid = len(texts) // 2
+            left = _llm_translate_batch(texts[:mid])
+            right = _llm_translate_batch(texts[mid:])
+            if left is not None and right is not None:
+                return left + right
+        print(f"⚠️ LLM 批量翻译失败：{type(e).__name__}: {e}")
+    except Exception as e:
+        print(f"⚠️ LLM 批量翻译失败：{type(e).__name__}: {e}")
+    return None
+
+
+def llm_translate_titles(articles):
+    """用 LLM 批量补 zh_title；返回成功条数。无 key 或失败时返回 0。"""
+    if not AI_API_KEY:
+        return 0
+    todo = []
+    for a in articles:
+        if is_chinese(a.get('zh_title')):
+            continue
+        title = clean_text(a.get('title', ''))
+        if not title:
+            continue
+        if a.get('original_lang') == 'zh':
+            a['zh_title'] = title
+            a['one_line'] = title
+            continue
+        neutral = rewrite_english_for_neutrality(neutralize_title(title), is_title=True)
+        todo.append((a, neutral))
+    if not todo:
+        return 0
+    done = 0
+    for start in range(0, len(todo), AI_BATCH):
+        batch = todo[start:start + AI_BATCH]
+        if TRANSLATE_STATE['chars'] + sum(len(t) for _, t in batch) > AI_MAX_CHARS:
+            print('⚠️ LLM 翻译字符预算已用尽，其余回退 MyMemory')
+            break
+        out = _llm_translate_batch([t for _, t in batch])
+        if out is None:
+            break
+        for (article, _), zh in zip(batch, out):
+            if zh and is_chinese(zh):
+                article['zh_title'] = polish_chinese(zh, is_title=True)
+                article['one_line'] = article['zh_title']
+                TRANSLATE_STATE['chars'] += len(zh)
+                TRANSLATE_STATE['translated'] += 1
+                done += 1
+        print(f"  🤖 LLM 标题 {min(start + AI_BATCH, len(todo))}/{len(todo)}（成功 {done}）")
+    print(f"✅ LLM 批量翻译：{done}/{len(todo)}")
+    return done
+
 def translate_title(article):
     """只补 zh_title：非中文（或为空）才翻；中文源直接用原文。"""
     title = clean_text(article.get('title', ''))
@@ -387,6 +485,11 @@ def translate_articles(articles, what='both'):
     """
     if not articles:
         return articles
+
+    # 优先用 LLM 批量翻译标题（百炼 qwen-turbo）：一次 20 条，绕开 MyMemory 免费额度
+    if AI_API_KEY and what in ('both', 'title'):
+        print(f"🤖 LLM 批量翻译标题 {len(articles)} 篇...")
+        llm_translate_titles(articles)
 
     phases = [('标题', translate_title)]
     if what == 'both':
