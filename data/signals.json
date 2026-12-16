@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-16T07:35:49.209777+00:00",
+  "as_of": "2026-12-16T08:35:48.193581+00:00",
   "count": 7,
   "dataset_version": "nanhai-2026-12-16-800",
-  "generated_at": "2026-12-16T07:35:49.209777+00:00",
+  "generated_at": "2026-12-16T08:35:48.193581+00:00",
   "region": "佛山市南海区",
   "schema_version": "1.0.0",
   "signals": [
@@ -42,7 +42,7 @@
           "url": "http://www.nanhai.gov.cn/fsnhq/zwgk/zwdt/tzgg/content/post_7352940.html"
         }
       ],
-      "generated_at": "2026-12-16T07:35:49.209777+00:00",
+      "generated_at": "2026-12-16T08:35:48.193581+00:00",
       "generator": {
         "method": "rule",
         "model": null,
@@ -118,6 +118,90 @@
       "confidence": 0.75,
       "evidence": [
         {
+          "doc_id": "nh140d57046f",
+          "published_at": "2026-11-24T00:00:00+00:00",
+          "quote": "按照《国务院办公厅关于加快发展保障性租赁住房的意见》（国办发〔2021〕22号）、《佛山市保障性租赁住房管理办法》（佛府办〔2022〕13 号）等相关规定，因情势变更等原因，保障性租赁住房项目可申请提前退出。近期，我局收到“佛山市仙岗赤坎…",
+          "title": "关于提前退出保障性租赁住房的公示",
+          "url": "http://www.nanhai.gov.cn/fsnhslj/gkmlpt/content/7/7362/post_7362176.html"
+        }
+      ],
+      "generated_at": "2026-12-16T08:35:48.193581+00:00",
+      "generator": {
+        "method": "rule",
+        "model": null,
+        "name": "build_signals",
+        "version": "1.0.0"
+      },
+      "impact": {
+        "affected": [
+          "souse",
+          "gate"
+        ],
+        "by_audience": {
+          "gate": "neutral",
+          "souse": "neutral"
+        },
+        "direction": "neutral",
+        "horizon": "medium",
+        "mechanism": "租赁补贴/租金标准政策调整，改变补贴对象与定价约束，需同步核对定价口径"
+      },
+      "indicator": {
+        "code": "housing.rent_policy",
+        "dimension": "policy",
+        "name": "住房租赁/补贴政策",
+        "period": "2026-11",
+        "unit": null,
+        "value": null
+      },
+      "industries": [
+        "public_housing",
+        "social_security"
+      ],
+      "last_confirmed_at": "2026-11-24T00:00:00+00:00",
+      "region": {
+        "district": "佛山市南海区",
+        "match_level": "district",
+        "towns": []
+      },
+      "review": {
+        "status": "auto"
+      },
+      "schema_version": "1.0.0",
+      "scope": "rent_policy",
+      "signal_id": "sig_rent_policy_nanhai_nh140d57046f_20261124",
+      "status": "active",
+      "title": "关于提前退出保障性租赁住房的公示",
+      "valid_from": "2026-11-24T00:00:00+00:00",
+      "valid_until": "2027-11-24T00:00:00+00:00"
+    },
+    {
+      "actions": [
+        {
+          "audience": "souse",
+          "parameters": {
+            "indicator": "housing.rent_policy"
+          },
+          "requires_human": true,
+          "suggested_step": "核对补贴名单/政策口径，确认是否需要更新定价参数与配额",
+          "type": "verify",
+          "urgency": "medium"
+        }
+      ],
+      "audience": [
+        "souse"
+      ],
+      "change": {
+        "abs": null,
+        "baseline": null,
+        "direction": "unknown",
+        "method": "keyword_rule",
+        "mom": null,
+        "pct": null,
+        "yoy": null
+      },
+      "confidence": 0.75,
+      "evidence": [
+        {
           "doc_id": "nh57860dae9b",
           "published_at": "2026-07-24T00:00:00+00:00",
           "quote": "一图读懂|《佛山市住房保障租赁补贴的实施意见》",
@@ -125,7 +209,7 @@
           "url": "http://fscz.foshan.gov.cn/cfg/zcjd2/content/post_7194279.html"
         }
       ],
-      "generated_at": "2026-12-16T07:35:49.209777+00:00",
+      "generated_at": "2026-12-16T08:35:48.193581+00:00",
       "generator": {
         "method": "rule",
         "model": null,
@@ -179,90 +263,6 @@
         {
           "audience": "souse",
           "parameters": {
-            "indicator": "housing.rent_policy"
-          },
-          "requires_human": true,
-          "suggested_step": "核对补贴名单/政策口径，确认是否需要更新定价参数与配额",
-          "type": "verify",
-          "urgency": "medium"
-        }
-      ],
-      "audience": [
-        "souse"
-      ],
-      "change": {
-        "abs": null,
-        "baseline": null,
-        "direction": "unknown",
-        "method": "keyword_rule",
-        "mom": null,
-        "pct": null,
-        "yoy": null
-      },
-      "confidence": 0.75,
-      "evidence": [
-        {
-          "doc_id": "nh91c70102d6",
-          "published_at": "2026-03-02T00:00:00+00:00",
-          "quote": "各镇人民政府、街道办事处，各相关单位： 为培育和发展我区住房租赁市场，规范行业秩序，稳定市场预期，引导租赁双方合理定价和理性交易，促进住房租赁市场健康平稳发展，根据《住房租赁条例》（中华人民共和国国务院令第812号）、《关于发布房屋租赁市…",
-          "title": "佛山市南海区住房城乡建设和水务局关于发布佛山市南海区2025年房屋租赁市场租金水平信息的通知",
-          "url": "http://www.nanhai.gov.cn/fsnhslj/gkmlpt/content/7/7110/post_7110163.html"
-        }
-      ],
-      "generated_at": "2026-12-16T07:35:49.209777+00:00",
-      "generator": {
-        "method": "rule",
-        "model": null,
-        "name": "build_signals",
-        "version": "1.0.0"
-      },
-      "impact": {
-        "affected": [
-          "souse",
-          "gate"
-        ],
-        "by_audience": {
-          "gate": "neutral",
-          "souse": "neutral"
-        },
-        "direction": "neutral",
-        "horizon": "medium",
-        "mechanism": "租赁补贴/租金标准政策调整，改变补贴对象与定价约束，需同步核对定价口径"
-      },
-      "indicator": {
-        "code": "housing.rent_policy",
-        "dimension": "policy",
-        "name": "住房租赁/补贴政策",
-        "period": "2026-03",
-        "unit": null,
-        "value": null
-      },
-      "industries": [
-        "public_housing",
-        "social_security"
-      ],
-      "last_confirmed_at": "2026-03-02T00:00:00+00:00",
-      "region": {
-        "district": "佛山市南海区",
-        "match_level": "district",
-        "towns": []
-      },
-      "review": {
-        "status": "auto"
-      },
-      "schema_version": "1.0.0",
-      "scope": "rent_policy",
-      "signal_id": "sig_rent_policy_nanhai_nh91c70102d6_20260302",
-      "status": "active",
-      "title": "佛山市南海区住房城乡建设和水务局关于发布佛山市南海区2025年房屋租赁市场租金水平信息的通知",
-      "valid_from": "2026-03-02T00:00:00+00:00",
-      "valid_until": "2027-03-02T00:00:00+00:00"
-    },
-    {
-      "actions": [
-        {
-          "audience": "souse",
-          "parameters": {
             "indicator": "housing.public_rental_supply"
           },
           "requires_human": true,
@@ -293,7 +293,7 @@
           "url": "http://www.nanhai.gov.cn/fsnhq/bmdh/sydw/ggzyjyzx/jyxx/zfcg/zbwjgs/content/post_7368083.html"
         }
       ],
-      "generated_at": "2026-12-16T07:35:49.209777+00:00",
+      "generated_at": "2026-12-16T08:35:48.193581+00:00",
       "generator": {
         "method": "rule",
         "model": null,
@@ -377,7 +377,7 @@
           "url": "http://www.nanhai.gov.cn/fsnhq/zwgk/zwdt/tzgg/content/post_7369909.html"
         }
       ],
-      "generated_at": "2026-12-16T07:35:49.209777+00:00",
+      "generated_at": "2026-12-16T08:35:48.193581+00:00",
       "generator": {
         "method": "rule",
         "model": null,
@@ -460,7 +460,7 @@
           "url": "http://www.nanhai.gov.cn/fsnhq/zwgk/zwdt/zjyw/content/post_7326899.html"
         }
       ],
-      "generated_at": "2026-12-16T07:35:49.209777+00:00",
+      "generated_at": "2026-12-16T08:35:48.193581+00:00",
       "generator": {
         "method": "rule",
         "model": null,
@@ -546,7 +546,7 @@
           "url": "http://www.nanhai.gov.cn/fsnhq/zwgk/zwdt/zjyw/content/post_7326887.html"
         }
       ],
-      "generated_at": "2026-12-16T07:35:49.209777+00:00",
+      "generated_at": "2026-12-16T08:35:48.193581+00:00",
       "generator": {
         "method": "rule",
         "model": null,
