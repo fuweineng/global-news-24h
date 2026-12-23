@@ -1,69 +1,63 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T16:01:05+00:00",
-  "source_updated": "2026-12-23T12:01:03.354478+00:00",
+  "generated_at": "2026-12-23T21:37:12+00:00",
+  "source_updated": "2026-12-23T21:02:09.531156+00:00",
   "summary": {
     "status": "warn",
-    "checks_passed": 2,
+    "checks_passed": 3,
     "checks_total": 4
   },
   "checks": [
     {
       "id": "coverage.title",
       "label": "标题中立化覆盖率",
-      "status": "warn",
+      "status": "pass",
       "threshold": ">= 0.90",
-      "observed": 0.84,
+      "observed": 0.9333,
       "metric": {
-        "processed": 252,
+        "processed": 280,
         "total": 300
       },
-      "detail": "48/300 条标题与英文原文完全相同，未走中立化"
+      "detail": "20/300 条标题与英文原文完全相同，未走中立化"
     },
     {
       "id": "coverage.summary",
       "label": "摘要中立化覆盖率",
       "status": "pass",
       "threshold": ">= 0.90",
-      "observed": 0.9633,
+      "observed": 0.94,
       "metric": {
-        "processed": 289,
+        "processed": 282,
         "total": 300
       },
-      "detail": "11/300 条摘要与英文原文完全相同，未走中立化"
+      "detail": "18/300 条摘要与英文原文完全相同，未走中立化"
     },
     {
       "id": "coverage.by_source",
       "label": "按来源覆盖率",
       "status": "warn",
       "threshold": "0% 源占比 < 0.50",
-      "observed": 0.84,
+      "observed": 0.9333,
       "metric": {
-        "zero_rate_sources": 7,
+        "zero_rate_sources": 6,
         "sources_total": 51
       },
-      "detail": "7 个源加工率为 0（共 51 个源）：界面新闻、中新网社会、中新网财经、中新网、中新网文化、中新网教育、中新网健康"
+      "detail": "6 个源加工率为 0（共 51 个源）：界面新闻、中新网社会、中新网财经、中新网文化、中新网、中新网健康"
     },
     {
       "id": "neutrality",
       "label": "中立度残留",
       "status": "pass",
       "threshold": "<= 0.05",
-      "observed": 0.0,
+      "observed": 0.0036,
       "metric": {
-        "processed": 252,
-        "hits": 0
+        "processed": 280,
+        "hits": 1
       },
-      "detail": "已加工 252 条中 0 条仍含情绪/反讽残留（0.0%）"
+      "detail": "已加工 280 条中 1 条仍含情绪/反讽残留（0.4%）"
     }
   ],
   "by_source": [
-    {
-      "source": "The New York Times",
-      "total": 13,
-      "processed": 13,
-      "rate": 1.0
-    },
     {
       "source": "ABC News (AU)",
       "total": 12,
@@ -71,247 +65,259 @@
       "rate": 1.0
     },
     {
-      "source": "CNA",
-      "total": 12,
-      "processed": 12,
-      "rate": 1.0
-    },
-    {
-      "source": "The Straits Times",
-      "total": 12,
-      "processed": 12,
-      "rate": 1.0
-    },
-    {
-      "source": "界面新闻",
-      "total": 12,
-      "processed": 0,
-      "rate": 0.0
-    },
-    {
-      "source": "The Japan Times",
-      "total": 11,
-      "processed": 11,
-      "rate": 1.0
-    },
-    {
-      "source": "The Korea Herald",
-      "total": 11,
-      "processed": 11,
-      "rate": 1.0
-    },
-    {
-      "source": "中新网社会",
-      "total": 10,
-      "processed": 0,
-      "rate": 0.0
-    },
-    {
       "source": "Al Jazeera",
+      "total": 12,
+      "processed": 12,
+      "rate": 1.0
+    },
+    {
+      "source": "Billboard",
+      "total": 12,
+      "processed": 12,
+      "rate": 1.0
+    },
+    {
+      "source": "Forbes",
+      "total": 12,
+      "processed": 12,
+      "rate": 1.0
+    },
+    {
+      "source": "Phys.org",
+      "total": 12,
+      "processed": 12,
+      "rate": 1.0
+    },
+    {
+      "source": "Variety",
+      "total": 12,
+      "processed": 12,
+      "rate": 1.0
+    },
+    {
+      "source": "Hollywood Reporter",
+      "total": 11,
+      "processed": 11,
+      "rate": 1.0
+    },
+    {
+      "source": "The New York Times",
+      "total": 11,
+      "processed": 11,
+      "rate": 1.0
+    },
+    {
+      "source": "The Next Web",
+      "total": 11,
+      "processed": 11,
+      "rate": 1.0
+    },
+    {
+      "source": "CNA",
+      "total": 10,
+      "processed": 10,
+      "rate": 1.0
+    },
+    {
+      "source": "Deadline",
+      "total": 10,
+      "processed": 10,
+      "rate": 1.0
+    },
+    {
+      "source": "MarketWatch",
+      "total": 10,
+      "processed": 10,
+      "rate": 1.0
+    },
+    {
+      "source": "Business Insider",
       "total": 9,
       "processed": 9,
       "rate": 1.0
     },
     {
-      "source": "DW",
+      "source": "Mashable",
+      "total": 9,
+      "processed": 9,
+      "rate": 1.0
+    },
+    {
+      "source": "TechRadar",
       "total": 8,
       "processed": 8,
       "rate": 1.0
     },
     {
-      "source": "Forbes",
-      "total": 8,
-      "processed": 8,
+      "source": "Ars Technica",
+      "total": 7,
+      "processed": 7,
       "rate": 1.0
     },
     {
-      "source": "Phys.org",
-      "total": 8,
-      "processed": 8,
+      "source": "CNBC",
+      "total": 7,
+      "processed": 7,
       "rate": 1.0
     },
     {
-      "source": "中新网财经",
-      "total": 8,
-      "processed": 0,
-      "rate": 0.0
-    },
-    {
-      "source": "BBC",
+      "source": "France 24",
       "total": 7,
       "processed": 7,
       "rate": 1.0
     },
     {
       "source": "Bloomberg",
-      "total": 7,
-      "processed": 7,
-      "rate": 1.0
-    },
-    {
-      "source": "Business Insider",
-      "total": 7,
-      "processed": 7,
-      "rate": 1.0
-    },
-    {
-      "source": "Euronews",
-      "total": 7,
-      "processed": 7,
-      "rate": 1.0
-    },
-    {
-      "source": "Le Monde",
-      "total": 7,
-      "processed": 7,
-      "rate": 1.0
-    },
-    {
-      "source": "Variety",
-      "total": 7,
-      "processed": 7,
-      "rate": 1.0
-    },
-    {
-      "source": "Axios",
       "total": 6,
       "processed": 6,
       "rate": 1.0
     },
     {
-      "source": "Deadline",
+      "source": "Engadget",
       "total": 6,
       "processed": 6,
       "rate": 1.0
     },
     {
-      "source": "France 24",
+      "source": "Rolling Stone",
       "total": 6,
       "processed": 6,
       "rate": 1.0
     },
     {
-      "source": "MarketWatch",
+      "source": "Taipei Times",
       "total": 6,
       "processed": 6,
       "rate": 1.0
     },
     {
-      "source": "Mashable",
+      "source": "The Verge",
       "total": 6,
       "processed": 6,
       "rate": 1.0
     },
     {
-      "source": "NPR",
-      "total": 6,
-      "processed": 6,
-      "rate": 1.0
-    },
-    {
-      "source": "TechRadar",
-      "total": 6,
-      "processed": 6,
-      "rate": 1.0
-    },
-    {
-      "source": "The Next Web",
-      "total": 6,
-      "processed": 6,
-      "rate": 1.0
-    },
-    {
-      "source": "Wired",
-      "total": 6,
-      "processed": 6,
-      "rate": 1.0
-    },
-    {
-      "source": "中新网",
+      "source": "界面新闻",
       "total": 6,
       "processed": 0,
       "rate": 0.0
     },
     {
-      "source": "中新网文化",
-      "total": 6,
-      "processed": 0,
-      "rate": 0.0
-    },
-    {
-      "source": "Hollywood Reporter",
-      "total": 5,
-      "processed": 5,
-      "rate": 1.0
-    },
-    {
-      "source": "STAT",
-      "total": 5,
-      "processed": 5,
-      "rate": 1.0
-    },
-    {
-      "source": "The Guardian",
+      "source": "BBC",
       "total": 5,
       "processed": 5,
       "rate": 1.0
     },
     {
       "source": "BBC Sport",
+      "total": 5,
+      "processed": 5,
+      "rate": 1.0
+    },
+    {
+      "source": "CNET",
+      "total": 5,
+      "processed": 5,
+      "rate": 1.0
+    },
+    {
+      "source": "Space.com",
+      "total": 5,
+      "processed": 5,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网社会",
+      "total": 5,
+      "processed": 0,
+      "rate": 0.0
+    },
+    {
+      "source": "DW",
       "total": 4,
       "processed": 4,
       "rate": 1.0
     },
     {
-      "source": "CNBC",
+      "source": "Le Monde",
       "total": 4,
       "processed": 4,
       "rate": 1.0
     },
     {
-      "source": "El Pais",
+      "source": "TechCrunch",
       "total": 4,
       "processed": 4,
       "rate": 1.0
     },
     {
-      "source": "Financial Times",
+      "source": "The Guardian",
       "total": 4,
       "processed": 4,
       "rate": 1.0
     },
     {
-      "source": "中新网教育",
+      "source": "The Straits Times",
+      "total": 4,
+      "processed": 4,
+      "rate": 1.0
+    },
+    {
+      "source": "The Washington Post",
+      "total": 4,
+      "processed": 4,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网财经",
       "total": 4,
       "processed": 0,
       "rate": 0.0
     },
     {
-      "source": "CBS News",
+      "source": "Euronews",
       "total": 3,
       "processed": 3,
       "rate": 1.0
     },
     {
-      "source": "Rolling Stone",
+      "source": "MIT Technology Review",
       "total": 3,
       "processed": 3,
       "rate": 1.0
     },
     {
-      "source": "Billboard",
+      "source": "NPR",
+      "total": 3,
+      "processed": 3,
+      "rate": 1.0
+    },
+    {
+      "source": "STAT",
+      "total": 3,
+      "processed": 3,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网文化",
+      "total": 3,
+      "processed": 0,
+      "rate": 0.0
+    },
+    {
+      "source": "Axios",
       "total": 2,
       "processed": 2,
       "rate": 1.0
     },
     {
-      "source": "New Scientist",
+      "source": "Financial Times",
       "total": 2,
       "processed": 2,
       "rate": 1.0
     },
     {
-      "source": "Space.com",
+      "source": "The Korea Herald",
       "total": 2,
       "processed": 2,
       "rate": 1.0
@@ -323,49 +329,51 @@
       "rate": 1.0
     },
     {
-      "source": "The Washington Post",
-      "total": 2,
-      "processed": 2,
+      "source": "CBS News",
+      "total": 1,
+      "processed": 1,
       "rate": 1.0
     },
     {
-      "source": "中新网健康",
-      "total": 2,
+      "source": "El Pais",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
+    },
+    {
+      "source": "ScienceDaily",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
+    },
+    {
+      "source": "ZDNet",
+      "total": 1,
+      "processed": 1,
+      "rate": 1.0
+    },
+    {
+      "source": "中新网",
+      "total": 1,
       "processed": 0,
       "rate": 0.0
     },
     {
-      "source": "CNET",
+      "source": "中新网健康",
       "total": 1,
-      "processed": 1,
-      "rate": 1.0
-    },
-    {
-      "source": "Engadget",
-      "total": 1,
-      "processed": 1,
-      "rate": 1.0
-    },
-    {
-      "source": "MIT Technology Review",
-      "total": 1,
-      "processed": 1,
-      "rate": 1.0
-    },
-    {
-      "source": "Sky News",
-      "total": 1,
-      "processed": 1,
-      "rate": 1.0
-    },
-    {
-      "source": "The Verge",
-      "total": 1,
-      "processed": 1,
-      "rate": 1.0
+      "processed": 0,
+      "rate": 0.0
     }
   ],
-  "neutrality_hits": [],
+  "neutrality_hits": [
+    {
+      "source": "The New York Times",
+      "title": "How the U.S. Blockade Has Crushed Iran’s Oil Exports",
+      "zh_title": "美国的封锁是如何摧毁伊朗石油出口的",
+      "rule": "emotion",
+      "matched": "摧毁"
+    }
+  ],
   "dead_sources": [
     "Reuters",
     "AP News",
@@ -379,57 +387,57 @@
       "加载中…"
     ],
     "actually_producing": [
-      "The New York Times",
       "ABC News (AU)",
-      "CNA",
-      "The Straits Times",
-      "界面新闻",
-      "The Japan Times",
-      "The Korea Herald",
-      "中新网社会",
       "Al Jazeera",
-      "DW",
+      "Billboard",
       "Forbes",
       "Phys.org",
-      "中新网财经",
-      "BBC",
-      "Bloomberg",
-      "Business Insider",
-      "Euronews",
-      "Le Monde",
       "Variety",
-      "Axios",
-      "Deadline",
-      "France 24",
-      "MarketWatch",
-      "Mashable",
-      "NPR",
-      "TechRadar",
-      "The Next Web",
-      "Wired",
-      "中新网",
-      "中新网文化",
       "Hollywood Reporter",
-      "STAT",
-      "The Guardian",
-      "BBC Sport",
+      "The New York Times",
+      "The Next Web",
+      "CNA",
+      "Deadline",
+      "MarketWatch",
+      "Business Insider",
+      "Mashable",
+      "TechRadar",
+      "Ars Technica",
       "CNBC",
-      "El Pais",
-      "Financial Times",
-      "中新网教育",
-      "CBS News",
-      "Rolling Stone",
-      "Billboard",
-      "New Scientist",
-      "Space.com",
-      "The Register",
-      "The Washington Post",
-      "中新网健康",
-      "CNET",
+      "France 24",
+      "Bloomberg",
       "Engadget",
+      "Rolling Stone",
+      "Taipei Times",
+      "The Verge",
+      "界面新闻",
+      "BBC",
+      "BBC Sport",
+      "CNET",
+      "Space.com",
+      "中新网社会",
+      "DW",
+      "Le Monde",
+      "TechCrunch",
+      "The Guardian",
+      "The Straits Times",
+      "The Washington Post",
+      "中新网财经",
+      "Euronews",
       "MIT Technology Review",
-      "Sky News",
-      "The Verge"
+      "NPR",
+      "STAT",
+      "中新网文化",
+      "Axios",
+      "Financial Times",
+      "The Korea Herald",
+      "The Register",
+      "CBS News",
+      "El Pais",
+      "ScienceDaily",
+      "ZDNet",
+      "中新网",
+      "中新网健康"
     ],
     "false_claims": []
   }
