@@ -1,0 +1,38 @@
+# news.unknow.one
+
+> 只读的新闻与政务信息源。数据按来源原文整理，不含建议、倾向、分级或行动指引；请自行筛选判断。
+
+## 两层界面
+
+- 人类浏览：HTML 页面（`/` 国际新闻、`/gov` 政务公开、`/signal` 情报、`/audit` 审计）
+- AI agent：MCP 端点 `https://news.unknow.one/mcp`
+  - 传输：Streamable HTTP，JSON-RPC 2.0，无状态，无鉴权
+  - 协议版本：2026-07-28（最新，无状态，`server/discover`）以及旧版 2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05（`initialize` 握手仍兼容）
+  - 调用方式：`POST /mcp`，`Content-Type: application/json`
+  - 发现：`GET https://news.unknow.one/.well-known/mcp/server-card.json`
+  - 2026-07-28 示例：`{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}`（HTTP 头带 `MCP-Protocol-Version: 2026-07-28`、`Mcp-Method: server/discover`）
+  - 旧版示例：`{"jsonrpc":"2.0","id":1,"method":"tools/list"}`
+
+## MCP 工具
+
+| 工具 | 用途 |
+|------|------|
+| list_datasets | 列出全部数据集、条数、更新时间与对应工具 |
+| list_gov_filters | 政务公开可用筛选项：地区、体裁、栏目、标签及计数 |
+| search_gov | 检索政务公开（佛山五区 + 广州），按地区/体裁/栏目/标签/关键词/日期 |
+| get_gov_article | 按 id 或 url 取一条政务公开完整记录 |
+| search_news | 检索国际新闻，按关键词/来源/分类/语言/日期 |
+| search_signal_feed | 检索情报（宏观/加密/漏洞/天气/健康/科技） |
+| list_signals | 返回 signals 层（中性 schema 2.0.0） |
+| get_brief | 返回最新简报 |
+| get_feed | 返回天气与新闻 feed（可按城市过滤） |
+
+## 静态数据
+
+- `/data/gov.json` 政务公开（全部地区）
+- `/data/news.json` 国际新闻
+- `/data/signals.json` signals 层（schema 2.0.0）
+- `/data/signal.json` 情报条目（schema 2.0.0）
+- `/data/brief.json` 最新简报（schema 2.0.0）
+- `/data/feed.json` 天气 + 新闻（schema 2.2.0）
+- `/data/audit.json` 内容质量审计

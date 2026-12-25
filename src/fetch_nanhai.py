@@ -5,7 +5,7 @@
 覆盖地区由 src/gov_sources.json 配置（南海区沿用 src/nanhai_sources.json）。
 输出：
   data/nanhai.json  南海区子集（signals / analysis 等下游使用）
-  data/gov.json     全部地区合并（docs/nanhai.html 政务公开页使用）
+  data/gov.json     全部地区合并（docs/gov.html 政务公开页使用）
 只依赖 Python 标准库（CI 无需额外安装依赖）。
 
 用法:

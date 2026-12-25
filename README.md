@@ -30,22 +30,27 @@ global-news-24h/
 │       ├── update-news.yml      # 国际新闻，每 15/60 分钟自动更新
 │       └── update-nanhai.yml    # 南海政务新闻，每小时自动更新
 ├── src/
+│   ├── worker.mjs               # Cloudflare Worker：静态资产 + 只读 MCP 端点 /mcp
 │   ├── fetch_news.py            # 国际新闻抓取脚本
 │   ├── sources.json             # RSS 源配置
-│   ├── fetch_nanhai.py          # 南海政务新闻抓取（标准库，无需额外依赖）
-│   └── nanhai_sources.json      # 南海栏目 / 搜索 / 标签规则配置
+│   ├── fetch_nanhai.py          # 政务公开抓取（佛山五区 + 广州，标准库）
+│   ├── gov_sources.json         # 各地区政务站点 / 搜索 / 体裁规则配置
+│   └── nanhai_sources.json      # 南海栏目 / 搜索 / 标签规则配置（被 gov_sources.json 引用）
 ├── docs/
 │   ├── index.html               # 国际新闻主页面
-│   ├── nanhai.html              # 南海政务页面（含“租金”标签）
+│   ├── gov.html                 # 政务公开页面（佛山五区 + 广州）
+│   ├── signal.html              # 情报页面
+│   ├── llms.txt                 # 给 AI agent 的入口说明
 │   ├── css/
 │   │   ├── style.css            # 主站样式
-│   │   └── nanhai.css           # 南海政务页面样式
+│   │   └── gov.css              # 政务公开页面样式
 │   └── js/
 │       ├── app.js               # 主站逻辑
-│       └── nanhai.js            # 南海政务页面逻辑
+│       └── gov.js               # 政务公开页面逻辑
 ├── data/
 │   ├── news.json                # 国际新闻数据
-│   └── nanhai.json              # 南海政务数据（供页面与 AI 分析）
+│   ├── gov.json                 # 政务公开数据（全部地区）
+│   └── nanhai.json              # 南海区子集（signals / analysis 下游使用）
 ├── requirements.txt             # Python 依赖
 └── README.md                    # This file
 ```
@@ -106,7 +111,7 @@ Want to add more sources? Edit `src/sources.json`!
 抓取**佛山五区（南海、顺德、禅城、三水、高明）与广州市**政府网站栏目 + 广东省政务搜索，输出结构化条目；
 每条附中性**体裁标签**（按标题关键词规则，命中词透明可查），不隐藏、不排序干预，由页面筛选或 API 消费方自行取舍。
 
-- 页面：`https://news.unknow.one/nanhai`（标题「政务公开」）
+- 页面：`https://news.unknow.one/gov`（标题「政务公开」）；AI agent：MCP 端点 `https://news.unknow.one/mcp`（`search_gov` / `list_gov_filters` / `get_gov_article`）
 - 数据：`data/gov.json`（全部地区，复制到 `docs/data/gov.json` 供页面读取）；`data/nanhai.json` 保留为南海子集（signals / analysis 等下游使用）
 - 配置：`src/gov_sources.json`（站点、栏目、搜索站点 ID、体裁规则）；南海区配置仍为 `src/nanhai_sources.json`
 - 抓取：`python src/fetch_nanhai.py`（仅用标准库）
@@ -269,6 +274,16 @@ python -m http.server 8000
 
 # Visit http://localhost:8000
 ```
+
+## 🤖 给 AI agent 的接口（MCP）
+
+同一份数据有两个界面：人看 HTML 页面，AI agent 走 MCP 端点。
+
+- 端点：`https://news.unknow.one/mcp`（`POST`，JSON-RPC 2.0，Streamable HTTP，无状态、无鉴权）
+- 发现：`https://news.unknow.one/.well-known/mcp/server-card.json`；说明：`https://news.unknow.one/llms.txt`
+- 协议：原生支持 **2026-07-28** 无状态协议（`server/discover`、每请求 `_meta` 带协议版本、`resultType`、`ttlMs`/`cacheScope`、`Mcp-Method`/`Mcp-Name` 头），同时兼容旧版 `initialize` 握手（2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05）
+- 工具（9 个，全部只读）：`list_datasets`、`list_gov_filters`、`search_gov`、`get_gov_article`、`search_news`、`search_signal_feed`、`list_signals`、`get_brief`、`get_feed`
+- 实现：`src/worker.mjs`（零依赖，`wrangler.toml` 的 `main` + `ASSETS` 绑定）；`/mcp` 以外请求回落到静态资产
 
 ## 📝 License
 
