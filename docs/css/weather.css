@@ -1,0 +1,62 @@
+/* 众包气象 — 复用 style.css 变量 */
+.wx-page #app { max-width: 860px; }
+.wx-main { flex: 1; padding: 10px 12px 24px; overflow-y: auto; }
+
+.wx-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  justify-content: space-between; padding: 4px 0 10px;
+}
+.wx-stats { font-size: 0.82rem; color: var(--text-secondary); }
+.wx-controls { display: flex; align-items: center; gap: 10px; }
+.wx-check { font-size: 0.78rem; color: var(--text-secondary); display: flex; align-items: center; gap: 4px; }
+.wx-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer;
+}
+.wx-btn:hover { background: var(--hover); }
+
+.wx-map-wrap { position: relative; }
+.wx-map {
+  height: 420px; width: 100%; border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden; background: var(--hover);
+}
+.wx-map-fallback {
+  padding: 10px 12px; font-size: 0.8rem; color: var(--text-secondary);
+  border: 1px dashed var(--border); border-radius: 12px;
+}
+
+.wx-marker { background: none; border: none; }
+.wx-dot {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  color: #fff; font-size: 0.68rem; font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.wx-popup { font-size: 0.8rem; line-height: 1.55; min-width: 150px; }
+.wx-popup b { display: block; margin-bottom: 2px; }
+
+.wx-section { margin-top: 16px; }
+.wx-h2 { font-size: 0.95rem; font-weight: 700; margin: 14px 0 8px; }
+.wx-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.wx-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  background: var(--surface);
+}
+.wx-card-head { display: flex; align-items: baseline; gap: 8px; }
+.wx-card-name { font-weight: 700; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wx-badge { margin-left: auto; font-size: 0.66rem; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
+.wx-badge.is-online { color: #1a7f37; border-color: #1a7f37; }
+.wx-temp { font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin: 4px 0; }
+.wx-metrics { font-size: 0.8rem; color: var(--text); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.wx-meta { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 6px; line-height: 1.6; word-break: break-all; }
+
+.wx-info { font-size: 0.84rem; color: var(--text); line-height: 1.8; }
+.wx-info p { margin-bottom: 8px; }
+.wx-info code { background: var(--hover); padding: 1px 4px; border-radius: 4px; font-size: 0.8em; }
+.wx-info a { color: var(--accent); }
+.wx-pre {
+  background: var(--hover); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font-size: 0.74rem; overflow-x: auto; margin: 6px 0 10px;
+  line-height: 1.6;
+}

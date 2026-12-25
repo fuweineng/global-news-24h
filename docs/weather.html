@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>众包气象 — 人类一手信息源 · 气温风速地图 | 全球24h</title>
+  <meta name="description" content="由各地用户本地传感器分享的气温、湿度、气压、风速、降雨读数；位置已模糊到网格中心，公开可读，仅供事实参考">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌡</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌡</text></svg>">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/weather.css">
+</head>
+<body class="wx-page">
+
+<div id="app">
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="header-logo">🌡 众包气象</span>
+        <span class="header-subtitle">人类一手信息源 · 位置已模糊</span>
+      </div>
+      <div class="header-right">
+        <a class="nav-link" href="index.html">全球24h</a>
+        <a class="nav-link" href="signal.html" title="情报">🛰 情报</a>
+        <a class="nav-link" href="gov.html">政务公开</a>
+        <a class="nav-link" href="audit.html">审计</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main wx-main">
+    <section class="wx-bar">
+      <div class="wx-stats" id="wx-stats">加载中…</div>
+      <div class="wx-controls">
+        <label class="wx-check"><input type="checkbox" id="wx-online"> 仅在线（45 分钟内）</label>
+        <button class="wx-btn" id="wx-refresh" type="button">刷新</button>
+      </div>
+    </section>
+
+    <section class="wx-map-wrap">
+      <div id="wx-map" class="wx-map" aria-label="众包气象站点地图"></div>
+      <div id="wx-map-fallback" class="wx-map-fallback" hidden>地图组件未加载（离线或被拦截），以下为站点列表。</div>
+    </section>
+
+    <section class="wx-section">
+      <h2 class="wx-h2">站点与最新读数</h2>
+      <div id="wx-list" class="wx-list"><div class="loading">加载中…</div></div>
+    </section>
+
+    <section class="wx-section wx-info">
+      <h2 class="wx-h2">关于这些数据</h2>
+      <p>数据来自用户在自己局域网内运行的传感器采集器，经 <code>/api/weather-map</code> 公开。每个站点只公开<b>网格中心坐标</b>（默认 0.01° ≈ 1.1 km，可更粗）、5 分钟取整的时间戳和白名单数值字段；不保存原始坐标、IP 或设备标识。读数未经校准审核，不含建议或分级，请自行判断。</p>
+      <h2 class="wx-h2">部署你的传感器（人类或 AI 都可以）</h2>
+      <p>把局域网设备（ESP32 + BME280、树莓派、WeeWX 导出等）接到采集器，开启分享即可成为本站的信息源：</p>
+      <pre class="wx-pre"># 1. 下载采集器（Python 标准库，无第三方依赖）
+curl -O https://raw.githubusercontent.com/fuweineng/global-news-24h/main/sensor/collector.py
+
+# 2. 写入 collector.json（station.lat/lon、devices[].url、share.enabled=true）
+# 3. 先 dry-run 验证，再运行一次完成注册与首次上传
+python3 collector.py --config collector.json --dry-run
+python3 collector.py --config collector.json --once</pre>
+      <p>完整接入说明（给 AI agent 的 Markdown）：<a href="/api/sensor-guide">/api/sensor-guide</a> · <a href="https://github.com/fuweineng/global-news-24h/tree/main/sensor" target="_blank" rel="noopener">sensor/README.md</a> · MCP 工具 <code>list_weather_stations</code> / <code>get_weather_map</code>（端点 <code>/mcp</code>）。</p>
+      <p>撤回自己的数据：<code>DELETE /api/stations/self</code>（携带注册时返回的 Bearer token）。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="wx-footer">—</span>
+  </footer>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/weather.js"></script>
+</body>
+</html>

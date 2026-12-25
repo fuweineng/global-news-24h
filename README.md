@@ -282,8 +282,17 @@ python -m http.server 8000
 - 端点：`https://news.unknow.one/mcp`（`POST`，JSON-RPC 2.0，Streamable HTTP，无状态、无鉴权）
 - 发现：`https://news.unknow.one/.well-known/mcp/server-card.json`；说明：`https://news.unknow.one/llms.txt`
 - 协议：原生支持 **2026-07-28** 无状态协议（`server/discover`、每请求 `_meta` 带协议版本、`resultType`、`ttlMs`/`cacheScope`、`Mcp-Method`/`Mcp-Name` 头），同时兼容旧版 `initialize` 握手（2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05）
-- 工具（9 个，全部只读）：`list_datasets`、`list_gov_filters`、`search_gov`、`get_gov_article`、`search_news`、`search_signal_feed`、`list_signals`、`get_brief`、`get_feed`
-- 实现：`src/worker.mjs`（零依赖，`wrangler.toml` 的 `main` + `ASSETS` 绑定）；`/mcp` 以外请求回落到静态资产
+- 工具（11 个，只读）：`list_datasets`、`list_gov_filters`、`search_gov`、`get_gov_article`、`search_news`、`search_signal_feed`、`list_signals`、`get_brief`、`get_feed`、`list_weather_stations`、`get_weather_map`
+- 实现：`src/worker.mjs`（零依赖，`wrangler.toml` 的 `main` + `ASSETS` + `DB` 绑定）；`/mcp` 以外请求回落到静态资产
+
+## 🌡 人类一手信息源：众包气象站（位置模糊分享）
+
+任何人或 AI agent 可在局域网部署 `sensor/collector.py`，把温度 / 湿度 / 气压 / 风速 / 风向 / 降雨等本地读数分享到本站：
+
+- 页面：`https://news.unknow.one/weather`；接入说明（Markdown）：`https://news.unknow.one/api/sensor-guide`；采集器与文档：`sensor/README.md`
+- API：`POST /api/stations/register`（返回一次性 token）、`POST /api/stations/observations`（Bearer）、`GET /api/weather-map`、`GET /api/stations`、`DELETE /api/stations/self`
+- 存储：Cloudflare D1 `news-stations`（`src/station_schema.sql`：`stations` / `observations`，保留 7 天）
+- 隐私：坐标只存网格中心（`grid_deg` 下限 0.01° ≈ 1.1 km），原始坐标不出本机且不落库；随机站点 ID / token（只存 SHA-256）；时间戳 5 分钟取整；白名单数值字段；不记录 IP；可随时自行删除
 
 ## 📝 License
 

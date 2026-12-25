@@ -1,0 +1,35 @@
+{
+  "station": {
+    "name": "我家阳台",
+    "lat": 23.0215,
+    "lon": 113.1214,
+    "grid_deg": 0.01
+  },
+  "devices": [
+    {
+      "id": "esp32-balcony",
+      "type": "http",
+      "url": "http://192.168.1.50/data",
+      "map": {
+        "temp_c": "temperature",
+        "humidity_pct": "humidity",
+        "pressure_hpa": "pressure"
+      }
+    }
+  ],
+  "poll_seconds": 60,
+  "share": {
+    "enabled": false,
+    "central": "https://news.unknow.one",
+    "interval_minutes": 5,
+    "grid_deg": 0.01
+  },
+  "storage": {
+    "db": "sensor.db"
+  },
+  "local_http": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 8787
+  }
+}

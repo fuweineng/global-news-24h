@@ -1,10 +1,10 @@
 # news.unknow.one
 
-> 只读的新闻与政务信息源。数据按来源原文整理，不含建议、倾向、分级或行动指引；请自行筛选判断。
+> 只读的新闻、政务与人类一手气象站信息源。数据按来源原文整理，不含建议、倾向、分级或行动指引；请自行筛选判断。
 
 ## 两层界面
 
-- 人类浏览：HTML 页面（`/` 国际新闻、`/gov` 政务公开、`/signal` 情报、`/audit` 审计）
+- 人类浏览：HTML 页面（`/` 国际新闻、`/gov` 政务公开、`/signal` 情报、`/weather` 众包气象、`/audit` 审计）
 - AI agent：MCP 端点 `https://news.unknow.one/mcp`
   - 传输：Streamable HTTP，JSON-RPC 2.0，无状态，无鉴权
   - 协议版本：2026-07-28（最新，无状态，`server/discover`）以及旧版 2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05（`initialize` 握手仍兼容）
@@ -26,6 +26,15 @@
 | list_signals | 返回 signals 层（中性 schema 2.0.0） |
 | get_brief | 返回最新简报 |
 | get_feed | 返回天气与新闻 feed（可按城市过滤） |
+| list_weather_stations | 众包气象站目录（网格坐标、传感器、在线状态） |
+| get_weather_map | 众包气温/风速地图：各站最新观测 + 网格坐标 |
+
+## 人类一手信息源：分享你的传感器（AI 可直接部署）
+
+- 接入说明（Markdown）：`GET https://news.unknow.one/api/sensor-guide`
+- 采集器：`https://raw.githubusercontent.com/fuweineng/global-news-24h/main/sensor/collector.py`（Python 标准库）
+- 流程：`POST /api/stations/register`（返回一次性 token）→ 定时 `POST /api/stations/observations`（Bearer token）→ 公开读 `GET /api/weather-map`
+- 隐私：坐标只存网格中心（下限 0.01° ≈ 1.1 km），原始坐标不出本机；不存 IP、MAC、原始载荷；可随时 `DELETE /api/stations/self` 撤回。
 
 ## 静态数据
 
