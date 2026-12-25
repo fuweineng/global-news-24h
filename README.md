@@ -101,64 +101,65 @@ Current sources include:
 
 Want to add more sources? Edit `src/sources.json`!
 
-## 🏛 南海政务模块（Nanhai Gov）
+## 🏛 政务公开模块（佛山五区 + 广州）
 
-独立模块：抓取**佛山市南海区人民政府网**政务新闻，并自动打标，重点跟踪**租金**相关条目。
-与 souse 等下游项目解耦——只产出结构化数据，不并入 souse 代码库。
+抓取**佛山五区（南海、顺德、禅城、三水、高明）与广州市**政府网站栏目 + 广东省政务搜索，输出结构化条目；
+每条附中性**体裁标签**（按标题关键词规则，命中词透明可查），不隐藏、不排序干预，由页面筛选或 API 消费方自行取舍。
 
-- 页面：`https://news.unknow.one/nanhai.html`
-- 数据：`data/nanhai.json`（同步复制到 `docs/data/nanhai.json` 供页面读取）
-- 抓取：`python src/fetch_nanhai.py`（仅用标准库，CI 无需 pip 安装）
+- 页面：`https://news.unknow.one/nanhai`（标题「政务公开」）
+- 数据：`data/gov.json`（全部地区，复制到 `docs/data/gov.json` 供页面读取）；`data/nanhai.json` 保留为南海子集（signals / analysis 等下游使用）
+- 配置：`src/gov_sources.json`（站点、栏目、搜索站点 ID、体裁规则）；南海区配置仍为 `src/nanhai_sources.json`
+- 抓取：`python src/fetch_nanhai.py`（仅用标准库）
 
-### 数据来源
+### 覆盖地区
 
-| 来源 | 说明 |
-|------|------|
-| 南海区政府网栏目 | 工作动态 / 部门动态 / 镇街要闻 / 通知公告 / 南海新闻（每栏最新 20 条） |
-| 广东省政务搜索 API | `search.gd.gov.cn`（站点 757006）关键词「房租 / 租金」，覆盖历年政策、公示、招标等 |
+| 地区 | 栏目 | 搜索 site_id |
+|------|------|--------------|
+| 南海区 | 工作动态 / 部门动态 / 镇街要闻 / 通知公告 / 南海新闻 | 757006 |
+| 顺德区 | 通知公告 / 部门动态 / 镇街动态 | 757008 |
+| 禅城区 | 通知公告 / 政务动态 / 政策文件 | 757002 |
+| 三水区 | 三水要闻 | 757007 |
+| 高明区 | 政务动态 / 镇街公告 / 新闻发布会 | 757004 |
+| 广州市 | 通知公告 / 广州要闻 | 200001 |
 
-### 标签规则
+搜索 API 为 `search.gd.gov.cn` 的「房租 / 租金」关键词检索，作为栏目的补充。
 
-`src/nanhai_sources.json` 中 `tags` 定义关键词 → 标签映射：租金、公租房、物业、停车、住房、教育、医疗、社保、交通、产业、政策、文化、安全。
-命中租金类关键词的条目会标记 `is_rent: true`，页面上有「租金」筛选与高亮，并从正文中摘出**租金要点**句子。
+### 体裁标签（genre）
 
-### nanhai.json 结构
+`src/gov_sources.json` 的 `genres` 按标题关键词规则分类（优先级从前到后），每条记录保存 `genre` 与命中词 `genre_hits`：
+
+| genre | 说明 |
+|-------|------|
+| 政策文件 | 办法 / 规定 / 条例 / 细则 / 规划 / 方案 / 意见 / 批复 / 标准 / 目录 / 清单 / 征求意见 等 |
+| 通知公告 | 通知 / 公告 / 通告 / 公示 / 招标 / 采购 / 中标 / 招聘 / 征地 / 补偿 等 |
+| 表彰荣誉 | 荣获 / 获评 / 入选 / 上榜 / 表彰 / 优秀 / 示范 / 试点 / 获奖 等 |
+| 会议活动 | 会议 / 大会 / 座谈 / 研讨 / 宣讲 / 培训 / 签约 / 启动 / 活动 等 |
+| 调研检查 | 调研 / 考察 / 督导 / 检查 / 巡查 / 走访 / 慰问 / 会见 等 |
+| 业务动态 | 以上均未命中的默认类别 |
+
+页面默认展示全部；可按地区 / 体裁 / 栏目 / 标签筛选，并提供「隐藏会议 / 调研 / 表彰类」开关（仅本地记住，不改数据）。
+
+### 数据结构（gov.json）
 
 ```json
 {
-  "updated": "2026-10-17T05:22:09+00:00",
-  "region": "佛山市南海区",
-  "total": 149,
-  "rent_total": 50,
-  "stats": { "by_category": {}, "by_tag": {}, "rent": 50 },
+  "updated": "2026-12-25T01:29:51+00:00",
+  "total": 1133,
+  "regions": [{"id": "nanhai", "name": "佛山市南海区", "short_name": "南海区", "source_name": "佛山市南海区人民政府"}],
+  "stats": { "by_region": {}, "by_genre": {}, "by_category": {}, "by_tag": {}, "rent": 146 },
   "articles": [
     {
-      "id": "nh9f2c1a0b3d",
-      "title": "2026年桂城街道各项目公租房租金核准收费标准",
-      "link": "http://www.nanhai.gov.cn/...",
-      "published": "2026-06-11",
-      "category": "政策公告",
-      "source": "佛山市南海区住房城乡建设和水务局",
-      "sources": ["佛山市南海区住房城乡建设和水务局"],
-      "tags": ["租金", "公租房", "住房", "政策"],
-      "is_rent": true,
-      "summary": "……",
-      "rent_snippets": ["……租金标准……"],
-      "attachments": [
-        { "name": "附件：佛山市南海区2025年公共租赁住房租金政府指导价目表.pdf",
-          "url": "http://www.nanhai.gov.cn/fsnhslj/attachment/0/596/596847/7110166.pdf" }
-      ],
-      "detail_checked": true
+      "id": "nh…", "title": "…", "link": "…", "published": "2026-12-24",
+      "region_id": "shunde", "region_name": "佛山市顺德区",
+      "category": "通知公告", "section": "tzgg", "source": "顺德区人民政府 · 通知公告",
+      "genre": "通知公告", "genre_hits": ["公示"],
+      "tags": ["租金"], "is_rent": true, "summary": "…"
     }
   ]
 }
 ```
 
-- `rent_snippets`：从正文里摘出的租金相关句子，便于快速读取价格信息。
-- `attachments`：正文附件（租金标准 / 指导价目表通常是 PDF 表格，需要时可直接下载或 OCR）。
-- `detail_checked`：正文详情是否已抓取过（用于增量回填，避免重复请求）。
-
-> 下游 AI（如 souse 项目）可直接读取 `data/nanhai.json`，用 `is_rent` / `tags` / `rent_snippets` 做租金趋势与政策分析。
+`data/nanhai.json` 为南海区子集，结构同上（顶层多 `region` / `source_name` / `rent_total`）。
 
 ### 手动运行
 

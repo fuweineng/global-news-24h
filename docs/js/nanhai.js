@@ -1,15 +1,21 @@
-// 南海政务 — 政务公开信息，中性便签式列表（无专项统计/倾向/建议）
+// 政务公开 — 佛山五区 + 广州，中性便签式列表（体裁标签可筛选，无倾向/建议）
 (function () {
   'use strict';
 
-  const DATA_FILE = '/data/nanhai.json';
+  const DATA_FILE = '/data/gov.json';
   const PAGE_SIZE = 30;
+  const PROMO_GENRES = ['会议活动', '调研检查', '表彰荣誉'];
+  const GENRE_ORDER = ['政策文件', '通知公告', '表彰荣誉', '会议活动', '调研检查', '业务动态'];
+  const STORAGE_KEY = 'gov-hide-promo';
 
   const state = {
     all: [],
     updated: null,
+    region: null,
+    genre: null,
     category: null,
     tag: null,
+    hidePromo: false,
     query: '',
     visible: PAGE_SIZE,
     loading: false
@@ -22,8 +28,11 @@
   const $main = document.getElementById('main-feed');
   const $fab = document.getElementById('fab');
   const $updateTime = document.getElementById('last-updated');
+  const $regionBar = document.getElementById('region-bar');
+  const $genreBar = document.getElementById('genre-bar');
   const $catBar = document.getElementById('category-bar');
   const $tagBar = document.getElementById('tag-bar');
+  const $hidePromo = document.getElementById('hide-promo');
   const $query = document.getElementById('nh-query');
 
   function esc(s) {
@@ -46,13 +55,30 @@
     return 'tag-gov';
   }
 
+  const GENRE_CLASS = {
+    '政策文件': 'tag-policy',
+    '通知公告': 'tag-gov',
+    '会议活动': 'tag-meeting',
+    '调研检查': 'tag-inspect',
+    '表彰荣誉': 'tag-honor',
+    '业务动态': 'tag-default'
+  };
+
+  function shortRegion(name) {
+    return String(name || '').replace(/^佛山市/, '');
+  }
+
   function matches(article) {
+    if (state.region && article.region_name !== state.region) return false;
+    if (state.genre && article.genre !== state.genre) return false;
+    if (state.hidePromo && PROMO_GENRES.includes(article.genre)) return false;
     if (state.category && article.category !== state.category) return false;
     if (state.tag && !(article.tags || []).includes(state.tag)) return false;
     if (state.query) {
       const haystack = [
         article.title, article.summary, (article.tags || []).join(' '),
-        article.category, (article.sources || [article.source]).join(' ')
+        article.category, article.genre || '', article.region_name || '',
+        (article.sources || [article.source]).join(' ')
       ].join(' ').toLowerCase();
       if (!haystack.includes(state.query)) return false;
     }
@@ -80,6 +106,8 @@
       const tags = (a.tags || []).slice(0, 6)
         .map(t => `<span class="news-tag tag-default">${esc(t)}</span>`).join('');
       const summary = a.summary ? `<div class="nh-summary">${esc(a.summary)}</div>` : '';
+      const genre = a.genre ? `<span class="news-tag ${GENRE_CLASS[a.genre] || 'tag-default'}" title="${esc((a.genre_hits || []).join('、'))}">${esc(a.genre)}</span>` : '';
+      const region = a.region_name ? `<span class="news-tag tag-region">${esc(shortRegion(a.region_name))}</span>` : '';
       const atts = (a.attachments || []);
       const attBox = atts.length ? `
         <div class="nh-atts">
@@ -89,7 +117,9 @@
       return `
         <div class="news-item">
           <div class="news-meta">
+            ${region}
             <span class="news-tag ${catClass(a.category)}">${esc(a.category)}</span>
+            ${genre}
             ${tags}
             <span class="news-time">${esc(shortDate(a.published))}</span>
           </div>
@@ -116,19 +146,54 @@
   }
 
   function buildChips() {
+    $regionBar.innerHTML = '';
+    $genreBar.innerHTML = '';
     $catBar.innerHTML = '';
     $tagBar.innerHTML = '';
     state.visible = PAGE_SIZE;
+
+    const regions = {};
+    state.all.forEach(a => {
+      const r = a.region_name || '其他';
+      regions[r] = (regions[r] || 0) + 1;
+    });
+
+    $regionBar.appendChild(chip('全部地区', state.region === null, () => {
+      state.region = null; buildChips(); renderFeed();
+    }));
+    Object.entries(regions).sort((a, b) => b[1] - a[1]).forEach(([region, count]) => {
+      $regionBar.appendChild(chip(`${shortRegion(region)}(${count})`, state.region === region, () => {
+        state.region = region; buildChips(); renderFeed();
+      }));
+    });
+
+    const genres = {};
+    state.all.forEach(a => {
+      if (a.genre) genres[a.genre] = (genres[a.genre] || 0) + 1;
+    });
+
+    $genreBar.appendChild(chip('全部体裁', state.genre === null, () => {
+      state.genre = null; buildChips(); renderFeed();
+    }));
+    const genreNames = Object.keys(genres).sort((a, b) => {
+      const ia = GENRE_ORDER.indexOf(a), ib = GENRE_ORDER.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    genreNames.forEach(genre => {
+      $genreBar.appendChild(chip(`${genre}(${genres[genre]})`, state.genre === genre, () => {
+        state.genre = genre; buildChips(); renderFeed();
+      }));
+    });
 
     const categories = {};
     state.all.forEach(a => {
       categories[a.category] = (categories[a.category] || 0) + 1;
     });
 
-    $catBar.appendChild(chip('全部', state.category === null, () => {
+    $catBar.appendChild(chip('全部栏目', state.category === null, () => {
       state.category = null; buildChips(); renderFeed();
     }));
-    Object.entries(categories).sort((a, b) => b[1] - a[1]).forEach(([cat, count]) => {
+    Object.entries(categories).sort((a, b) => b[1] - a[1]).slice(0, 12).forEach(([cat, count]) => {
       $catBar.appendChild(chip(`${cat}(${count})`, state.category === cat, () => {
         state.category = cat; buildChips(); renderFeed();
       }));
@@ -183,6 +248,19 @@
       state.loading = false;
       $loading.style.display = 'none';
     }
+  }
+
+  try {
+    state.hidePromo = localStorage.getItem(STORAGE_KEY) === '1';
+  } catch (e) { /* 隐私模式下忽略 */ }
+  if ($hidePromo) {
+    $hidePromo.checked = state.hidePromo;
+    $hidePromo.addEventListener('change', () => {
+      state.hidePromo = $hidePromo.checked;
+      state.visible = PAGE_SIZE;
+      try { localStorage.setItem(STORAGE_KEY, state.hidePromo ? '1' : '0'); } catch (e) {}
+      renderFeed();
+    });
   }
 
   let queryTimer = null;

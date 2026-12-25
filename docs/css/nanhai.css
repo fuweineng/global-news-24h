@@ -428,3 +428,26 @@
     border-color: #5c2a28;
   }
 }
+
+/* 多地区 / 体裁筛选（2026-12-25） */
+.nh-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+.nh-toggle input { accent-color: var(--accent); }
+.news-tag.tag-region { background: #e6f4ea; color: #1e7e34; }
+.news-tag.tag-meeting { background: #fff4e5; color: #b45309; }
+.news-tag.tag-inspect { background: #e0f2fe; color: #0369a1; }
+.news-tag.tag-honor { background: #fde8ef; color: #be185d; }
+@media (prefers-color-scheme: dark) {
+  .news-tag.tag-region { background: #173a26; color: #7ddc9a; }
+  .news-tag.tag-meeting { background: #3a2a12; color: #f5b666; }
+  .news-tag.tag-inspect { background: #102f3f; color: #7cc7ef; }
+  .news-tag.tag-honor { background: #3a1626; color: #f59ec2; }
+}

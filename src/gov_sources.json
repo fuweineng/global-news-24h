@@ -1,0 +1,156 @@
+{
+  "request": {
+    "delay": 0.8,
+    "timeout": 20,
+    "max_detail_per_run": 24,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  },
+  "genres": [
+    {"id": "policy", "label": "政策文件", "keywords": ["办法", "规定", "条例", "细则", "规划", "实施方案", "方案", "意见", "决定", "批复", "标准", "指南", "目录", "清单", "征求意见", "草案", "政策"]},
+    {"id": "notice", "label": "通知公告", "keywords": ["通知", "公告", "通告", "公示", "招标", "采购", "中标", "成交", "比选", "招聘", "拟聘", "面试", "资格复审", "征地", "补偿", "安置", "询价", "竞价", "遴选"]},
+    {"id": "honor", "label": "表彰荣誉", "keywords": ["荣获", "获评", "获选", "入选", "上榜", "表彰", "先进个人", "先进集体", "优秀", "示范", "试点", "称号", "获奖", "冠军", "第一名", "典型"]},
+    {"id": "meeting", "label": "会议活动", "keywords": ["会议", "大会", "座谈", "研讨", "推进会", "部署会", "动员会", "宣讲", "培训", "讲座", "论坛", "签约", "启动", "开幕", "闭幕", "揭牌", "仪式", "活动"]},
+    {"id": "inspect", "label": "调研检查", "keywords": ["调研", "考察", "督导", "检查", "巡查", "走访", "慰问", "会见", "接待", "专题研究"]},
+    {"id": "news", "label": "业务动态", "keywords": [], "default": true}
+  ],
+  "sites": [
+    {"id": "nanhai", "config_file": "nanhai_sources.json"},
+    {
+      "id": "shunde",
+      "name": "佛山市顺德区人民政府",
+      "short_name": "顺德区",
+      "region": "佛山市顺德区",
+      "base_url": "http://www.shunde.gov.cn",
+      "parser": "generic",
+      "detail": {"starts": ["id=\"Content_box\""], "max_len": 12000},
+      "sections": [
+        {"id": "tzgg", "name": "通知公告", "category": "通知公告", "url": "/sdqrmzf/zwgk/gzdt/tzgg/index.html", "priority": 1},
+        {"id": "bmdt", "name": "部门动态", "category": "部门动态", "url": "/sdqrmzf/zwgk/gzdt/bmdt/index.html", "priority": 3},
+        {"id": "sqdt", "name": "镇街动态", "category": "镇街动态", "url": "/sdqrmzf/zwgk/gzdt/sqdt/index.html", "priority": 3}
+      ],
+      "search": {
+        "enabled": true,
+        "endpoint": "https://search.gd.gov.cn/api/search/all",
+        "referer": "https://search.gd.gov.cn/search/all/757008",
+        "page_url": "https://search.gd.gov.cn/search/all/757008?keywords=%E6%88%BF%E7%A7%9F",
+        "site_id": 757008,
+        "keywords": ["房租", "租金"],
+        "pages": 1,
+        "page_size": 20,
+        "sort": "smart",
+        "position": "title",
+        "range": "site",
+        "category": "政策公告"
+      }
+    },
+    {
+      "id": "chancheng",
+      "name": "佛山市禅城区人民政府",
+      "short_name": "禅城区",
+      "region": "佛山市禅城区",
+      "base_url": "http://www.chancheng.gov.cn",
+      "parser": "generic",
+      "detail": {"starts": ["id=\"zoomcon\""], "max_len": 12000},
+      "sections": [
+        {"id": "tzgg", "name": "通知公告", "category": "通知公告", "url": "/wzsy/tzgg/index.html", "priority": 1},
+        {"id": "zwdt", "name": "政务动态", "category": "政务动态", "url": "/zwgk/zwdt/index.html", "priority": 2},
+        {"id": "fggw", "name": "政策文件", "category": "政策文件", "url": "/zwgk/fggw/bjgfxwj/", "priority": 1}
+      ],
+      "search": {
+        "enabled": true,
+        "endpoint": "https://search.gd.gov.cn/api/search/all",
+        "referer": "https://search.gd.gov.cn/search/all/757002",
+        "page_url": "https://search.gd.gov.cn/search/all/757002?keywords=%E6%88%BF%E7%A7%9F",
+        "site_id": 757002,
+        "keywords": ["房租", "租金"],
+        "pages": 1,
+        "page_size": 20,
+        "sort": "smart",
+        "position": "title",
+        "range": "site",
+        "category": "政策公告"
+      }
+    },
+    {
+      "id": "sanshui",
+      "name": "佛山市三水区人民政府",
+      "short_name": "三水区",
+      "region": "佛山市三水区",
+      "base_url": "https://www.ss.gov.cn",
+      "parser": "generic",
+      "detail": {"starts": ["class=\"m-con zhengwen\""], "max_len": 12000},
+      "sections": [
+        {"id": "ssyw", "name": "三水要闻", "category": "三水要闻", "url": "/zwgk/ssyw/index.html", "priority": 2}
+      ],
+      "search": {
+        "enabled": true,
+        "endpoint": "https://search.gd.gov.cn/api/search/all",
+        "referer": "https://search.gd.gov.cn/search/all/757007",
+        "page_url": "https://search.gd.gov.cn/search/all/757007?keywords=%E6%88%BF%E7%A7%9F",
+        "site_id": 757007,
+        "keywords": ["房租", "租金"],
+        "pages": 1,
+        "page_size": 20,
+        "sort": "smart",
+        "position": "title",
+        "range": "site",
+        "category": "政策公告"
+      }
+    },
+    {
+      "id": "gaoming",
+      "name": "佛山市高明区人民政府",
+      "short_name": "高明区",
+      "region": "佛山市高明区",
+      "base_url": "http://www.gaoming.gov.cn",
+      "parser": "generic",
+      "detail": {"starts": ["class=\"content\""], "max_len": 12000},
+      "sections": [
+        {"id": "zwdt", "name": "政务动态", "category": "政务动态", "url": "/zwgk/zwdt/index.html", "priority": 2},
+        {"id": "zjgg", "name": "镇街公告", "category": "镇街公告", "url": "/zwgk/zjgg/index.html", "priority": 1},
+        {"id": "xwfbh", "name": "新闻发布会", "category": "新闻发布会", "url": "/zwgk/xwfbh/index.html", "priority": 2}
+      ],
+      "search": {
+        "enabled": true,
+        "endpoint": "https://search.gd.gov.cn/api/search/all",
+        "referer": "https://search.gd.gov.cn/search/all/757004",
+        "page_url": "https://search.gd.gov.cn/search/all/757004?keywords=%E6%88%BF%E7%A7%9F",
+        "site_id": 757004,
+        "keywords": ["房租", "租金"],
+        "pages": 1,
+        "page_size": 20,
+        "sort": "smart",
+        "position": "title",
+        "range": "site",
+        "category": "政策公告"
+      }
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州市人民政府",
+      "short_name": "广州市",
+      "region": "广州市",
+      "base_url": "https://www.gz.gov.cn",
+      "parser": "generic",
+      "detail": {"starts": ["id=\"zoomcon\""], "max_len": 12000},
+      "sections": [
+        {"id": "tzgg", "name": "通知公告", "category": "通知公告", "url": "/xw/tzgg/index.html", "priority": 1},
+        {"id": "gzyw", "name": "广州要闻", "category": "广州要闻", "url": "/xw/gzyw/index.html", "priority": 2}
+      ],
+      "search": {
+        "enabled": true,
+        "endpoint": "https://search.gd.gov.cn/api/search/all",
+        "referer": "https://search.gd.gov.cn/search/all/200001",
+        "page_url": "https://search.gd.gov.cn/search/all/200001?keywords=%E6%88%BF%E7%A7%9F",
+        "site_id": 200001,
+        "keywords": ["房租", "租金"],
+        "pages": 1,
+        "page_size": 20,
+        "sort": "smart",
+        "position": "title",
+        "range": "site",
+        "category": "政策公告"
+      }
+    }
+  ]
+}
