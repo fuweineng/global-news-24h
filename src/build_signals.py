@@ -9,10 +9,10 @@ Design constraints (see CONTRACT.md):
   * stdlib only, no LLM, no third-party deps;
   * additive only — never mutates nanhai.json/analysis.json/page assets;
   * idempotent — generated_at/as_of derive from the source dataset, not wall clock;
-  * every signal is schema-validated against src/contracts/signals-1.0.0.schema.json
+  * every signal is schema-validated against src/contracts/signals-2.0.0.schema.json
     before anything is written; on failure it errors out and writes nothing;
-  * actions are human-in-the-loop suggestions only (requires_human=true);
-    no automated pricing / ordering / enforcement.
+  * neutral output only — no actions, impact judgement, audience targeting or
+    confidence; consumers decide how to interpret and use each signal.
 """
 
 import argparse
@@ -25,10 +25,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "nanhai.json"
 ANALYSIS_PATH = ROOT / "data" / "analysis.json"
-SCHEMA_PATH = ROOT / "src" / "contracts" / "signals-1.0.0.schema.json"
+SCHEMA_PATH = ROOT / "src" / "contracts" / "signals-2.0.0.schema.json"
 OUT_PATHS = [ROOT / "data" / "signals.json", ROOT / "docs" / "data" / "signals.json"]
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "2.0.0"
 GENERATOR = {"method": "rule", "name": "build_signals", "version": "1.0.0", "model": None}
 CONFIDENCE_CAP = 0.75
 MAX_SIGNALS = 10
@@ -54,7 +54,7 @@ RISK_RE = re.compile(r"事故|火灾|台风|暴雨|预警|防汛|安全|交通�
 RISK_STRONG_RE = re.compile(r"事故|火灾|台风|暴雨|预警|防汛|森林防火|消防|生产安全|交通管制|应急")
 
 # Rule 5: crypto — surface Nanhai news that touches crypto/blockchain/digital
-# currency, linking it to the gate (crypto auto-trading) audience as ALERT ONLY.
+# currency. Neutral keyword match only; no direction/impact judgement.
 CRYPTO_RE = re.compile(
     r"加密|加密货币|区块链|数字货币|数字人民币|虚拟货币|稳定币|Web3|web3|交易所|"
     r"挖矿|矿业|链上|NFT|央行数字|CBDC|币圈|加密资产|数字资产|代币"
@@ -437,7 +437,7 @@ def rule_keyword(scope, candidates, as_of, extraction_quality=0.7):
 
 
 # ---------------------------------------------------------------------------
-# Rule 5: crypto — link Nanhai news to gate (crypto auto-trading), alert only
+# Rule 5: crypto — surface Nanhai news that mentions crypto/blockchain (neutral)
 # ---------------------------------------------------------------------------
 
 def crypto_blob(article):
@@ -650,11 +650,6 @@ def validate_envelope(envelope, schema):
             errors.append(f"$.signals[{idx}].valid_until ({sig.get('valid_until')}) 必须晚于 valid_from ({sig.get('valid_from')})")
         if not sig.get("evidence"):
             errors.append(f"$.signals[{idx}].evidence 不能为空")
-        if not sig.get("actions"):
-            errors.append(f"$.signals[{idx}].actions 不能为空")
-        for act in sig.get("actions", []):
-            if act.get("requires_human") is not True:
-                errors.append(f"$.signals[{idx}].actions: requires_human 必须为 true")
     return errors
 
 
@@ -663,6 +658,9 @@ def validate_envelope(envelope, schema):
 def build_envelope(nanhai, analysis):
     as_of = parse_dt(nanhai.get("updated")) or datetime.now(timezone.utc)
     signals = build_signals(nanhai, analysis, as_of)
+    for sig in signals:
+        for key in ("actions", "impact", "confidence", "audience"):
+            sig.pop(key, None)
     dataset_version = "nanhai-{}-{}".format(
         as_of.strftime("%Y-%m-%d"), nanhai.get("total", len(nanhai.get("articles", [])))
     )
@@ -706,9 +704,9 @@ def main(argv=None):
         print(f"[dry-run] as_of={envelope['as_of']} dataset_version={envelope['dataset_version']}")
         print(f"[dry-run] 将生成 {envelope['count']} 条信号（schema {envelope['schema_version']}，校验通过）")
         for sig in envelope["signals"]:
-            print("  {} | {} | {} | conf {} | aud {} | until {} | {}".format(
-                sig["signal_id"], sig["scope"], sig["status"], sig["confidence"],
-                ",".join(sig["audience"]), sig["valid_until"][:10], sig["title"][:40]))
+            print("  {} | {} | {} | until {} | {}".format(
+                sig["signal_id"], sig["scope"], sig["status"],
+                sig["valid_until"][:10], sig["title"][:40]))
         for warning in envelope["warnings"]:
             print("  [warn] " + warning)
         return 0

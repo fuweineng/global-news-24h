@@ -91,11 +91,21 @@ def build_opener(user_agent):
     return opener
 
 
+LAST_HTTP_STATUS = None
+
+
 def http_get(opener, url, timeout=20):
+    global LAST_HTTP_STATUS
+    LAST_HTTP_STATUS = None
     try:
         with opener.open(url, timeout=timeout) as resp:
             raw = resp.read()
+        LAST_HTTP_STATUS = 200
         return raw.decode('utf-8', errors='ignore')
+    except urllib.error.HTTPError as exc:
+        LAST_HTTP_STATUS = exc.code
+        print(f'  ⚠️ 请求失败 {url} — {exc}')
+        return None
     except Exception as exc:
         print(f'  ⚠️ 请求失败 {url} — {exc}')
         return None
@@ -108,13 +118,16 @@ def http_post_json(opener, url, payload, timeout=20, headers=None):
     req.add_header('Accept', 'application/json, text/plain, */*')
     for key, value in (headers or {}).items():
         req.add_header(key, value)
-    try:
-        with opener.open(req, timeout=timeout) as resp:
-            raw = resp.read()
-        return json.loads(raw.decode('utf-8', errors='ignore'))
-    except Exception as exc:
-        print(f'  ⚠️ 搜索接口失败 — {exc}')
-        return None
+    for attempt in range(1, 3):
+        try:
+            with opener.open(req, timeout=timeout) as resp:
+                raw = resp.read()
+            return json.loads(raw.decode('utf-8', errors='ignore'))
+        except Exception as exc:
+            print(f'  ⚠️ 搜索接口失败（第 {attempt} 次）— {exc}')
+            if attempt < 2:
+                time.sleep(2 * attempt)
+    return None
 
 
 # ── 列表页解析 ───────────────────────────────────────
@@ -417,6 +430,15 @@ def main():
     rent_hint = re.compile(cfg['rent_hint'])
 
     existing = []
+    fail_path = DATA_DIR / 'fetch_failures.json'
+    try:
+        fail_cache = json.loads(fail_path.read_text(encoding='utf-8')) if fail_path.exists() else {}
+    except Exception:
+        fail_cache = {}
+    now_ts = time.time()
+    fail_cache = {u: v for u, v in fail_cache.items()
+                  if isinstance(v, dict) and float(v.get('until', 0)) > now_ts}
+
     prev_updated = None
     if OUT_FILE.exists():
         try:
@@ -471,6 +493,8 @@ def main():
             key = normalize_key(item.get('title', ''))
             if key in used_keys or not item.get('is_rent') or item.get('detail_checked'):
                 continue
+            if item.get('link') in fail_cache:
+                continue
             if 'nanhai.gov.cn' not in (item.get('link') or ''):
                 continue
             queue.append(item)
@@ -480,10 +504,15 @@ def main():
             print(f'  🔎 详情: {article["title"][:28]}')
             attempts = int(article.get('detail_attempts', 0)) + 1
             article['detail_attempts'] = attempts
+            if article.get('link') in fail_cache:
+                continue
             page = http_get(opener, article['link'], timeout)
             polite(delay)
             if not page:
-                if attempts >= 3:
+                if LAST_HTTP_STATUS == 404:
+                    fail_cache[article['link']] = {'status': 404, 'until': now_ts + 7 * 86400}
+                    article['detail_checked'] = True
+                elif attempts >= 3:
                     article['detail_checked'] = True   # 连续失败 3 次后不再重试
                 continue
             summary, keywords, text, attachments = parse_detail(page, article.get('link', ''))
@@ -527,6 +556,10 @@ def main():
         return
 
     DATA_DIR.mkdir(exist_ok=True)
+    try:
+        fail_path.write_text(json.dumps(fail_cache, ensure_ascii=False, indent=1), encoding='utf-8')
+    except Exception:
+        pass
     with open(OUT_FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     print(f'💾 已保存 {OUT_FILE.relative_to(ROOT)}')

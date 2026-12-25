@@ -27,20 +27,13 @@
       </div>
       <div class="header-right">
         <div class="lang-switch" id="lang-switch" role="group" aria-label="显示语言"><button type="button" data-lang="zh" class="lang-btn">中文</button><button type="button" data-lang="en" class="lang-btn">EN</button></div>
-        <a class="nav-link" href="signal.html" title="情报哨兵：宏观/加密/漏洞/天气，按要不要动手分级">🛰 情报</a>
-        <a class="nav-link" href="nanhai.html" title="佛山南海政务新闻与租金政策">南海政务</a>
+        <a class="nav-link" href="signal.html" title="情报：宏观/加密/漏洞/天气/健康/科技">🛰 情报</a>
+        <a class="nav-link" href="nanhai.html" title="佛山南海政务公开信息">南海政务</a>
         <a class="nav-link" href="audit.html" title="内容中立化质量审计">审计</a>
         <span class="update-time" id="last-updated">--:-- 更新</span>
       </div>
     </div>
   </header>
-
-  <!-- 情报哨兵提示条：只显示「要动手/要留意」条数，点入 /signal -->
-  <a class="sg-strip" id="sg-strip" href="signal.html" hidden>
-    <span class="sg-strip-icon">🛰</span>
-    <span class="sg-strip-text" id="sg-strip-text"></span>
-    <span class="sg-strip-arrow">›</span>
-  </a>
 
   <!-- NAV / Category -->
   <nav class="nav">
@@ -69,22 +62,5 @@
 </div>
 
 <script src="js/app.v2.js"></script>
-<script>
-(function(){
-  fetch('data/signal_brief.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-    var c=d.counts||{}, act=c.act||0, watch=c.watch||0;
-    var box=document.getElementById('sg-strip'); if(!box) return;
-    if(!act && !watch){ return; }
-    var parts=[];
-    if(act) parts.push('要动手 '+act);
-    if(watch) parts.push('要留意 '+watch);
-    var top=(d.top||[]).filter(function(x){return x.tier==='act'})[0]||(d.top||[])[0];
-    if(top&&top.title) parts.push(String(top.title).slice(0,42));
-    document.getElementById('sg-strip-text').textContent=parts.join(' · ');
-    box.classList.toggle('has-act', act>0);
-    box.hidden=false;
-  }).catch(function(){});
-})();
-</script>
 </body>
 </html>

@@ -276,14 +276,7 @@ def main():
     out_path.write_text(text, encoding='utf-8')
     print(f'💾 已保存 {out_path}')
 
-    if not args.no_sync:
-        synced = False
-        if out_path.resolve() == OUT_FILE.resolve():
-            DOCS_OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-            DOCS_OUT_FILE.write_text(text, encoding='utf-8')
-            synced = True
-        if synced:
-            print(f'💾 已同步 {DOCS_OUT_FILE}')
+    # 不对外发布分析结果（情绪/价格等派生判断仅供内部 signals 使用）
     return 0
 
 

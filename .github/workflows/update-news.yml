@@ -1,11 +1,6 @@
 name: Update News
 
 on:
-  schedule:
-    # 白天（北京 8:00-23:00 = UTC 0:00-15:00）每 15 分钟
-    - cron: '0,15,30,45 0-15 * * *'
-    # 夜间（北京 23:00-8:00 = UTC 16:00-23:00）每 60 分钟
-    - cron: '0 16-23 * * *'
   workflow_dispatch:
 
 # 与 update-nanhai.yml 共用同一并发组，避免两个工作流同时推送

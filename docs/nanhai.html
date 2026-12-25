@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>南海政务 — 佛山南海政务新闻与租金观察 | 全球24h</title>
-  <meta name="description" content="佛山市南海区人民政府政务新闻聚合，自动标注“租金/公租房”等标签，含租金政策原文摘录">
+  <title>南海政务 — 政务公开信息 | 全球24h</title>
+  <meta name="description" content="佛山市南海区人民政府公开信息聚合，按时间陈列标题、摘要、标签与原文链接">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛</text></svg>">
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛</text></svg>">
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
@@ -23,27 +23,20 @@
     <div class="header-inner">
       <div class="header-left">
         <span class="header-logo">🏛 南海政务</span>
-        <span class="header-subtitle">佛山南海 · 政务新闻与租金政策</span>
+        <span class="header-subtitle">佛山南海 · 公开信息</span>
       </div>
       <div class="header-right">
         <a class="nav-link" href="index.html">全球24h</a>
-        <a class="nav-link" href="signal.html" title="情报哨兵">🛰 情报</a>
-        <a class="nav-link" href="audit.html" title="内容中立化质量审计">审计</a>
+        <a class="nav-link" href="signal.html" title="情报">🛰 情报</a>
+        <a class="nav-link" href="audit.html" title="内容质量审计">审计</a>
         <span class="update-time" id="last-updated">--:-- 更新</span>
       </div>
     </div>
   </header>
 
-  <!-- VIEW TOGGLE：列表 / 分析 / AI 解读 -->
-  <div class="nh-views" role="tablist">
-    <button class="nh-view-btn active" data-view="list" role="tab" onclick="nhSetView('list')">列表</button>
-    <button class="nh-view-btn" data-view="analyze" role="tab" onclick="nhSetView('analyze')">分析</button>
-    <button class="nh-view-btn" data-view="digest" role="tab" onclick="nhSetView('digest')">AI 解读</button>
-  </div>
-
   <!-- SEARCH -->
   <div class="nh-search">
-    <input id="nh-query" type="search" placeholder="搜索标题 / 摘要，例如：租金、公租房、停车费" autocomplete="off">
+    <input id="nh-query" type="search" placeholder="搜索标题 / 摘要 / 标签" autocomplete="off">
   </div>
 
   <!-- FILTER -->
@@ -54,71 +47,8 @@
 
   <!-- LIST -->
   <main class="main" id="main-feed">
-    <!-- ANALYSIS -->
-    <section class="nh-analysis" id="nh-analysis" style="display:none">
-      <div class="nh-ana-toolbar">
-        <label class="nh-ana-field">时间
-          <select id="nh-ym"></select>
-        </label>
-        <span class="nh-ana-updated" id="nh-ana-updated">--</span>
-      </div>
-      <div class="nh-ana-msg" id="nh-ana-loading">加载分析数据中…</div>
-      <div class="nh-ana-msg" id="nh-ana-empty" style="display:none">暂无分析数据（analysis.json 未生成或加载失败）</div>
-      <div id="nh-ana-body" style="display:none">
-        <div class="nh-card">
-          <div class="nh-card-title">情绪占比（按月，堆叠）</div>
-          <div class="nh-chart" id="nh-chart-sentiment"></div>
-          <div class="nh-legend">
-            <span class="nh-lg"><i class="nh-dot dot-pos"></i>正</span>
-            <span class="nh-lg"><i class="nh-dot dot-mid"></i>中</span>
-            <span class="nh-lg"><i class="nh-dot dot-neg"></i>负</span>
-            <span class="nh-legend-tip">点柱状可查看对应原文</span>
-          </div>
-        </div>
-        <div class="nh-card">
-          <div class="nh-card-title">事实类型分布</div>
-          <div class="nh-chart" id="nh-chart-fact"></div>
-        </div>
-        <div class="nh-card" id="nh-card-price" style="display:none">
-          <div class="nh-card-title">租金价格趋势</div>
-          <div class="nh-chart" id="nh-chart-price"></div>
-          <div class="nh-legend"><span class="nh-legend-tip">点数据点可打开对应原文（价格多来自正文，PDF 附件另行提取）</span></div>
-        </div>
-        <div class="nh-card">
-          <div class="nh-card-title">关键词 Top</div>
-          <div class="nh-chart" id="nh-chart-words"></div>
-        </div>
-      </div>
-      <div class="nh-drill" id="nh-drill" style="display:none">
-        <div class="nh-drill-head">
-          <span id="nh-drill-title">相关原文</span>
-          <button class="nh-drill-close" onclick="nhCloseDrill()" title="关闭">×</button>
-        </div>
-        <div class="nh-drill-body" id="nh-drill-body"></div>
-      </div>
-    </section>
-
-    <!-- AI 解读（多期聚合：日/周/月/年） -->
-    <section class="nh-digest" id="nh-digest" style="display:none">
-      <div class="nh-digest-tabs" id="nh-digest-tabs" role="tablist">
-        <button class="nh-digest-tab" data-period="day" role="tab" onclick="nhSetDigestPeriod('day')">日</button>
-        <button class="nh-digest-tab" data-period="week" role="tab" onclick="nhSetDigestPeriod('week')">周</button>
-        <button class="nh-digest-tab" data-period="month" role="tab" onclick="nhSetDigestPeriod('month')">月</button>
-        <button class="nh-digest-tab" data-period="year" role="tab" onclick="nhSetDigestPeriod('year')">年</button>
-      </div>
-      <div class="nh-digest-head">
-        <div class="nh-digest-title" id="nh-digest-title">🤖 AI 多期解读</div>
-        <div class="nh-digest-meta" id="nh-digest-meta">--</div>
-      </div>
-      <div class="nh-ana-msg" id="nh-digest-loading">加载 AI 解读中…</div>
-      <div class="nh-ana-msg" id="nh-digest-empty" style="display:none">暂无 AI 解读（ai_digest.json 未生成或加载失败）</div>
-      <div id="nh-digest-body" style="display:none"></div>
-      <div class="nh-digest-disclaimer" id="nh-digest-disclaimer" style="display:none"></div>
-    </section>
-
     <section class="nh-stats" id="nh-stats">
-      <div class="nh-stat"><span class="nh-stat-num" id="stat-total">--</span><span class="nh-stat-label">政务条目</span></div>
-      <div class="nh-stat"><span class="nh-stat-num is-rent" id="stat-rent">--</span><span class="nh-stat-label">租金相关</span></div>
+      <div class="nh-stat"><span class="nh-stat-num" id="stat-total">--</span><span class="nh-stat-label">条目</span></div>
       <div class="nh-stat"><span class="nh-stat-num" id="stat-latest">--</span><span class="nh-stat-label">最新一条</span></div>
     </section>
     <div id="news-list"></div>
@@ -131,7 +61,7 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <span>数据来源: 佛山市南海区人民政府网 · 广东省政务搜索 · <a href="data/nanhai.json" target="_blank" rel="noopener">nanhai.json</a> · <a href="data/analysis.json" target="_blank" rel="noopener">analysis.json</a> · <a href="data/ai_digest.json" target="_blank" rel="noopener">ai_digest.json</a></span>
+    <span>数据来源: 佛山市南海区人民政府网 · 广东省政务搜索 · <a href="data/nanhai.json" target="_blank" rel="noopener">nanhai.json</a></span>
   </footer>
 </div>
 

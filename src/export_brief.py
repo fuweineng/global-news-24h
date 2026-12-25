@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "news.json"
 OUTS = [ROOT / "data" / "brief.json", ROOT / "docs" / "data" / "brief.json"]
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "2.0.0"
 
 # ── 内容红线：命中即丢（不是扣分，是整条不进池）────────────────────────────
 POL = (
@@ -160,138 +160,50 @@ def absolutize_time(title: str, published: str) -> str:
 
 
 def pick(articles: list[dict], now: dt.datetime, window_h: float, limit: int) -> list[dict]:
-    stats_pool: list[dict] = []      # 公报数字：只在「一条文化/生活稿都挑不到」时兜底
-    scored: list[dict] = []
+    """中性选择：窗口内按发布时间倒序去重取前 limit 条，不做分级、筛选或打分。"""
+    pool: list[dict] = []
     for a in articles:
-        zh = (a.get("zh_title") or "").strip()
-        raw = (a.get("title") or "").strip()
-        if not zh and not raw:
+        title = (a.get("zh_title") or a.get("title") or "").strip()
+        if not title:
             continue
-        title = zh or raw
-        if latin_ratio(title) > 0.35:           # 机翻残缺 / 英文残留
-            continue
-        # dayoo.json 用 published_at / title，news.json 用 published / zh_title，这里统一
-        if not a.get("published") and a.get("published_at"):
-            a["published"] = a["published_at"]
+        published = a.get("published") or a.get("published_at") or ""
         try:
-            when = dt.datetime.fromisoformat(a["published"])
+            when = dt.datetime.fromisoformat(str(published))
         except Exception:
             continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=dt.timezone.utc)
         age_h = (now - when).total_seconds() / 3600
         if age_h < 0 or age_h > window_h:
             continue
-        # 时效硬门槛（2026-11-16 用户：没有时效的不算新闻）：窗口 30h 兜住跨夜，
-        # 但超过 24h 的稿只在本地源不够时才作兜底，不给主位。
-        stale = age_h > 24
-        blob = title + " " + (a.get("zh_summary") or "") + " " + (a.get("summary") or "")[:160]
-        if has(blob, POL) or has(title, POL):
-            continue
-        if has(title, WXNEWS):
-            continue
-        if title.rstrip("。！").endswith("报道") and not has(title, EVENT):
-            continue
-        if (has(title, CRIME) or has(title, ADMIN) or has(title, GOSSIP)
-                or has(title, SPORT) or has(title, STOCK) or has(title, FINREPORT)
-                or has(title, STORY)):
-            continue
-        # 只用中文原生稿：实测机器翻译会出「据《华尔日报》报道」「全世界都是长条形的美国」这种句子
-        if (a.get("original_lang") or "zh") != "zh":
-            continue
-        ct = absolutize_time(clean_title(title), a.get("published") or "")
-        if len(ct) < 6:
-            continue
-        # 地域门槛（2026-11-16）：本地源直通，其它源必须提到珠三角/大湾区地名
-        _gba = a.get("region") == "gba" or any(k in blob for k in GBA)
-        if not _gba:
-            continue
-
-        category = (a.get("category") or "").strip()
-        score = 3.0                                        # 原生中文基数
-        score += min(9.0, 3.0 * has(blob, CULTURE))
-        score += min(9.0, 3.0 * has(blob, TRAVEL))
-        score += min(9.0, 3.0 * has(blob, OPENING))
-        score += min(6.0, 3.0 * has(blob, EVENT))            # 「有事发生」的稿子优先
-        score += min(4.5, 1.5 * has(blob, LIFE))
-        score += CAT_BONUS.get(category, 0.0)
-        score += max(0.0, 3.0 - age_h / 10.0)               # 越新越好
-        if stale:
-            score -= 4.0                                   # 过 24h 只作兜底
-        if "中新网" in (a.get("source") or ""):
-            # 用户 2026-11-16：「中新网感觉不好，总是讲故事，没有时效的不算新闻」
-            # 不当主位；本地源够数时自然排在后面。
-            score -= 4.0
-        if a.get("region") == "gba":
-            score += 6.0                                    # 本地源（大洋网广州/广东频道）最高优先
-        elif any(k in ct for k in LOCAL):
-            score += 3.0                                    # 本地优先：观众是广州街坊
-        # 上口性：标题里没有事件动词、也没有具体数字的，视频侧的口播门禁会整条丢掉
-        # （「赓续药学薪火奔赴百年之约」这种），所以站点侧先筛一次，保证 3 条都念得出来。
-        if not (has(ct, EVENT) or re.search(r"[\d０-９]", ct)):
-            continue
-        is_stats = has(ct, STATS) > 0
-        if is_stats:
-            score -= 8.0                                    # 「某地消费品有多少」不是民生，只作兜底
-        if has(ct, FUTURE) and not has(ct, EVENT):
-            continue
-        # 「昨日要闻」只能讲已经发生的事：预告稿（将于…启幕/即将开幕）念出来时态是反的
-        if "将于" in ct or "即将" in ct or "有望" in ct:
-            continue                                         # 纯规划稿（「将推…廊道」「拟建…」）直接丢
-        score -= 2.0 * has(ct, FUTURE)
-        # id / time 兜底：大洋网本地稿没有 id、也没有现成的 time 字段，
-        # 视频画面右下角「来源 时间」会变成「广州日报」后面空白（11-17 实测踩到）。
         _id = a.get("id") or a.get("link") or a.get("url") or title
         _time = (a.get("time") or "").strip()
         if not _time:
             try:
-                _time = dt.datetime.fromisoformat(a["published"]).astimezone(
-                    dt.timezone(dt.timedelta(hours=8))).strftime("%H:%M")
+                _time = when.astimezone(dt.timezone(dt.timedelta(hours=8))).strftime("%H:%M")
             except Exception:
                 _time = ""
-        item = {
-            "id": str(abs(hash(str(_id))) % (10 ** 12)), "title": ct, "full_title": title,
-            "brief": (a.get("zh_summary") or "").strip(),
+        pool.append({
+            "id": str(abs(hash(str(_id))) % (10 ** 12)),
+            "title": title, "full_title": title,
+            "brief": (a.get("zh_summary") or a.get("summary") or "").strip(),
             "source": a.get("source", ""), "time": _time,
-            "published": a.get("published", ""), "url": a.get("link") or a.get("url", ""),
-            "category": category, "score": round(score, 1),
-        }
-        (stats_pool if is_stats else scored).append(item)
-
-    scored.sort(key=lambda x: -x["score"])
+            "published": published,
+            "url": a.get("link") or a.get("url", ""),
+            "category": a.get("category") or "general",
+        })
+    pool.sort(key=lambda x: str(x.get("published") or ""), reverse=True)
     picked: list[dict] = []
-
-    def _dup(it: dict) -> bool:
+    seen_titles: list[str] = []
+    for it in pool:
+        if len(picked) >= limit:
+            break
         bg = bigrams(it["title"])
-        return any(len(bg & bigrams(p["title"])) / max(1, len(bg | bigrams(p["title"]))) > 0.55
-                   for p in picked)
-
-    # 第一轮：类别不重复、来源不重复 —— 三条各不相同，听得出来是「三条要闻」
-    for it in scored:
-        if len(picked) >= limit:
-            break
-        if _dup(it):
-            continue
-        if any(p["category"] == it["category"] for p in picked):
-            continue
-        if any(p["source"] == it["source"] for p in picked):
+        if any(len(bg & bigrams(t)) / max(1, len(bg | bigrams(t))) > 0.55 for t in seen_titles):
             continue
         picked.append(it)
-    # 第二轮：类别/来源限制放宽，仍去重
-    for it in scored:
-        if len(picked) >= limit:
-            break
-        if it in picked or _dup(it):
-            continue
-        picked.append(it)
-    # 第三轮：真的没有文化/生活稿，才允许公报数字兜底（按分数排）
-    if len(picked) < limit:
-        for it in sorted(stats_pool, key=lambda x: -x["score"]):
-            if len(picked) >= limit:
-                break
-            if it in picked or _dup(it):
-                continue
-            picked.append(it)
+        seen_titles.append(it["title"])
     return picked
-
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -341,7 +253,7 @@ def main() -> int:
         p.write_text(body, encoding="utf-8")
     print(f"[brief] 池 {len(articles)} 条 → 选 {len(items)} 条（{a.window:g}h 窗口）")
     for it in items:
-        print(f"  [{it['score']:5.1f}] {it['time']} {it['source'][:8]:8} {it['title'][:38]}")
+        print(f"  {it['time']} {it['source'][:12]:12} {it['title'][:42]}")
     if warnings:
         print("  ! " + "；".join(warnings))
     return 0

@@ -242,7 +242,7 @@
     loading = true;
     $loading.style.display = 'block';
     try {
-      const resp = await fetch(NEWS_FILE + '?t=' + Date.now());
+      const resp = await fetch(NEWS_FILE, { cache: 'no-cache' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const data = await resp.json();
       allArticles = data.articles || [];

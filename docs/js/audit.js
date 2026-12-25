@@ -108,7 +108,7 @@
     for (var attempt = 0; attempt <= MAX_RETRIES; attempt++) {
       try {
         setLoading('加载中…');
-        var resp = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        var resp = await fetch(DATA_URL, { cache: 'no-cache' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         var data = await resp.json();
         if (!data || typeof data !== 'object' || Array.isArray(data)) {

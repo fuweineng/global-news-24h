@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WX = ROOT / "data" / "weather.json"
 NEWS = ROOT / "data" / "gba_news.json"
 OUTS = [ROOT / "data" / "feed.json", ROOT / "docs" / "data" / "feed.json"]
-SCHEMA = "2.1.0"
+SCHEMA = "2.2.0"
 
 
 def main() -> int:
@@ -101,7 +101,7 @@ def main() -> int:
 
     print(f"[feed] 天气 {len(feed['weather']['cities'])} 城 / 新闻池 {len(articles)} 条 → 早安子集 {len(picked)} 条")
     for it in picked:
-        print(f"   [{it['score']:5.1f}] {it['time']} {it['source'][:10]:10} {it['title'][:36]}")
+        print(f"   {it['time']} {it['source'][:12]:12} {it['title'][:42]}")
     print(f"[feed] → {' , '.join(str(p) for p in OUTS)}")
     return 0
 

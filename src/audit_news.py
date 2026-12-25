@@ -38,13 +38,7 @@ FALLBACK_CLAIMED = [
 ]
 
 KNOWN_DEAD_SOURCES = [
-    "Reuters",
-    "AP News",
-    "Bloomberg",
     "ESPN",
-    "NHK World",
-    "Nikkei Asia",
-    "Scientific American",
 ]
 
 EMOTION_PATTERN = re.compile(
@@ -121,7 +115,13 @@ def is_processed(article, source_key, target_key) -> bool:
     return clean(article.get(target_key)) != clean(article.get(source_key))
 
 
+def needs_processing(article) -> bool:
+    """原生中文稿不需要翻译/中立化改写，不计入覆盖率分母。"""
+    return str(article.get("original_lang") or "").lower() != "zh"
+
+
 def build_coverage_check(check_id, label, articles, source_key, target_key, missing_detail):
+    articles = [a for a in (articles or []) if needs_processing(a)]
     if not articles:
         return make_check(
             check_id,
@@ -138,11 +138,9 @@ def build_coverage_check(check_id, label, articles, source_key, target_key, miss
     unprocessed = total - processed
     rate = round(processed / total, 4)
     status = rate_status(rate, 0.90, 0.50)
-    kind = "标题" if source_key == "title" else "摘要"
-    detail = "%d/%d 条%s与英文原文完全相同，未走中立化" % (
+    detail = "%d/%d 条源文未加工（与原文相同）" % (
         unprocessed,
         total,
-        kind,
     )
     return make_check(
         check_id,
@@ -174,6 +172,7 @@ def build_by_source_check(articles, global_rate, missing_detail):
             [],
         )
 
+    articles = [a for a in articles if needs_processing(a)]
     totals = Counter(a.get("source") or "未知来源" for a in articles)
     processed_by_source = Counter(
         a.get("source") or "未知来源"
