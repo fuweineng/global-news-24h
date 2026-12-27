@@ -1,8 +1,8 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2026-12-27T17:41:09+08:00",
- "as_of": "2026-12-27T17:41:09+08:00",
- "count": 1613,
+ "generated_at": "2026-12-27T17:56:26+08:00",
+ "as_of": "2026-12-27T17:56:26+08:00",
+ "count": 1614,
  "sections": [
   {
    "key": "macro",
@@ -1512,11 +1512,6 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159031",
-       "published_at": "2026-12-23T22:19:19+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158188",
        "published_at": "2026-12-23T21:18:41+08:00"
       },
@@ -1549,14 +1544,9 @@
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136896",
        "published_at": "2026-12-22T18:19:30+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135104",
-       "published_at": "2026-12-22T18:19:29+08:00"
       }
      ],
-     "source_count": 15,
+     "source_count": 13,
      "tags": [
       "cve",
       "oss"
@@ -1594,11 +1584,6 @@
        "name": "Cisco Talos",
        "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
        "published_at": "2026-12-27T00:10:13+08:00"
-      },
-      {
-       "name": "Palo Alto Unit 42",
-       "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
-       "published_at": "2026-12-27T00:10:10+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -1661,7 +1646,7 @@
        "published_at": "2026-12-22T18:19:42+08:00"
       }
      ],
-     "source_count": 16,
+     "source_count": 15,
      "tags": [
       "GHSA-f4gj-9m66-8rcx",
       "critical",
@@ -1669,8 +1654,7 @@
       "deps",
       "ghsa",
       "ms",
-      "talos",
-      "unit42"
+      "talos"
      ]
     },
     {
@@ -2208,11 +2192,17 @@
        "name": "Cisco Talos",
        "url": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/",
        "published_at": "2026-12-27T00:10:13+08:00"
+      },
+      {
+       "name": "Palo Alto Unit 42",
+       "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+       "published_at": "2026-12-27T00:10:10+08:00"
       }
      ],
-     "source_count": 1,
+     "source_count": 2,
      "tags": [
-      "talos"
+      "talos",
+      "unit42"
      ]
     },
     {
@@ -2289,7 +2279,7 @@
      "url": "http://www.weather.gov.hk/textonly/warning/warnc.htm",
      "source_name": "香港天文台天气警告",
      "source_id": "hko-warning",
-     "published_at": "2026-12-27T17:40:20+08:00",
+     "published_at": "2026-12-27T17:55:32+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -2301,7 +2291,7 @@
       {
        "name": "香港天文台天气警告",
        "url": "http://www.weather.gov.hk/textonly/warning/warnc.htm",
-       "published_at": "2026-12-27T17:40:20+08:00"
+       "published_at": "2026-12-27T17:55:32+08:00"
       }
      ],
      "source_count": 1,
@@ -3102,7 +3092,7 @@
   {
    "key": "tech",
    "name": "科技",
-   "total": 864,
+   "total": 865,
    "items": [
     {
      "id": "sig-594a17a784b25710",
@@ -3113,7 +3103,7 @@
      "url": "https://www.kernel.org/",
      "source_name": "kernel.org 版本发布",
      "source_id": "linux-kernel-releases",
-     "published_at": "2026-12-27T17:40:17+08:00",
+     "published_at": "2026-12-27T17:55:22+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3125,12 +3115,42 @@
       {
        "name": "kernel.org 版本发布",
        "url": "https://www.kernel.org/",
-       "published_at": "2026-12-27T17:40:17+08:00"
+       "published_at": "2026-12-27T17:55:22+08:00"
       }
      ],
      "source_count": 1,
      "tags": [
       "kernel"
+     ]
+    },
+    {
+     "id": "sig-7c0579723cd3006e",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Fragmented IPv4 replies disappear before VM tap at 1505 bytes; raising tap MTU by one byte moves the cutoff",
+     "summary": "Has anyone seen a VLAN-aware Proxmox bridge deliver a reassembled 1504-byte IPv4 packet to a VM tap, then drop a 1505-byte packet on the same path? I can reproduce this between a MikroTik CHR VM and a Linux LXC on the same Proxmox node. I’m trying to understand what triggers reassembly and whether t",
+     "url": "https://forum.proxmox.com/threads/fragmented-ipv4-replies-disappear-before-vm-tap-at-1505-bytes-raising-tap-mtu-by-one-byte-moves-the-cutoff.187752/",
+     "source_name": "Proxmox 官方论坛",
+     "source_id": "proxmox-forum",
+     "published_at": "2026-12-27T17:55:17+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Proxmox 官方论坛",
+       "url": "https://forum.proxmox.com/threads/fragmented-ipv4-replies-disappear-before-vm-tap-at-1505-bytes-raising-tap-mtu-by-one-byte-moves-the-cutoff.187752/",
+       "published_at": "2026-12-27T17:55:17+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "pve",
+      "stack"
      ]
     },
     {
@@ -3142,7 +3162,7 @@
      "url": "https://gaissmai.github.io/bart/",
      "source_name": "Lobsters",
      "source_id": "lobsters",
-     "published_at": "2026-12-27T17:40:05+08:00",
+     "published_at": "2026-12-27T17:55:03+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3154,7 +3174,7 @@
       {
        "name": "Lobsters",
        "url": "https://gaissmai.github.io/bart/",
-       "published_at": "2026-12-27T17:40:05+08:00"
+       "published_at": "2026-12-27T17:55:03+08:00"
       }
      ],
      "source_count": 1,
@@ -3171,7 +3191,7 @@
      "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
      "source_name": "Lobsters",
      "source_id": "lobsters",
-     "published_at": "2026-12-27T17:40:05+08:00",
+     "published_at": "2026-12-27T17:55:03+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3183,7 +3203,36 @@
       {
        "name": "Lobsters",
        "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
-       "published_at": "2026-12-27T17:40:05+08:00"
+       "published_at": "2026-12-27T17:55:03+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "buzz"
+     ]
+    },
+    {
+     "id": "sig-6b6087b6c5ad8378",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Self-study - CMU Intro to Database Systems Project 2 BPlusTree",
+     "summary": "Comments",
+     "url": "https://abhinavomprakash.com/posts/cmu-15445-intro-to-database-systems-project-2/",
+     "source_name": "Lobsters",
+     "source_id": "lobsters",
+     "published_at": "2026-12-27T17:55:03+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Lobsters",
+       "url": "https://abhinavomprakash.com/posts/cmu-15445-intro-to-database-systems-project-2/",
+       "published_at": "2026-12-27T17:55:03+08:00"
       }
      ],
      "source_count": 1,
@@ -3310,35 +3359,6 @@
      ]
     },
     {
-     "id": "sig-0427592db5de2870",
-     "category": "tech",
-     "kind": "signal",
-     "title": "NetBSD The operating system that refuses to retire",
-     "summary": "Comments",
-     "url": "https://yespress.io/netbsd",
-     "source_name": "Lobsters",
-     "source_id": "lobsters",
-     "published_at": "2026-12-27T16:10:07+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Lobsters",
-       "url": "https://yespress.io/netbsd",
-       "published_at": "2026-12-27T16:10:07+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "buzz"
-     ]
-    },
-    {
      "id": "sig-2bb64a593998fc30",
      "category": "tech",
      "kind": "signal",
@@ -3412,7 +3432,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "Dav1d 1.6.0 Concorde",
-     "summary": "HN 92 分 · 13 评论",
+     "summary": "HN 104 分 · 15 评论",
      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3559,7 +3579,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "WorldFlow – Large-scale Text-to-Video Generation in Representation Space",
-     "summary": "HN 59 分 · 4 评论",
+     "summary": "HN 63 分 · 4 评论",
      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3589,7 +3609,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "OSAI Defense",
-     "summary": "HN 126 分 · 24 评论",
+     "summary": "HN 132 分 · 26 评论",
      "url": "https://osaidefense.org/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3619,7 +3639,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "Dither is a programming language for creative coding",
-     "summary": "HN 82 分 · 12 评论",
+     "summary": "HN 86 分 · 15 评论",
      "url": "https://dither-lang.netlify.app/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3643,36 +3663,6 @@
       "buzz"
      ],
      "discussion": "https://news.ycombinator.com/item?id=51070142"
-    },
-    {
-     "id": "sig-4692ba4f70917f83",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Ubuntu VM conversion from SeaBIOS to OVMF (UEFI)",
-     "summary": "I have been struggling to find a clear set of instructions on how to do this on PVE 9 and wanted some feedback on what I might be overlooking. I confirmed that the drive is GPT: me@docker:~$ sudo fdisk -l [sudo] password for me: Disk /dev/sda: 50 GiB, 53687091200 bytes, 104857600 sectors Disk model:",
-     "url": "https://forum.proxmox.com/threads/ubuntu-vm-conversion-from-seabios-to-ovmf-uefi.188278/",
-     "source_name": "Proxmox 官方论坛",
-     "source_id": "proxmox-forum",
-     "published_at": "2026-12-27T11:55:14+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Proxmox 官方论坛",
-       "url": "https://forum.proxmox.com/threads/ubuntu-vm-conversion-from-seabios-to-ovmf-uefi.188278/",
-       "published_at": "2026-12-27T11:55:14+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "pve",
-      "stack"
-     ]
     },
     {
      "id": "sig-c261847ae2dc2344",
@@ -4114,7 +4104,7 @@
    "ok": true,
    "error": null,
    "items": 24,
-   "seconds": 2.6
+   "seconds": 2.5
   },
   {
    "id": "oss-sec",
@@ -4123,7 +4113,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 13.6
   },
   {
    "id": "ubuntu-usn",
@@ -4132,7 +4122,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.6
+   "seconds": 1.5
   },
   {
    "id": "nvd-critical",
@@ -4141,7 +4131,7 @@
    "ok": true,
    "error": null,
    "items": 40,
-   "seconds": 1.1
+   "seconds": 2.5
   },
   {
    "id": "cisa-kev",
@@ -4150,7 +4140,7 @@
    "ok": true,
    "error": null,
    "items": 0,
-   "seconds": 2.6
+   "seconds": 2.5
   },
   {
    "id": "gnews-sec",
@@ -4158,8 +4148,8 @@
    "category": "security",
    "ok": true,
    "error": null,
-   "items": 14,
-   "seconds": 1.9
+   "items": 12,
+   "seconds": 2.0
   },
   {
    "id": "gnews-health-gd",
@@ -4168,7 +4158,7 @@
    "ok": true,
    "error": null,
    "items": 13,
-   "seconds": 1.6
+   "seconds": 1.4
   },
   {
    "id": "gnews-who",
@@ -4177,7 +4167,7 @@
    "ok": true,
    "error": null,
    "items": 24,
-   "seconds": 1.5
+   "seconds": 1.7
   },
   {
    "id": "techmeme",
@@ -4185,8 +4175,8 @@
    "category": "tech",
    "ok": true,
    "error": null,
-   "items": 12,
-   "seconds": 2.3
+   "items": 6,
+   "seconds": 21.5
   },
   {
    "id": "hn",
@@ -4194,8 +4184,8 @@
    "category": "tech",
    "ok": true,
    "error": null,
-   "items": 22,
-   "seconds": 1.3
+   "items": 21,
+   "seconds": 1.6
   },
   {
    "id": "lobsters",
@@ -4213,7 +4203,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.6
+   "seconds": 0.7
   },
   {
    "id": "debian-dsa",
@@ -4222,7 +4212,7 @@
    "ok": true,
    "error": null,
    "items": 30,
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "id": "arch-advisory",
@@ -4231,7 +4221,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.8
+   "seconds": 4.3
   },
   {
    "id": "gentoo-glsa",
@@ -4240,7 +4230,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.8
+   "seconds": 0.9
   },
   {
    "id": "ghsa-critical",
@@ -4249,7 +4239,7 @@
    "ok": false,
    "error": "RuntimeError: HTTPError: HTTP Error 403: rate limit exceeded",
    "items": 0,
-   "seconds": 10.3
+   "seconds": 10.4
   },
   {
    "id": "rustsec",
@@ -4258,7 +4248,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "cisa-advisories",
@@ -4267,7 +4257,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 5.3
+   "seconds": 5.4
   },
   {
    "id": "sans-isc",
@@ -4276,7 +4266,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "id": "seclists-fulldisc",
@@ -4285,7 +4275,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.0
+   "seconds": 1.1
   },
   {
    "id": "talos",
@@ -4294,7 +4284,7 @@
    "ok": true,
    "error": null,
    "items": 5,
-   "seconds": 1.4
+   "seconds": 2.0
   },
   {
    "id": "unit42",
@@ -4303,7 +4293,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.1
+   "seconds": 1.3
   },
   {
    "id": "securelist",
@@ -4312,7 +4302,7 @@
    "ok": false,
    "error": "RuntimeError: HTTPError: HTTP Error 403: Forbidden",
    "items": 0,
-   "seconds": 11.3
+   "seconds": 11.8
   },
   {
    "id": "mssecblog",
@@ -4321,7 +4311,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 4.6
+   "seconds": 5.9
   },
   {
    "id": "msrc",
@@ -4330,7 +4320,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 6.2
+   "seconds": 6.3
   },
   {
    "id": "schneier",
@@ -4348,7 +4338,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.2
+   "seconds": 1.3
   },
   {
    "id": "anquanke",
@@ -4366,7 +4356,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.5
+   "seconds": 0.7
   },
   {
    "id": "freebuf",
@@ -4384,7 +4374,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 0.8
   },
   {
    "id": "caddy-community",
@@ -4393,7 +4383,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 4.0
+   "seconds": 2.5
   },
   {
    "id": "caddy-releases",
@@ -4402,7 +4392,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 2.2
+   "seconds": 2.0
   },
   {
    "id": "redis-releases",
@@ -4411,7 +4401,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.0
+   "seconds": 0.9
   },
   {
    "id": "grafana-rel",
@@ -4420,7 +4410,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.3
+   "seconds": 1.2
   },
   {
    "id": "grafana-blog",
@@ -4429,7 +4419,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.9
+   "seconds": 5.0
   },
   {
    "id": "postgres-news",
@@ -4444,10 +4434,10 @@
    "id": "docker-blog",
    "name": "Docker 博客",
    "category": "tech",
-   "ok": false,
-   "error": "RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
-   "items": 0,
-   "seconds": 10.4
+   "ok": true,
+   "error": null,
+   "items": 10,
+   "seconds": 26.0
   },
   {
    "id": "cloudflare-blog",
@@ -4456,7 +4446,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "id": "mihomo-rel",
@@ -4465,7 +4455,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.5
+   "seconds": 1.6
   },
   {
    "id": "immich-rel",
@@ -4474,7 +4464,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.8
+   "seconds": 1.7
   },
   {
    "id": "selfh-st",
@@ -4483,7 +4473,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 4.3
+   "seconds": 4.4
   },
   {
    "id": "jeffgeerling",
@@ -4492,7 +4482,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.7
+   "seconds": 39.2
   },
   {
    "id": "linux-kernel-releases",
@@ -4501,7 +4491,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 0.6
+   "seconds": 0.8
   },
   {
    "id": "lwn-headlines",
@@ -4510,7 +4500,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 3.1
   },
   {
    "id": "servethehome",
@@ -4528,7 +4518,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.2
+   "seconds": 0.8
   },
   {
    "id": "simonwillison",
@@ -4537,7 +4527,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 36.0
+   "seconds": 44.0
   },
   {
    "id": "go-blog",
@@ -4546,7 +4536,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.7
+   "seconds": 27.0
   },
   {
    "id": "rust-blog",
@@ -4555,7 +4545,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.2
+   "seconds": 31.7
   },
   {
    "id": "github-blog",
@@ -4564,7 +4554,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.2
+   "seconds": 1.6
   },
   {
    "id": "solidot",
@@ -4573,7 +4563,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.3
+   "seconds": 0.5
   },
   {
    "id": "infoq-cn",
@@ -4600,7 +4590,7 @@
    "ok": true,
    "error": null,
    "items": 3,
-   "seconds": 25.9
+   "seconds": 4.6
   },
   {
    "id": "hko-warning",
@@ -4609,7 +4599,7 @@
    "ok": true,
    "error": null,
    "items": 3,
-   "seconds": 0.3
+   "seconds": 0.1
   },
   {
    "id": "hko-current",
@@ -4618,7 +4608,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 0.3
+   "seconds": 0.1
   },
   {
    "id": "who-news",
@@ -4627,7 +4617,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.1
+   "seconds": 1.7
   },
   {
    "id": "fed-press",
@@ -4645,7 +4635,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.7
+   "seconds": 1.2
   },
   {
    "id": "decrypt",
@@ -4672,14 +4662,14 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 2.2
+   "seconds": 2.1
   }
  ],
  "stats": {
   "facts_in": 2847,
-  "clusters": 1565,
-  "items": 1613,
-  "ledger_rows": "12676→12571"
+  "clusters": 1566,
+  "items": 1614,
+  "ledger_rows": "12682→12573"
  },
  "disclaimer": "信息按来源原文整理，不含建议；详情请查看原文链接。"
 }
