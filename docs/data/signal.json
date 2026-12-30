@@ -1,8 +1,8 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2026-12-30T08:40:36+08:00",
- "as_of": "2026-12-30T08:40:36+08:00",
- "count": 1522,
+ "generated_at": "2026-12-30T08:56:08+08:00",
+ "as_of": "2026-12-30T08:56:08+08:00",
+ "count": 1528,
  "sections": [
   {
    "key": "macro",
@@ -82,19 +82,9 @@
        "name": "Federal Reserve · Press Releases",
        "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
        "published_at": "2026-12-30T00:10:26+08:00"
-      },
-      {
-       "name": "Federal Reserve · Press Releases",
-       "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-       "published_at": "2026-12-30T00:10:26+08:00"
-      },
-      {
-       "name": "Federal Reserve · Press Releases",
-       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-       "published_at": "2026-12-30T00:10:26+08:00"
       }
      ],
-     "source_count": 7,
+     "source_count": 5,
      "tags": [
       "fed",
       "gate",
@@ -502,9 +492,14 @@
        "name": "Decrypt",
        "url": "https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase",
        "published_at": "2026-12-30T04:25:18+08:00"
+      },
+      {
+       "name": "The Defiant",
+       "url": "https://thedefiant.io/converge/regulation/judge-suspends-cftc-approvals-for-single-stock-perps",
+       "published_at": "2026-12-30T02:40:19+08:00"
       }
      ],
-     "source_count": 1,
+     "source_count": 2,
      "tags": [
       "crypto",
       "gate"
@@ -562,14 +557,9 @@
        "name": "The Block",
        "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
        "published_at": "2026-12-30T02:55:19+08:00"
-      },
-      {
-       "name": "The Defiant",
-       "url": "https://thedefiant.io/converge/regulation/judge-suspends-cftc-approvals-for-single-stock-perps",
-       "published_at": "2026-12-30T02:40:19+08:00"
       }
      ],
-     "source_count": 2,
+     "source_count": 1,
      "tags": [
       "crypto",
       "gate"
@@ -670,8 +660,252 @@
   {
    "key": "security",
    "name": "安全漏洞",
-   "total": 351,
+   "total": 353,
    "items": [
+    {
+     "id": "sig-22a456109425eebc",
+     "category": "security",
+     "kind": "signal",
+     "title": "OVE-20261229-0001: musl libc: elevation from CAP_NET_ADMIN to code execution in processes using if_nameindex/getifaddrs",
+     "summary": "Posted by Rich Felker on Dec 29 OVE-20261229-0001: musl libc: elevation from CAP_NET_ADMIN to code execution in processes using if_nameindex/getifaddrs Overview: The netlink backend using to implement if_nameindex and getifaddrs in musl libc does not validate netlink data structures, assuming they o",
+     "url": "https://seclists.org/oss-sec/2026/q4/1393",
+     "source_name": "oss-security 邮件列表",
+     "source_id": "oss-sec",
+     "published_at": "2026-12-30T08:55:03+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1393",
+       "published_at": "2026-12-30T08:55:03+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-9f2a7830076af266",
+     "category": "security",
+     "kind": "signal",
+     "title": "Re: [musl] CVE-2026-107891: musl libc: multiple integer overflow in regcomp, possibly leading to incorrect allocation sizes and out-of-bounds heap writes",
+     "summary": "Posted by Rich Felker on Dec 29 The original fix for CVE-2026-107891 was incomplete and left some avenues for integer overflow unfixed. The attached patch should be applied on top of the original patch to close them off. From: Szabolcs Nagy nsz () port70 net Date: Sat, 5 Dec 2026 02:04:28 +0000 Subj",
+     "url": "https://seclists.org/oss-sec/2026/q4/1392",
+     "source_name": "oss-security 邮件列表",
+     "source_id": "oss-sec",
+     "published_at": "2026-12-30T08:55:03+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1392",
+       "published_at": "2026-12-30T08:55:03+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1391",
+       "published_at": "2026-12-30T08:55:03+08:00"
+      },
+      {
+       "name": "GitHub Advisory（critical）",
+       "url": "https://github.com/advisories/GHSA-x524-jrqf-vwq6",
+       "published_at": "2026-12-30T07:20:38+08:00"
+      },
+      {
+       "name": "Linux 内核 CVE 公告",
+       "url": "https://lore.kernel.org/linux-cve-announce/2026122914-CVE-2026-157845-acb2@gregkh/",
+       "published_at": "2026-12-29T20:00:37+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161361",
+       "published_at": "2026-12-29T02:25:35+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1361",
+       "published_at": "2026-12-29T00:10:04+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161180",
+       "published_at": "2026-12-28T18:19:54+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161178",
+       "published_at": "2026-12-28T18:19:53+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160880",
+       "published_at": "2026-12-28T16:20:01+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160847",
+       "published_at": "2026-12-28T16:19:54+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145723",
+       "published_at": "2026-12-28T15:18:11+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151086",
+       "published_at": "2026-12-28T13:18:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160696",
+       "published_at": "2026-12-28T05:19:40+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-130505",
+       "published_at": "2026-12-28T05:19:36+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137693",
+       "published_at": "2026-12-28T05:19:36+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141726",
+       "published_at": "2026-12-28T00:10:17+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-141760",
+       "published_at": "2026-12-28T00:10:17+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154292",
+       "published_at": "2026-12-27T20:19:39+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133125",
+       "published_at": "2026-12-27T20:19:36+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160578",
+       "published_at": "2026-12-27T14:19:51+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1329",
+       "published_at": "2026-12-27T00:10:03+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1333",
+       "published_at": "2026-12-27T00:10:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133554",
+       "published_at": "2026-12-26T23:18:00+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160397",
+       "published_at": "2026-12-26T22:18:36+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160231",
+       "published_at": "2026-12-26T14:19:12+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78120",
+       "published_at": "2026-12-26T05:20:00+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146900",
+       "published_at": "2026-12-26T03:18:00+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160090",
+       "published_at": "2026-12-26T02:18:55+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145748",
+       "published_at": "2026-12-26T02:18:52+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145749",
+       "published_at": "2026-12-26T02:18:52+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160022",
+       "published_at": "2026-12-25T16:18:29+08:00"
+      }
+     ],
+     "source_count": 31,
+     "tags": [
+      "GHSA-x524-jrqf-vwq6",
+      "critical",
+      "cve",
+      "deps",
+      "ghsa",
+      "kernel",
+      "ms",
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-73864c591b9aac72",
+     "category": "security",
+     "kind": "signal",
+     "title": "ConfusedTCP 漏洞曝光，Linux 内核缺陷可远程让服务器崩溃 - Pasquale Pillitteri",
+     "summary": "ConfusedTCP 漏洞曝光，Linux 内核缺陷可远程让服务器崩溃 Pasquale Pillitteri",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQ2k3RVFoZGJUNWRYQktyMlpOQl92RDBQLTdwOXRvYnJlS1psdmw2U045Y1dVUnNVMGhoWVZYR1NkZlhxZkNVcExSNUFQMWc3cXUxVDFad2dTY0Z2WHZQTzZySjd2M3I0RklwWEdPTHU3NEc4ck1kRTVaY3U5UXJOZjJIb2F2dm1aaGVobXl3b0ZmYWRDaFE?oc=5",
+     "source_name": "Google News · 漏洞",
+     "source_id": "gnews-sec",
+     "published_at": "2026-12-30T08:55:03+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Google News · 漏洞",
+       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQ2k3RVFoZGJUNWRYQktyMlpOQl92RDBQLTdwOXRvYnJlS1psdmw2U045Y1dVUnNVMGhoWVZYR1NkZlhxZkNVcExSNUFQMWc3cXUxVDFad2dTY0Z2WHZQTzZySjd2M3I0RklwWEdPTHU3NEc4ck1kRTVaY3U5UXJOZjJIb2F2dm1aaGVobXl3b0ZmYWRDaFE?oc=5",
+       "published_at": "2026-12-30T08:55:03+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "gnews"
+     ]
+    },
     {
      "id": "sig-de037e2b90b64a7f",
      "category": "security",
@@ -694,17 +928,11 @@
        "name": "GitHub Advisory（critical）",
        "url": "https://github.com/advisories/GHSA-764j-84wf-2r33",
        "published_at": "2026-12-30T07:28:34+08:00"
-      },
-      {
-       "name": "GitHub Advisory（critical）",
-       "url": "https://github.com/advisories/GHSA-x524-jrqf-vwq6",
-       "published_at": "2026-12-30T07:20:38+08:00"
       }
      ],
-     "source_count": 2,
+     "source_count": 1,
      "tags": [
       "GHSA-764j-84wf-2r33",
-      "GHSA-x524-jrqf-vwq6",
       "critical",
       "deps",
       "ghsa"
@@ -742,14 +970,9 @@
        "name": "Google News · 漏洞",
        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWVdBVkFPajdnaTQ2VWJWVXZUbkZSaDdMbDM1WWVCWXoyYlpQQktJQ3lmbS1Pa3JJZzVTd0daWmw1ejVDYk9OVF8wTnRDNkh4R29PUHFSMG0yYWVSQlFHNWJCYk9uNzlKRUo0MmpJRXREWnRfRENtM29IdWI3ZmdBOUNZQmNfLWpqRGdSZnZlMlk2aUc4Sk1uTXRnUFpIOHZ6UnZrM2xiMlM4Zw?oc=5",
        "published_at": "2026-12-27T11:40:03+08:00"
-      },
-      {
-       "name": "Google News · 漏洞",
-       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOV1E4Y0YtbVMxdlhNdTRPMXplRV8tbTl2U2VJazFhS3N0bnc5amdNZHBHWENYX0xFemxsd0RpbFAxeHZqdndzX1Nlbno5VnlJbFRJMGhVeTQ4TUkxbmJfU1lNcmRqT2J1SXQ2Wk5uZkVQOC1ENEhMWjdiSENmM3BkazB0Uy12Q2prSXhPaWUwOA?oc=5",
-       "published_at": "2026-12-27T00:10:04+08:00"
       }
      ],
-     "source_count": 4,
+     "source_count": 3,
      "tags": [
       "cn",
       "gnews"
@@ -1363,40 +1586,6 @@
      ]
     },
     {
-     "id": "sig-5c3665001e116f89",
-     "category": "security",
-     "kind": "signal",
-     "title": "华硕提示239款旧笔记本触控板驱动存高危漏洞 - www.itsdw.cn",
-     "summary": "华硕提示239款旧笔记本触控板驱动存高危漏洞 www.itsdw.cn",
-     "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB0TVZ5ajU5MWtYRXFZdkhlRVo5MUN5c0duYTk1TEZPQ2F0VDV4R0IyNXlCQmhMS2g2Nkc4YXJxcGQtekZ3UWZUY1pTLWc?oc=5",
-     "source_name": "Google News · 漏洞",
-     "source_id": "gnews-sec",
-     "published_at": "2026-12-30T05:40:01+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Google News · 漏洞",
-       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB0TVZ5ajU5MWtYRXFZdkhlRVo5MUN5c0duYTk1TEZPQ2F0VDV4R0IyNXlCQmhMS2g2Nkc4YXJxcGQtekZ3UWZUY1pTLWc?oc=5",
-       "published_at": "2026-12-30T05:40:01+08:00"
-      },
-      {
-       "name": "Google News · 漏洞",
-       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTmZxWGY0ZG1XRFB4RDZMUnFRRXUzM09BRzh6czZMRWJZT0NlSzJ6bmNGRldiM0NTbXV2N0NGeDJkMWEzWlRtMW9wX2JxRVhWVFl6R244dUY0Z2ZTQkJGUEZZd3JZcDZpQUxsQWNtRGxtZjlFRGVCWFRXUFdHb0YzbU1WTTBrSmZKN19MMg?oc=5",
-       "published_at": "2026-12-30T03:25:04+08:00"
-      }
-     ],
-     "source_count": 2,
-     "tags": [
-      "gnews"
-     ]
-    },
-    {
      "id": "sig-377aab4d4cbdc33c",
      "category": "security",
      "kind": "signal",
@@ -1476,10 +1665,16 @@
        "name": "Full Disclosure",
        "url": "https://seclists.org/fulldisclosure/2026/Dec/91",
        "published_at": "2026-12-30T05:10:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160956",
+       "published_at": "2026-12-28T17:25:12+08:00"
       }
      ],
-     "source_count": 1,
+     "source_count": 2,
      "tags": [
+      "cve",
       "oss"
      ]
     },
@@ -1578,22 +1773,12 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161180",
-       "published_at": "2026-12-28T18:19:54+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161183",
        "published_at": "2026-12-28T18:19:54+08:00"
       },
       {
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161176",
-       "published_at": "2026-12-28T18:19:53+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161178",
        "published_at": "2026-12-28T18:19:53+08:00"
       },
       {
@@ -1652,73 +1837,7 @@
        "published_at": "2026-12-25T23:18:12+08:00"
       }
      ],
-     "source_count": 30,
-     "tags": [
-      "cve",
-      "kernel",
-      "oss"
-     ]
-    },
-    {
-     "id": "sig-e5b227c9fdd34192",
-     "category": "security",
-     "kind": "signal",
-     "title": "Re: CVE-2026-157840 \"ConfusedTCP\": Linux remote kernel memory corruption on default configuration from v3.6 (2012-09-30) to v7.4",
-     "summary": "Posted by Juan Agustin Niccolini on Dec 29 Hello, The web archive altered the iptables rule in my message, because it mistook part of it for an email address. Please do not copy the rule from the archive. The correct command is here: https://agus.red/ConfusedTCP#mitigation Best, Juan Agustin Niccoli",
-     "url": "https://seclists.org/oss-sec/2026/q4/1388",
-     "source_name": "oss-security 邮件列表",
-     "source_id": "oss-sec",
-     "published_at": "2026-12-30T03:55:04+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/1388",
-       "published_at": "2026-12-30T03:55:04+08:00"
-      },
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/1386",
-       "published_at": "2026-12-30T03:40:04+08:00"
-      },
-      {
-       "name": "Linux 内核 CVE 公告",
-       "url": "https://lore.kernel.org/linux-cve-announce/2026122913-CVE-2026-157840-a1f1@gregkh/",
-       "published_at": "2026-12-29T20:00:50+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161188",
-       "published_at": "2026-12-28T19:18:42+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159117",
-       "published_at": "2026-12-28T17:24:42+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160625",
-       "published_at": "2026-12-28T00:19:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160220",
-       "published_at": "2026-12-26T14:19:09+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144715",
-       "published_at": "2026-12-25T23:18:13+08:00"
-      }
-     ],
-     "source_count": 8,
+     "source_count": 28,
      "tags": [
       "cve",
       "kernel",
@@ -1789,11 +1908,6 @@
       },
       {
        "name": "Ubuntu 安全公告",
-       "url": "https://ubuntu.com/security/notices/USN-9930-1",
-       "published_at": "2026-12-30T00:10:04+08:00"
-      },
-      {
-       "name": "Ubuntu 安全公告",
        "url": "https://ubuntu.com/security/notices/USN-9927-1",
        "published_at": "2026-12-30T00:10:04+08:00"
       },
@@ -1806,45 +1920,11 @@
        "name": "Ubuntu 安全公告",
        "url": "https://ubuntu.com/security/notices/USN-9923-1",
        "published_at": "2026-12-29T00:10:04+08:00"
-      },
-      {
-       "name": "Ubuntu 安全公告",
-       "url": "https://ubuntu.com/security/notices/USN-9924-1",
-       "published_at": "2026-12-29T00:10:04+08:00"
       }
      ],
-     "source_count": 7,
+     "source_count": 5,
      "tags": [
       "ubuntu"
-     ]
-    },
-    {
-     "id": "sig-8948307aa59b294d",
-     "category": "security",
-     "kind": "signal",
-     "title": "OpenSSL: 4 Low severity fixes merged publicly",
-     "summary": "Posted by Tomas Mraz on Dec 29 OpenSSL Security Advisory [29th December 2026] ============================================== The issues listed below have been fixed in the public openssl/openssl repository on GitHub. Releases containing these fixes are scheduled for 26th January 2027. Nonce Truncati",
-     "url": "https://seclists.org/oss-sec/2026/q4/1387",
-     "source_name": "oss-security 邮件列表",
-     "source_id": "oss-sec",
-     "published_at": "2026-12-30T03:40:04+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "oss-security 邮件列表",
-       "url": "https://seclists.org/oss-sec/2026/q4/1387",
-       "published_at": "2026-12-30T03:40:04+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "oss"
      ]
     },
     {
@@ -2039,6 +2119,21 @@
       },
       {
        "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72934",
+       "published_at": "2026-12-30T00:10:23+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83650",
+       "published_at": "2026-12-30T00:10:23+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84018",
+       "published_at": "2026-12-30T00:10:23+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809",
        "published_at": "2026-12-30T00:10:23+08:00"
       },
@@ -2074,6 +2169,16 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154397",
+       "published_at": "2026-12-28T13:18:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154396",
+       "published_at": "2026-12-28T13:18:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89170",
        "published_at": "2026-12-28T10:18:03+08:00"
       },
@@ -2106,6 +2211,11 @@
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138599",
        "published_at": "2026-12-28T02:19:18+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160639",
+       "published_at": "2026-12-28T00:19:12+08:00"
       },
       {
        "name": "微软更新指南 MSRC",
@@ -2199,6 +2309,11 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160094",
+       "published_at": "2026-12-26T02:18:55+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103052",
        "published_at": "2026-12-26T01:18:00+08:00"
       },
@@ -2218,7 +2333,7 @@
        "published_at": "2026-12-25T11:18:02+08:00"
       }
      ],
-     "source_count": 51,
+     "source_count": 58,
      "tags": [
       "cve",
       "ms",
@@ -2257,6 +2372,16 @@
        "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137361",
        "published_at": "2026-12-28T11:18:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120402",
+       "published_at": "2026-12-28T11:18:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123643",
+       "published_at": "2026-12-28T11:18:06+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -2299,7 +2424,7 @@
        "published_at": "2026-12-27T21:18:00+08:00"
       }
      ],
-     "source_count": 11,
+     "source_count": 13,
      "tags": [
       "cve",
       "ms"
@@ -2388,21 +2513,6 @@
       },
       {
        "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72934",
-       "published_at": "2026-12-30T00:10:23+08:00"
-      },
-      {
-       "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-83650",
-       "published_at": "2026-12-30T00:10:23+08:00"
-      },
-      {
-       "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-84018",
-       "published_at": "2026-12-30T00:10:23+08:00"
-      },
-      {
-       "name": "微软更新指南 MSRC",
        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85318",
        "published_at": "2026-12-30T00:10:23+08:00"
       },
@@ -2412,7 +2522,7 @@
        "published_at": "2026-12-30T00:10:23+08:00"
       }
      ],
-     "source_count": 6,
+     "source_count": 3,
      "tags": [
       "ms"
      ]
@@ -3474,8 +3584,37 @@
   {
    "key": "tech",
    "name": "科技",
-   "total": 757,
+   "total": 761,
    "items": [
+    {
+     "id": "sig-8ee4e27ffb452ef3",
+     "category": "tech",
+     "kind": "signal",
+     "title": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
+     "summary": "腾讯推出个人 AI 助手小元，腾势 Z 纯电跑车正式上市等。 查看全文",
+     "url": "https://sspai.com/post/121914",
+     "source_name": "少数派",
+     "source_id": "sspai",
+     "published_at": "2026-12-30T08:55:21+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "少数派",
+       "url": "https://sspai.com/post/121914",
+       "published_at": "2026-12-30T08:55:21+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "cn"
+     ]
+    },
     {
      "id": "sig-594a17a784b25710",
      "category": "tech",
@@ -3485,7 +3624,7 @@
      "url": "https://www.kernel.org/",
      "source_name": "kernel.org 版本发布",
      "source_id": "linux-kernel-releases",
-     "published_at": "2026-12-30T08:40:16+08:00",
+     "published_at": "2026-12-30T08:55:16+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3497,7 +3636,7 @@
       {
        "name": "kernel.org 版本发布",
        "url": "https://www.kernel.org/",
-       "published_at": "2026-12-30T08:40:16+08:00"
+       "published_at": "2026-12-30T08:55:16+08:00"
       }
      ],
      "source_count": 1,
@@ -3514,7 +3653,7 @@
      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
      "source_name": "Lobsters",
      "source_id": "lobsters",
-     "published_at": "2026-12-30T08:40:05+08:00",
+     "published_at": "2026-12-30T08:55:04+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3526,7 +3665,7 @@
       {
        "name": "Lobsters",
        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-       "published_at": "2026-12-30T08:40:05+08:00"
+       "published_at": "2026-12-30T08:55:04+08:00"
       }
      ],
      "source_count": 1,
@@ -3543,7 +3682,7 @@
      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
      "source_name": "Lobsters",
      "source_id": "lobsters",
-     "published_at": "2026-12-30T08:40:05+08:00",
+     "published_at": "2026-12-30T08:55:04+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3555,7 +3694,7 @@
       {
        "name": "Lobsters",
        "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
-       "published_at": "2026-12-30T08:40:05+08:00"
+       "published_at": "2026-12-30T08:55:04+08:00"
       }
      ],
      "source_count": 1,
@@ -3572,7 +3711,7 @@
      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
      "source_name": "Lobsters",
      "source_id": "lobsters",
-     "published_at": "2026-12-30T08:40:05+08:00",
+     "published_at": "2026-12-30T08:55:04+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3584,7 +3723,7 @@
       {
        "name": "Lobsters",
        "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
-       "published_at": "2026-12-30T08:40:05+08:00"
+       "published_at": "2026-12-30T08:55:04+08:00"
       }
      ],
      "source_count": 1,
@@ -3601,7 +3740,7 @@
      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
      "source_name": "Lobsters",
      "source_id": "lobsters",
-     "published_at": "2026-12-30T08:40:05+08:00",
+     "published_at": "2026-12-30T08:55:04+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -3613,12 +3752,41 @@
       {
        "name": "Lobsters",
        "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
-       "published_at": "2026-12-30T08:40:05+08:00"
+       "published_at": "2026-12-30T08:55:04+08:00"
       }
      ],
      "source_count": 1,
      "tags": [
       "buzz"
+     ]
+    },
+    {
+     "id": "sig-153ceb6bae8f3e08",
+     "category": "tech",
+     "kind": "signal",
+     "title": "ReactOS Ends 2026 With Big Improvement Toward Booting On Modern Hardware & Driver Fixes",
+     "summary": "The ReactOS project for providing an open-source operating system with Windows software/driver binary compatibility had a pretty successful 2026. This year ReactOS saw SMP progress, initial USB 3.0 support, install and usage on its NTFS driver, a big update to its DirectX stack, and onto running mor",
+     "url": "https://www.phoronix.com/news/ReactOS-2026-Arbiter",
+     "source_name": "Phoronix（Linux 硬件/内核）",
+     "source_id": "phoronix",
+     "published_at": "2026-12-30T08:55:04+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Phoronix（Linux 硬件/内核）",
+       "url": "https://www.phoronix.com/news/ReactOS-2026-Arbiter",
+       "published_at": "2026-12-30T08:55:04+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "linux"
      ]
     },
     {
@@ -3812,7 +3980,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "Happy 17th Birthday to Krebsonsecurity.com",
-     "summary": "HN 52 分 · 0 评论",
+     "summary": "HN 72 分 · 1 评论",
      "url": "https://krebsonsecurity.com/2026/12/happy-17th-birthday-to-krebsonsecurity-com/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3872,7 +4040,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "Why is everyone making the same game?",
-     "summary": "HN 208 分 · 130 评论",
+     "summary": "HN 229 分 · 144 评论",
      "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3932,7 +4100,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "String operations are evil",
-     "summary": "HN 59 分 · 18 评论",
+     "summary": "HN 63 分 · 22 评论",
      "url": "https://boppreh.com/strings",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3991,7 +4159,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "Ask HN: Best short but information dense books?",
-     "summary": "HN 236 分 · 200 评论",
+     "summary": "HN 253 分 · 207 评论",
      "url": "https://news.ycombinator.com/item?id=51109767",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -4464,64 +4632,6 @@
      "tags": [
       "homelab"
      ]
-    },
-    {
-     "id": "sig-0c7d4baf3e01613d",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Self-Hosting Wrapped: Year-in-Review Tools",
-     "summary": "Year-in-review tools for your self-hosted services and stack",
-     "url": "https://selfh.st/post/wrapped-year-in-review/",
-     "source_name": "selfh.st 自托管周报",
-     "source_id": "selfh-st",
-     "published_at": "2026-12-30T00:11:00+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "selfh.st 自托管周报",
-       "url": "https://selfh.st/post/wrapped-year-in-review/",
-       "published_at": "2026-12-30T00:11:00+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "homelab"
-     ]
-    },
-    {
-     "id": "sig-8c1be17c4ba06f76",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Update on the May 2026 GitHub security incident",
-     "summary": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing. The post Update on the May 2026 GitHub security incident appeared first on The GitHub Blog .",
-     "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
-     "source_name": "GitHub 博客",
-     "source_id": "github-blog",
-     "published_at": "2026-12-30T00:10:25+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "GitHub 博客",
-       "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
-       "published_at": "2026-12-30T00:10:25+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "gh"
-     ]
     }
    ]
   }
@@ -4552,7 +4662,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.1
+   "seconds": 0.9
   },
   {
    "id": "nvd-critical",
@@ -4561,7 +4671,7 @@
    "ok": true,
    "error": null,
    "items": 19,
-   "seconds": 1.5
+   "seconds": 1.2
   },
   {
    "id": "cisa-kev",
@@ -4578,7 +4688,7 @@
    "category": "security",
    "ok": true,
    "error": null,
-   "items": 23,
+   "items": 24,
    "seconds": 1.8
   },
   {
@@ -4588,7 +4698,7 @@
    "ok": true,
    "error": null,
    "items": 13,
-   "seconds": 1.1
+   "seconds": 1.2
   },
   {
    "id": "gnews-who",
@@ -4597,7 +4707,7 @@
    "ok": true,
    "error": null,
    "items": 24,
-   "seconds": 1.5
+   "seconds": 1.4
   },
   {
    "id": "techmeme",
@@ -4606,7 +4716,7 @@
    "ok": true,
    "error": null,
    "items": 12,
-   "seconds": 3.4
+   "seconds": 0.7
   },
   {
    "id": "hn",
@@ -4615,7 +4725,7 @@
    "ok": true,
    "error": null,
    "items": 22,
-   "seconds": 2.0
+   "seconds": 1.4
   },
   {
    "id": "lobsters",
@@ -4624,7 +4734,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "id": "phoronix",
@@ -4651,7 +4761,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.5
+   "seconds": 1.4
   },
   {
    "id": "gentoo-glsa",
@@ -4660,16 +4770,16 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 1.1
+   "seconds": 2.1
   },
   {
    "id": "ghsa-critical",
    "name": "GitHub Advisory（critical）",
    "category": "security",
-   "ok": true,
-   "error": null,
-   "items": 2,
-   "seconds": 6.8
+   "ok": false,
+   "error": "RuntimeError: HTTPError: HTTP Error 403: rate limit exceeded",
+   "items": 0,
+   "seconds": 10.3
   },
   {
    "id": "rustsec",
@@ -4723,7 +4833,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.0
+   "seconds": 1.1
   },
   {
    "id": "securelist",
@@ -4732,7 +4842,7 @@
    "ok": false,
    "error": "RuntimeError: HTTPError: HTTP Error 403: Forbidden",
    "items": 0,
-   "seconds": 11.5
+   "seconds": 11.4
   },
   {
    "id": "mssecblog",
@@ -4741,7 +4851,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 5.5
+   "seconds": 4.5
   },
   {
    "id": "msrc",
@@ -4750,7 +4860,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 5.7
+   "seconds": 5.6
   },
   {
    "id": "schneier",
@@ -4759,7 +4869,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.1
+   "seconds": 0.9
   },
   {
    "id": "mozilla-sec",
@@ -4777,7 +4887,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "id": "xz-aliyun",
@@ -4786,7 +4896,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.5
+   "seconds": 0.7
   },
   {
    "id": "freebuf",
@@ -4795,7 +4905,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.4
+   "seconds": 0.6
   },
   {
    "id": "proxmox-forum",
@@ -4813,7 +4923,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.6
+   "seconds": 2.2
   },
   {
    "id": "caddy-releases",
@@ -4831,7 +4941,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.0
+   "seconds": 0.9
   },
   {
    "id": "grafana-rel",
@@ -4849,7 +4959,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.2
+   "seconds": 2.7
   },
   {
    "id": "postgres-news",
@@ -4864,10 +4974,10 @@
    "id": "docker-blog",
    "name": "Docker 博客",
    "category": "tech",
-   "ok": true,
-   "error": null,
-   "items": 10,
-   "seconds": 3.7
+   "ok": false,
+   "error": "RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
+   "items": 0,
+   "seconds": 10.4
   },
   {
    "id": "cloudflare-blog",
@@ -4903,7 +5013,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 3.2
+   "seconds": 31.5
   },
   {
    "id": "jeffgeerling",
@@ -4912,7 +5022,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 5.5
+   "seconds": 37.2
   },
   {
    "id": "linux-kernel-releases",
@@ -4939,7 +5049,7 @@
    "ok": true,
    "error": null,
    "items": 6,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "ars-technica",
@@ -4948,7 +5058,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "id": "simonwillison",
@@ -4957,7 +5067,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 3.5
+   "seconds": 22.2
   },
   {
    "id": "go-blog",
@@ -4966,7 +5076,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.1
+   "seconds": 28.7
   },
   {
    "id": "rust-blog",
@@ -4975,7 +5085,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.3
+   "seconds": 1.2
   },
   {
    "id": "github-blog",
@@ -4984,7 +5094,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.5
+   "seconds": 1.3
   },
   {
    "id": "solidot",
@@ -5002,7 +5112,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.4
+   "seconds": 0.3
   },
   {
    "id": "sspai",
@@ -5011,7 +5121,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "id": "ruanyifeng",
@@ -5020,7 +5130,7 @@
    "ok": true,
    "error": null,
    "items": 3,
-   "seconds": 0.9
+   "seconds": 2.8
   },
   {
    "id": "hko-warning",
@@ -5038,7 +5148,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "id": "who-news",
@@ -5096,10 +5206,10 @@
   }
  ],
  "stats": {
-  "facts_in": 2678,
-  "clusters": 1521,
-  "items": 1522,
-  "ledger_rows": "12626→12506"
+  "facts_in": 2686,
+  "clusters": 1527,
+  "items": 1528,
+  "ledger_rows": "12635→12514"
  },
  "disclaimer": "信息按来源原文整理，不含建议；详情请查看原文链接。"
 }
