@@ -157,9 +157,14 @@ def llm_rewrite(title, context):
             print(f'  ⚠️ LLM 失败：{str(e)[:120]}')
             continue
         out = _parse_title(content)
-        if out and '？' not in out and '?' not in out:
+        if out and not _too_suspense(out):
             return out
     return None
+
+
+def _too_suspense(t):
+    """改写结果仍带疑问腔（问号、如何为何怎么）则拒收。"""
+    return bool(re.search(r'[?？]|如何|怎样|怎么|为什么|为何', t or ''))
 
 
 def _fetch_html(url):
@@ -245,6 +250,8 @@ def process_news(args, cache, stats):
         ] if x.strip())
         key = cache_key('news', str(a.get('id') or ''), zh, context)
         new = cache.get(key)
+        if new and _too_suspense(new):
+            new = None
         if not new:
             new = llm_rewrite(zh, context)
             if not new:
