@@ -4,7 +4,7 @@
 
 ## 两层界面
 
-- 人类浏览：HTML 页面（`/` 国际新闻、`/gov` 政务公开、`/signal` 情报、`/weather` 众包气象、`/audit` 审计）
+- 人类浏览：HTML 页面（`/` 国际新闻、`/map` 资讯地图、`/gz` 广州24h、`/gov` 政务公开、`/weather` 众包气象、`/daily` 每日早报、`/rank` 排行、`/search` 全站搜索、`/sources` 来源与抓取状态、`/more` 更多入口、`/signal` 情报、`/audit` 审计）。支持 中文 / 粵 / EN 三种界面语言。
 - AI agent：MCP 端点 `https://news.unknow.one/mcp`
   - 传输：Streamable HTTP，JSON-RPC 2.0，无状态，无鉴权
   - 协议版本：2026-07-28（最新，无状态，`server/discover`）以及旧版 2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05（`initialize` 握手仍兼容）
@@ -20,12 +20,18 @@
 | list_datasets | 列出全部数据集、条数、更新时间与对应工具 |
 | list_gov_filters | 政务公开可用筛选项：地区、体裁、栏目、标签及计数 |
 | search_gov | 检索政务公开（佛山五区 + 广州），按地区/体裁/栏目/标签/关键词/日期 |
-| get_gov_article | 按 id 或 url 取一条政务公开完整记录 |
+| get_gov_article | 按 id 或 url 取一条政务公开完整记录（含结构化字段 doc_no/deadline/effective_date，可能为空） |
 | search_news | 检索国际新闻，按关键词/来源/分类/语言/日期 |
 | search_signal_feed | 检索情报（宏观/加密/漏洞/天气/健康/科技） |
 | list_signals | 返回 signals 层（中性 schema 2.0.0） |
 | get_brief | 返回最新简报 |
 | get_feed | 返回天气与新闻 feed（可按城市过滤） |
+| search_all | 跨 news + gba + gov + topics 统一搜索，可按 kind 与日期筛选 |
+| get_daily | 某日早报（不传 date 为最新一期，返回 available_dates） |
+| list_topics | 多源事件话题列表（来源数、文章数、时间） |
+| get_topic | 按 id 获取话题详情与相关文章时间线 |
+| get_gz | 广州24h 本地时间线（政务 + 湾区 + 国际 + 10 城天气） |
+| get_map | 资讯地图：按地点聚合的 news/gba/gov/topics 与经纬度 |
 | list_weather_stations | 众包气象站目录（网格坐标、传感器、在线状态） |
 | get_weather_map | 众包气温/风速地图：各站最新观测 + 网格坐标 |
 
@@ -38,10 +44,23 @@
 
 ## 静态数据
 
-- `/data/gov.json` 政务公开（全部地区）
-- `/data/news.json` 国际新闻
+- `/data/gov.json` 政务公开（全部地区；部分条目带 `doc_no` 文号、`deadline` 截止日期、`effective_date` 施行日期，由正则规则提取，可能为空）
+- `/data/gba_news.json` 粤港澳大湾区新闻
+- `/data/topics.json` 多源事件话题聚合
+- `/data/rank.json` 多源热度排行（报道源数 + 时间，无编辑评分）
+- `/data/gz.json` 广州24h（政务 + 湾区 + 国际 + 10 城天气）
+- `/data/map.json` 资讯地图（地点聚合 + 经纬度，规则匹配）
+- `/data/daily/index.json` 每日早报归档索引（按日期 `/data/daily/YYYY-MM-DD.json`）
+- `/data/search_index.json` 站内统一搜索索引（news + gba + gov + topics）
+- `/data/sources.json` RSS 来源与最近一轮抓取状态（成功/失败、错误原因）
+- `/data/news.json` 国际新闻（字段：`title` 原文标题、`zh_title` 中文、`yue_title` 粤语、`summary`/`zh_summary`/`yue_summary`；专名保留拉丁原文如 Trump）
 - `/data/signals.json` signals 层（schema 2.0.0）
 - `/data/signal.json` 情报条目（schema 2.0.0）
 - `/data/brief.json` 最新简报（schema 2.0.0）
 - `/data/feed.json` 天气 + 新闻（schema 2.2.0）
 - `/data/audit.json` 内容质量审计
+
+## 来源透明度
+
+- 来源与抓取状态：`https://news.unknow.one/sources` 与 `/data/sources.json`
+- 国际新闻配置 82 个 RSS 源；最近一轮成功/失败及错误原因均记录在 `sources.json` 与 `data/news_fetch_failures.json`（后者不入站点）。

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>来源与抓取状态 — 全球24h</title>
+  <meta name="description" content="每个 RSS 来源的最近抓取状态、失败原因与收录数量">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="header-logo">🌍 <span data-i18n="site.name">全球24h</span></span>
+        <span class="header-subtitle" data-i18n="site.subtitle">国际新闻 · 三语</span>
+      </div>
+      <div class="header-right">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="显示语言">
+          <button type="button" data-lang="zh" class="lang-btn active" aria-pressed="true">中文</button>
+          <button type="button" data-lang="yue" class="lang-btn" aria-pressed="false">粵</button>
+          <button type="button" data-lang="en" class="lang-btn" aria-pressed="false">EN</button>
+        </div>
+        <span class="update-time" id="last-updated">--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="站点导航">
+    <div class="site-nav-inner">
+      <a class="site-nav-link" href="/" data-i18n="nav.home">要闻</a>
+      <a class="site-nav-link" href="/map" data-i18n="nav.map">地图</a>
+      <a class="site-nav-link" href="/gz" data-i18n="nav.gz">广州24h</a>
+      <a class="site-nav-link" href="/gov" data-i18n="nav.gov">政务</a>
+      <a class="site-nav-link" href="/weather" data-i18n="nav.weather">气象</a>
+      <a class="site-nav-link" href="/daily" data-i18n="nav.daily">早报</a>
+      <a class="site-nav-link active" href="/more" data-i18n="nav.more">更多</a>
+    </div>
+  </nav>
+
+  <main class="main" id="main">
+    <div class="page-head">
+      <h1 class="page-title" data-i18n="sources.title">来源与抓取状态</h1>
+      <p class="page-sub" data-i18n="sources.sub">每个配置来源最近一轮结果；失败原因公开记录</p>
+    </div>
+    <div class="stat-grid" id="source-stats"></div>
+    <div class="search-bar">
+      <input type="search" id="source-query" class="search-input" placeholder="筛选来源名称" autocomplete="off" aria-label="筛选来源">
+    </div>
+    <div class="search-filters" id="source-filters">
+      <button type="button" class="chip active" data-status="all" data-i18n="sources.filter.all">全部</button>
+      <button type="button" class="chip" data-status="ok" data-i18n="sources.filter.ok">正常</button>
+      <button type="button" class="chip" data-status="failed" data-i18n="sources.filter.failed">失败</button>
+      <button type="button" class="chip" data-lang-filter="zh" data-i18n="sources.filter.zh">中文源</button>
+      <button type="button" class="chip" data-lang-filter="en" data-i18n="sources.filter.en">英文源</button>
+    </div>
+    <div class="search-meta" id="source-meta"></div>
+    <div class="news-list" id="source-list"></div>
+    <div class="loading" id="status" data-i18n="ui.loading">加载中…</div>
+    <p class="page-sub" style="padding:12px 16px" data-i18n="sources.note">抓取失败不会隐藏已收录内容；失败原因来自最近一轮抓取日志。</p>
+  </main>
+
+  <footer class="footer">
+    <div class="channel-links">
+      <span class="channel-label" data-i18n="channel.title">频道</span>
+      <a class="channel-link" href="/" data-i18n="nav.home">要闻</a>
+      <a class="channel-link" href="/world" data-i18n="cat.world">国际</a>
+      <a class="channel-link" href="/tech" data-i18n="cat.technology">科技</a>
+      <a class="channel-link" href="/business" data-i18n="cat.business">商业</a>
+      <a class="channel-link" href="/finance" data-i18n="cat.finance">财经</a>
+      <a class="channel-link" href="/science" data-i18n="cat.science">科学</a>
+      <a class="channel-link" href="/health" data-i18n="cat.health">健康</a>
+      <a class="channel-link" href="/sports" data-i18n="cat.sports">体育</a>
+      <a class="channel-link" href="/entertainment" data-i18n="cat.entertainment">娱乐</a>
+    </div>
+    <span data-i18n="site.subtitle">国际新闻 · 三语</span>
+  </footer>
+</div>
+<script src="/js/i18n.js"></script>
+<script src="/js/sources.js"></script>
+</body>
+</html>

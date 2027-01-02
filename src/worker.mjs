@@ -84,6 +84,7 @@ function compactGov(a) {
   const out = pick(a, [
     'id', 'title', 'link', 'published', 'region_id', 'region_name', 'category', 'section',
     'source', 'genre', 'genre_hits', 'tags', 'is_rent', 'summary', 'attachments',
+    'doc_no', 'deadline', 'effective_date',
   ]);
   if (out.link) { out.url = out.link; delete out.link; }
   if (!out.genre_hits || !out.genre_hits.length) delete out.genre_hits;
@@ -93,7 +94,7 @@ function compactGov(a) {
 
 function compactNews(a) {
   return pick(a, [
-    'id', 'title', 'zh_title', 'summary', 'zh_summary', 'one_line', 'link', 'source',
+    'id', 'title', 'zh_title', 'yue_title', 'summary', 'zh_summary', 'yue_summary', 'one_line', 'link', 'source',
     'published', 'time', 'category', 'original_lang',
   ]);
 }
@@ -271,13 +272,21 @@ async function toolGetFeed(args, env, origin) {
 }
 
 async function toolListDatasets(_args, env, origin) {
-  const [gov, news, signals, signal, brief, feed] = await Promise.all([
+  const [gov, news, signals, signal, brief, feed, topics, rank, daily, gz, gba, sources, mapData, searchIndex] = await Promise.all([
     loadJson(env, origin, '/data/gov.json'),
     loadJson(env, origin, '/data/news.json'),
     loadJson(env, origin, '/data/signals.json'),
     loadJson(env, origin, '/data/signal.json'),
     loadJson(env, origin, '/data/brief.json'),
     loadJson(env, origin, '/data/feed.json'),
+    loadJson(env, origin, '/data/topics.json'),
+    loadJson(env, origin, '/data/rank.json'),
+    loadJson(env, origin, '/data/daily/index.json'),
+    loadJson(env, origin, '/data/gz.json'),
+    loadJson(env, origin, '/data/gba_news.json'),
+    loadJson(env, origin, '/data/sources.json'),
+    loadJson(env, origin, '/data/map.json'),
+    loadJson(env, origin, '/data/search_index.json'),
   ]);
   return {
     site: 'https://news.unknow.one',
@@ -289,7 +298,189 @@ async function toolListDatasets(_args, env, origin) {
       { name: 'signal', path: '/data/signal.json', tool: 'search_signal_feed', count: signal.count, updated: signal.generated_at, description: '情报条目（宏观/加密/漏洞/天气/健康/科技）' },
       { name: 'brief', path: '/data/brief.json', tool: 'get_brief', count: brief.count, updated: brief.generated_at, description: '最新简报' },
       { name: 'feed', path: '/data/feed.json', tool: 'get_feed', count: (feed.news || {}).count || 0, updated: feed.generated_at, description: '天气 + 新闻' },
+      { name: 'gba', path: '/data/gba_news.json', tool: 'search_all', count: gba.total || (gba.articles || []).length, updated: gba.updated, description: '粤港澳大湾区新闻（湾区发布）' },
+      { name: 'topics', path: '/data/topics.json', tool: 'list_topics', count: topics.count || (topics.topics || []).length, updated: topics.generated_at, description: '多源事件话题聚合' },
+      { name: 'rank', path: '/data/rank.json', tool: 'search_all', count: (rank.items || []).length, updated: rank.generated_at, description: '多源热度排行（报道源数 + 时间，无编辑评分）' },
+      { name: 'daily', path: '/data/daily/index.json', tool: 'get_daily', count: (daily.dates || []).length, updated: daily.updated, description: '每日早报归档（按日期）' },
+      { name: 'gz', path: '/data/gz.json', tool: 'get_gz', count: gz.count || (gz.items || []).length, updated: gz.generated_at, description: '广州24h：政务 + 湾区 + 国际 + 10 城天气' },
+      { name: 'map', path: '/data/map.json', tool: 'get_map', count: (mapData.places || []).length, updated: mapData.generated_at, description: '资讯地图：按地点聚合的 news/gba/gov/topics 与经纬度' },
+      { name: 'search_index', path: '/data/search_index.json', tool: 'search_all', count: searchIndex.count || 0, updated: searchIndex.generated_at, description: '站内统一搜索索引（news+gba+gov+topics）' },
+      { name: 'sources', path: '/data/sources.json', tool: 'list_datasets', count: sources.total || 0, updated: sources.generated_at, description: 'RSS 来源与最近抓取状态（成功/失败原因）' },
     ],
+  };
+}
+
+
+function compactGba(a) {
+  const out = pick(a, [
+    'id', 'title', 'zh_title', 'yue_title', 'summary', 'zh_summary', 'yue_summary',
+    'url', 'source', 'published', 'category', 'city', 'region',
+  ]);
+  if (!out.url && a.link) out.url = a.link;
+  return out;
+}
+
+function compactTopicSummary(t) {
+  return pick(t, [
+    'id', 'title', 'zh_title', 'yue_title', 'category', 'first_seen', 'last_seen',
+    'article_count', 'source_count', 'sources',
+  ]);
+}
+
+function searchAllMatches(item, q) {
+  if (!q) return true;
+  return [
+    item.title, item.zh_title, item.yue_title, item.summary, item.zh_summary, item.yue_summary,
+    item.source, item.category, item.region, item.city, (item.tags || []).join(' '),
+    item.doc_no, item.deadline, item.effective_date,
+  ].join(' ').toLowerCase().includes(q);
+}
+
+async function toolSearchAll(args, env, origin) {
+  const kind = lower(args.kind) || 'all';
+  const q = lower(args.query);
+  const since = args.since;
+  const until = args.until;
+  const limit = intIn(args.limit, 20, 1, 100);
+  const offset = intIn(args.offset, 0, 0, 1000000);
+  const out = [];
+
+  if (kind === 'all' || kind === 'news') {
+    const d = await loadJson(env, origin, '/data/news.json');
+    for (const a of d.articles || []) {
+      out.push({ kind: 'news', ...compactNews(a) });
+    }
+  }
+  if (kind === 'all' || kind === 'gba') {
+    const d = await loadJson(env, origin, '/data/gba_news.json');
+    for (const a of d.articles || []) out.push({ kind: 'gba', ...compactGba(a) });
+  }
+  if (kind === 'all' || kind === 'gov') {
+    const d = await loadJson(env, origin, '/data/gov.json');
+    for (const a of d.articles || []) out.push({ kind: 'gov', ...compactGov(a) });
+  }
+  if (kind === 'all' || kind === 'topic') {
+    const d = await loadJson(env, origin, '/data/topics.json');
+    for (const t of d.topics || []) {
+      out.push({
+        kind: 'topic', id: t.id, title: t.title, zh_title: t.zh_title, yue_title: t.yue_title,
+        summary: t.summary || '', source: `${t.source_count || 0} sources`, url: `https://news.unknow.one/topic/${t.id}`,
+        published: t.last_seen, category: t.category,
+      });
+    }
+  }
+
+  let items = out.filter((a) => dateInRange(a.published || a.time, since, until));
+  if (q) items = items.filter((a) => searchAllMatches(a, q));
+  items.sort((a, b) => str(b.published || b.time).localeCompare(str(a.published || a.time)));
+  const page = items.slice(offset, offset + limit);
+  return {
+    dataset: 'all',
+    kind,
+    query: str(args.query),
+    total: items.length,
+    offset,
+    limit,
+    returned: page.length,
+    items: page,
+  };
+}
+
+async function toolGetDaily(args, env, origin) {
+  const index = await loadJson(env, origin, '/data/daily/index.json');
+  const dates = Array.isArray(index.dates) ? index.dates : [];
+  let date = str(args.date);
+  if (!date) date = dates[0] || '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return { error: 'date must be YYYY-MM-DD', available_dates: dates };
+  }
+  try {
+    const day = await loadJson(env, origin, `/data/daily/${date}.json`);
+    return { available_dates: dates, ...day };
+  } catch (e) {
+    return { error: `no daily brief for ${date}`, available_dates: dates };
+  }
+}
+
+async function toolListTopics(args, env, origin) {
+  const data = await loadJson(env, origin, '/data/topics.json');
+  let topics = (Array.isArray(data.topics) ? data.topics : []).map(compactTopicSummary);
+  const q = lower(args.query);
+  if (q) {
+    topics = topics.filter((t) => [t.title, t.zh_title, t.yue_title, t.category].join(' ').toLowerCase().includes(q));
+  }
+  const limit = intIn(args.limit, 30, 1, 100);
+  const offset = intIn(args.offset, 0, 0, 1000000);
+  const page = topics.slice(offset, offset + limit);
+  return { dataset: 'topics', generated_at: data.generated_at, total: topics.length, offset, limit, items: page };
+}
+
+async function toolGetTopic(args, env, origin) {
+  const id = str(args.id);
+  if (!id) return { error: 'id is required' };
+  const data = await loadJson(env, origin, '/data/topics.json');
+  const t = (data.topics || []).find((x) => str(x.id) === id);
+  if (!t) return { error: `topic not found: ${id}` };
+  return {
+    ...compactTopicSummary(t),
+    summary: t.summary || '',
+    url: `https://news.unknow.one/topic/${t.id}`,
+    articles: (t.articles || []).map(compactNews),
+  };
+}
+
+async function toolGetGz(args, env, origin) {
+  const data = await loadJson(env, origin, '/data/gz.json');
+  const kind = lower(args.kind);
+  let items = Array.isArray(data.items) ? data.items : [];
+  if (kind) items = items.filter((x) => lower(x.kind) === kind);
+  items.sort((a, b) => str(b.published).localeCompare(str(a.published)));
+  const limit = intIn(args.limit, 30, 1, 150);
+  const offset = intIn(args.offset, 0, 0, 1000000);
+  const page = items.slice(offset, offset + limit).map((a) => {
+    const base = a.kind === 'gba' ? compactGba(a) : (a.kind === 'gov' ? compactGov(a) : compactNews(a));
+    return { kind: a.kind, ...base };
+  });
+  return {
+    dataset: 'gz',
+    generated_at: data.generated_at,
+    window_h: data.window_h,
+    total: items.length,
+    offset,
+    limit,
+    returned: page.length,
+    weather: args.weather === false ? undefined : data.weather,
+    items: page,
+  };
+}
+
+async function toolGetMap(args, env, origin) {
+  const data = await loadJson(env, origin, '/data/map.json');
+  const kind = lower(args.kind);
+  const place = lower(args.place);
+  let places = Array.isArray(data.places) ? data.places : [];
+  if (place) {
+    places = places.filter((p) => lower(p.id).includes(place) || lower(p.name).includes(place));
+  }
+  places = places.map((p) => {
+    const items = kind ? (p.items || []).filter((it) => lower(it.k) === kind) : (p.items || []);
+    return { ...p, items, count: items.length };
+  }).filter((p) => p.count > 0);
+  const limit = intIn(args.limit, 10, 1, 50);
+  const offset = intIn(args.offset, 0, 0, 1000000);
+  const page = places.slice(offset, offset + limit).map((p) => ({ ...p, items: p.items.slice(0, 20) }));
+  return {
+    dataset: 'map',
+    generated_at: data.generated_at,
+    total_items: data.total_items,
+    located_items: data.located_items,
+    unlocated_items: data.unlocated_items,
+    note: data.note,
+    total_places: places.length,
+    offset,
+    limit,
+    returned: page.length,
+    places: page,
   };
 }
 
@@ -650,7 +841,7 @@ async function toolGetWeatherMap(args, env) {
 const TOOLS = [
   {
     name: 'list_datasets',
-    description: '列出本站所有只读数据集（gov/news/signals/signal/brief/feed）、条数、更新时间与对应工具。',
+    description: '列出本站所有只读数据集（gov/news/gba/topics/rank/daily/gz/brief/feed/signals/signal/sources）、条数、更新时间与对应工具。',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     handler: toolListDatasets,
   },
@@ -753,6 +944,88 @@ const TOOLS = [
     handler: toolGetFeed,
   },
   {
+    name: 'search_all',
+    description: '跨数据集统一搜索：国际新闻 news + 湾区 gba + 政务 gov + 话题 topics。可按 kind 限定，关键词匹配标题/摘要/来源/地区/标签/文号，返回统一字段（kind、title、zh_title、yue_title、source、url、published 等）。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: '关键词（多语言，匹配标题/摘要/来源/地区/标签）' },
+        kind: { type: 'string', description: 'all / news / gba / gov / topic，默认 all' },
+        since: { type: 'string', description: '起始日期 YYYY-MM-DD（含）' },
+        until: { type: 'string', description: '结束日期 YYYY-MM-DD（含）' },
+        limit: { type: 'integer', description: '返回条数，1-100，默认 20', minimum: 1, maximum: 100 },
+        offset: { type: 'integer', description: '偏移量，默认 0', minimum: 0 },
+      },
+      additionalProperties: false,
+    },
+    handler: toolSearchAll,
+  },
+  {
+    name: 'get_daily',
+    description: '返回某日早报（daily brief）。不传 date 返回最新一期；可用 available_dates 查看归档日期。',
+    inputSchema: {
+      type: 'object',
+      properties: { date: { type: 'string', description: '日期 YYYY-MM-DD（可选）' } },
+      additionalProperties: false,
+    },
+    handler: toolGetDaily,
+  },
+  {
+    name: 'list_topics',
+    description: '列出多源事件话题（topics.json）：标题、分类、来源数、文章数、首末时间。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: '关键词（可选）' },
+        limit: { type: 'integer', description: '返回条数，1-100，默认 30', minimum: 1, maximum: 100 },
+        offset: { type: 'integer', description: '偏移量，默认 0', minimum: 0 },
+      },
+      additionalProperties: false,
+    },
+    handler: toolListTopics,
+  },
+  {
+    name: 'get_topic',
+    description: '按 id 获取一个话题的完整信息与相关文章时间线（含各语言标题、来源、链接）。',
+    inputSchema: {
+      type: 'object',
+      properties: { id: { type: 'string', description: '话题 id，如 t-0c4aced4' } },
+      required: ['id'],
+      additionalProperties: false,
+    },
+    handler: toolGetTopic,
+  },
+  {
+    name: 'get_gz',
+    description: '返回「广州24h」本地时间线：政务 + 湾区 + 筛选后的国际新闻 + 10 城天气。可按 kind（gov/gba/news）筛选。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        kind: { type: 'string', description: 'gov / gba / news（可选）' },
+        limit: { type: 'integer', description: '返回条数，1-150，默认 30', minimum: 1, maximum: 150 },
+        offset: { type: 'integer', description: '偏移量，默认 0', minimum: 0 },
+        weather: { type: 'boolean', description: '是否包含 10 城天气，默认 true' },
+      },
+      additionalProperties: false,
+    },
+    handler: toolGetGz,
+  },
+  {
+    name: 'get_map',
+    description: '返回资讯地图数据：按地点聚合的新闻/湾区/政务/话题条目及经纬度（地点由规则匹配，可能不完整）。可按 kind 和 place 过滤。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        kind: { type: 'string', description: 'news / gba / gov / topic（可选）' },
+        place: { type: 'string', description: '地点 id 或中文名（包含匹配），如 nanhai / 南海' },
+        limit: { type: 'integer', description: '返回地点数，1-50，默认 10', minimum: 1, maximum: 50 },
+        offset: { type: 'integer', description: '偏移量，默认 0', minimum: 0 },
+      },
+      additionalProperties: false,
+    },
+    handler: toolGetMap,
+  },
+  {
     name: 'list_weather_stations',
     description: '列出已分享的众包气象站（人类一手信息源）：id、名称、已模糊的网格坐标（默认 0.01° ≈ 1.1 km）、传感器类型、在线状态、最近上报时间。',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
@@ -783,6 +1056,12 @@ const TOOL_TITLES = {
   list_signals: 'signals 层',
   get_brief: '最新简报',
   get_feed: '天气与新闻 feed',
+  search_all: '跨数据集统一搜索',
+  get_daily: '每日早报',
+  list_topics: '话题列表',
+  get_topic: '话题详情',
+  get_gz: '广州24h时间线',
+  get_map: '资讯地图',
   list_weather_stations: '众包气象站目录',
   get_weather_map: '众包气温风速地图',
 };

@@ -1,13 +1,21 @@
 // 全球24h — 简单 service worker（缓存版本 gn-v1）
 'use strict';
 
-var CACHE = 'gn-v1';
+var CACHE = 'gn-v2';
 var STATIC_ASSETS = [
   './',
   './index.html',
   './css/style.css',
   './js/i18n.js',
-  './js/app.v2.js'
+  './js/app.v2.js',
+  './map.html',
+  './search.html',
+  './sources.html',
+  './more.html',
+  './js/map.js',
+  './js/search.js',
+  './js/sources.js',
+  './js/more.js'
 ];
 
 self.addEventListener('install', function (event) {

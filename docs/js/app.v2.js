@@ -5,11 +5,13 @@
   const CDN_BASE = '/data/';
   const NEWS_FILE = CDN_BASE + 'news.json';
   const TOPICS_FILE = CDN_BASE + 'topics.json';
+  const GZ_FILE = CDN_BASE + 'gz.json';
   const PAGE_SIZE = 30;
   const I18N = window.GN_I18N;
 
   let allArticles = [];
   let topics = [];
+  let localItems = [];
   let visibleCount = PAGE_SIZE;
   let activeCategory = null;
   let searchQuery = '';
@@ -17,6 +19,8 @@
   let lastUpdated = '';
   let lang = I18N ? I18N.currentLang() : 'zh';
 
+  const $homeLocal = document.getElementById('home-local');
+  const $homeLocalList = document.getElementById('home-local-list');
   const $newsList = document.getElementById('news-list');
   const $loading = document.getElementById('loading');
   const $empty = document.getElementById('empty');
@@ -241,6 +245,45 @@
     }
   }
 
+
+  function localKindLabel(k) {
+    if (k === 'gov') return t('search.kind.gov');
+    if (k === 'gba') return t('search.kind.gba');
+    if (k === 'news') return t('search.kind.news');
+    return k || '';
+  }
+
+  function renderLocal() {
+    if (!$homeLocal || !$homeLocalList) return;
+    const list = (localItems || []).slice(0, 5);
+    if (!list.length) { $homeLocal.hidden = true; $homeLocalList.innerHTML = ''; return; }
+    $homeLocal.hidden = false;
+    $homeLocalList.innerHTML = list.map(it => {
+      const title = I18N ? I18N.pickTitle(it) : (it.zh_title || it.title || '');
+      const url = it.url || it.link || '/gz';
+      const date = String(it.published || '').slice(0, 10);
+      const meta = [localKindLabel(it.kind), it.source || '', date].filter(Boolean).join(' · ');
+      return `<a class="home-local-item" href="${esc(url)}" target="_blank" rel="noopener">`
+        + `<div class="home-local-item-title">${esc(title)}</div>`
+        + `<div class="home-local-meta">${esc(meta)}</div></a>`;
+    }).join('');
+  }
+
+  async function loadLocal() {
+    if (!$homeLocal) return;
+    try {
+      const resp = await fetch(GZ_FILE, { cache: 'no-cache' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      localItems = (Array.isArray(data.items) ? data.items : []).filter(it => it && (it.title || it.zh_title));
+      localItems.sort((a, b) => String(b.published || '').localeCompare(String(a.published || '')));
+      renderLocal();
+    } catch (e) {
+      localItems = [];
+      if ($homeLocal) $homeLocal.hidden = true;
+    }
+  }
+
   // ── Language switch ──────────────────────────
   function updateLangButtons() {
     if (!$langSwitch) return;
@@ -266,6 +309,7 @@
     updateUpdateTime();
     initCategories();
     renderTopics();
+    renderLocal();
     renderFeed();
     updateFooterSources();
   }
@@ -423,7 +467,7 @@
   }
 
   // ── Auto refresh every 5 min ───────────────
-  setInterval(() => { loadNews(); loadTopics(); }, 300000);
+  setInterval(() => { loadNews(); loadTopics(); loadLocal(); }, 300000);
 
   // ── Boot ───────────────────────────────────
   lang = I18N ? I18N.currentLang() : 'zh';
@@ -431,9 +475,10 @@
   initLangSwitch();
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => { loadNews(); loadTopics(); });
+    document.addEventListener('DOMContentLoaded', () => { loadNews(); loadTopics(); loadLocal(); });
   } else {
     loadNews();
     loadTopics();
+    loadLocal();
   }
 })();

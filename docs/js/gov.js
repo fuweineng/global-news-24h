@@ -109,6 +109,7 @@
     if (state.query) {
       var haystack = [
         article.title, article.summary, (article.tags || []).join(' '),
+        article.deadline || '', article.doc_no || '', article.effective_date || '',
         article.category, article.genre || '', article.region_name || '',
         (article.sources || [article.source]).join(' ')
       ].join(' ').toLowerCase();
@@ -172,6 +173,11 @@
     $newsList.innerHTML = visible.map(function (a) {
       var tags = (a.tags || []).slice(0, 6)
         .map(function (tg) { return '<span class="news-tag tag-default">' + esc(tg) + '</span>'; }).join('');
+      var extras = [];
+      if (a.deadline) extras.push(t('search.deadline', { d: a.deadline }));
+      if (a.effective_date) extras.push(t('gov.effective', { d: a.effective_date }));
+      if (a.doc_no) extras.push(t('search.doc_no', { v: a.doc_no }));
+      var extraBox = extras.length ? '<div class="gov-extra">' + extras.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '';
       var summary = a.summary ? '<div class="nh-summary">' + esc(a.summary) + '</div>' : '';
       var genre = a.genre ? '<span class="news-tag ' + (GENRE_CLASS[a.genre] || 'tag-default') + '" title="' + esc((a.genre_hits || []).join('、')) + '">' + esc(genreLabel(a.genre)) + '</span>' : '';
       var region = a.region_name ? '<span class="news-tag tag-region">' + esc(shortRegion(a.region_name)) + '</span>' : '';
@@ -192,6 +198,7 @@
           '</div>' +
           '<a class="news-title" href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a>' +
           summary +
+          extraBox +
           attBox +
         '</div>');
     }).join('');
