@@ -1,8 +1,8 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2027-01-02T23:41:38+08:00",
- "as_of": "2027-01-02T23:41:38+08:00",
- "count": 1812,
+ "generated_at": "2027-01-02T23:56:26+08:00",
+ "as_of": "2027-01-02T23:56:26+08:00",
+ "count": 1815,
  "sections": [
   {
    "key": "macro",
@@ -680,8 +680,447 @@
   {
    "key": "security",
    "name": "安全漏洞",
-   "total": 397,
+   "total": 401,
    "items": [
+    {
+     "id": "sig-aa21ebba1970c72e",
+     "category": "security",
+     "kind": "signal",
+     "title": "Any account on Curio's children's AI toy could add a prompt to another family's device",
+     "summary": "Posted by Olivia via Fulldisclosure on Jan 02 Any Curio account could add a prompt to another family s AI toy Vendor: Curio (heycurio.com) Product: Curio AI toy for children and its account API Vulnerability: Missing ownership check (IDOR) on the device lookup and prompt endpoints Impact: Any signed",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/5",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-02T23:55:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/5",
+       "published_at": "2027-01-02T23:55:10+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-e68d7c2d01a73a9c",
+     "category": "security",
+     "kind": "signal",
+     "title": "RTL8XXXU C2H Handler Length Underflow Causes Out-of-Bounds Read",
+     "summary": "Posted by Ron E on Jan 02 *Description* rtl8723bu_handle_c2h() calculates the dump length as skb- len - 2 without first checking that the skb contains the two-byte C2H header.With a one-byte skb, the subtraction produces -1 in the handler’s signed int. Passing that value to print_hex_dump(), whose l",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/4",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-02T23:55:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/4",
+       "published_at": "2027-01-02T23:55:10+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-8407ed953ffcb7fa",
+     "category": "security",
+     "kind": "signal",
+     "title": "Linux Kernel Out-of-Bounds Read in the vmxnet3 RX Data-Ring XDP Path",
+     "summary": "Posted by Ron E on Jan 02 *Affected code* - drivers/net/vmxnet3/vmxnet3_drv.c:1729–1740 - drivers/net/vmxnet3/vmxnet3_xdp.c:335–365 *Description* When an RX completion uses the VMXNET3 data ring and XDP is enabled, vmxnet3_rq_rx_complete() passes the completion’s rcd- len to vmxnet3_process_xdp_smal",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/3",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-02T23:55:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/3",
+       "published_at": "2027-01-02T23:55:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/2",
+       "published_at": "2027-01-02T23:55:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/85",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161652",
+       "published_at": "2026-12-29T16:20:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161657",
+       "published_at": "2026-12-29T16:20:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161658",
+       "published_at": "2026-12-29T16:20:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161636",
+       "published_at": "2026-12-29T16:20:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161637",
+       "published_at": "2026-12-29T16:20:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161629",
+       "published_at": "2026-12-29T16:20:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161625",
+       "published_at": "2026-12-29T16:20:05+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161865",
+       "published_at": "2026-12-29T13:18:14+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161866",
+       "published_at": "2026-12-29T13:18:14+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157741",
+       "published_at": "2026-12-29T12:19:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157728",
+       "published_at": "2026-12-29T12:19:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157729",
+       "published_at": "2026-12-29T12:19:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157730",
+       "published_at": "2026-12-29T12:19:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157731",
+       "published_at": "2026-12-29T12:19:09+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157722",
+       "published_at": "2026-12-29T12:19:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157712",
+       "published_at": "2026-12-29T12:19:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157720",
+       "published_at": "2026-12-29T12:19:07+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157706",
+       "published_at": "2026-12-29T12:19:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157708",
+       "published_at": "2026-12-29T12:19:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157710",
+       "published_at": "2026-12-29T12:19:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157701",
+       "published_at": "2026-12-29T12:19:05+08:00"
+      }
+     ],
+     "source_count": 24,
+     "tags": [
+      "cve",
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-677ceb4eea113be9",
+     "category": "security",
+     "kind": "signal",
+     "title": "CVE-2026-113346: NEC UC Suite unauthenticated remote code execution",
+     "summary": "Posted by Banks Tools on Jan 02 CVE-2026-113346 — NEC UC Suite unauthenticated remote code execution Researcher: Arian Eidizadeh (CyberAuth) NEC identifies UNIVERGE SV9100 UC Suite Contact Center and InControl installed using UC Services v7.7.3 or earlier as affected. NEC recommends updating to v7.7",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/1",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-02T23:55:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/1",
+       "published_at": "2027-01-02T23:55:10+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2027/q1/2",
+       "published_at": "2027-01-02T04:40:04+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122505",
+       "published_at": "2027-01-02T00:10:16+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69386",
+       "published_at": "2027-01-02T00:10:16+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163973",
+       "published_at": "2027-01-01T18:19:21+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163957",
+       "published_at": "2027-01-01T18:19:18+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163951",
+       "published_at": "2027-01-01T18:19:17+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163907",
+       "published_at": "2027-01-01T15:17:32+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160013",
+       "published_at": "2027-01-01T14:18:42+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159985",
+       "published_at": "2027-01-01T11:17:43+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156884",
+       "published_at": "2027-01-01T07:18:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163743",
+       "published_at": "2027-01-01T03:17:37+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163700",
+       "published_at": "2026-12-31T23:18:16+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163463",
+       "published_at": "2026-12-31T13:17:53+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163464",
+       "published_at": "2026-12-31T13:17:53+08:00"
+      },
+      {
+       "name": "GitHub Advisory（critical）",
+       "url": "https://github.com/advisories/GHSA-wg5r-4h8f-3w25",
+       "published_at": "2026-12-31T05:22:44+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162920",
+       "published_at": "2026-12-31T05:19:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162887",
+       "published_at": "2026-12-31T03:18:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162826",
+       "published_at": "2026-12-31T01:18:22+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71999",
+       "published_at": "2026-12-30T17:18:20+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162589",
+       "published_at": "2026-12-30T16:19:26+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162564",
+       "published_at": "2026-12-30T16:19:21+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162547",
+       "published_at": "2026-12-30T15:18:12+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162418",
+       "published_at": "2026-12-30T13:18:14+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89220",
+       "published_at": "2026-12-30T13:18:14+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113640",
+       "published_at": "2026-12-30T13:18:06+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162486",
+       "published_at": "2026-12-30T12:19:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162487",
+       "published_at": "2026-12-30T12:19:38+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162438",
+       "published_at": "2026-12-30T12:19:29+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159389",
+       "published_at": "2026-12-30T10:18:07+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8256",
+       "published_at": "2026-12-30T02:25:29+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70127",
+       "published_at": "2026-12-30T00:10:23+08:00"
+      },
+      {
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809",
+       "published_at": "2026-12-30T00:10:23+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126502",
+       "published_at": "2026-12-29T20:19:08+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155690",
+       "published_at": "2026-12-29T12:19:04+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161483",
+       "published_at": "2026-12-29T10:18:49+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161467",
+       "published_at": "2026-12-29T09:18:04+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161468",
+       "published_at": "2026-12-29T09:18:04+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161469",
+       "published_at": "2026-12-29T09:18:04+08:00"
+      },
+      {
+       "name": "GitHub Advisory（critical）",
+       "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+       "published_at": "2026-12-29T04:30:37+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1362",
+       "published_at": "2026-12-29T00:10:04+08:00"
+      }
+     ],
+     "source_count": 41,
+     "tags": [
+      "GHSA-h42g-x9f9-rgvr",
+      "GHSA-wg5r-4h8f-3w25",
+      "critical",
+      "cve",
+      "deps",
+      "ghsa",
+      "ms",
+      "oss"
+     ]
+    },
     {
      "id": "sig-ff28e73649f46c16",
      "category": "security",
@@ -1202,13 +1641,13 @@
       },
       {
        "name": "微软更新指南 MSRC",
-       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69617",
        "published_at": "2026-12-31T00:10:15+08:00"
       },
       {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162437",
-       "published_at": "2026-12-30T12:19:29+08:00"
+       "name": "微软更新指南 MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720",
+       "published_at": "2026-12-31T00:10:15+08:00"
       },
       {
        "name": "微软更新指南 MSRC",
@@ -1337,8 +1776,8 @@
       },
       {
        "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162253",
-       "published_at": "2026-12-29T22:19:38+08:00"
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113638",
+       "published_at": "2026-12-30T13:18:05+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -1604,128 +2043,6 @@
      "tags": [
       "cisa"
      ]
-    },
-    {
-     "id": "sig-4234d890eef1905d",
-     "category": "security",
-     "kind": "signal",
-     "title": "How Project Hyenas found a missing reference in ksmbd",
-     "summary": "Microsoft researchers used Project Hyenas to identify and validate a use-after-free vulnerability in the Linux kernel's SMB server. The post How Project Hyenas found a missing reference in ksmbd appeared first on Microsoft Security Blog .",
-     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
-     "source_name": "Microsoft 安全博客",
-     "source_id": "mssecblog",
-     "published_at": "2027-01-02T00:10:14+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Microsoft 安全博客",
-       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
-       "published_at": "2027-01-02T00:10:14+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "ms"
-     ]
-    },
-    {
-     "id": "sig-923e5bf937c8fe92",
-     "category": "security",
-     "kind": "signal",
-     "title": "Accelerating the transition to stronger cryptography",
-     "summary": "The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced. The post Accelerating the transition to stronger cryptography appeared first on Microsoft Security Blog .",
-     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
-     "source_name": "Microsoft 安全博客",
-     "source_id": "mssecblog",
-     "published_at": "2027-01-02T00:10:14+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Microsoft 安全博客",
-       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
-       "published_at": "2027-01-02T00:10:14+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "ms"
-     ]
-    },
-    {
-     "id": "sig-bbb429b2f049594b",
-     "category": "security",
-     "kind": "signal",
-     "title": "MDASH helps teams strengthen cryptography in source code",
-     "summary": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the security impact, and plan the transition to post-quantum cryptography. The post MDASH helps teams strengthen cryptography in source code appeared first on Microsoft Security Blog .",
-     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
-     "source_name": "Microsoft 安全博客",
-     "source_id": "mssecblog",
-     "published_at": "2027-01-02T00:10:14+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Microsoft 安全博客",
-       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/",
-       "published_at": "2027-01-02T00:10:14+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "ms"
-     ]
-    },
-    {
-     "id": "sig-59f97ea307eb5b4e",
-     "category": "security",
-     "kind": "signal",
-     "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
-     "summary": "CyberStrikeAI allows threat actors to execute familiar intrusion techniques with agentic speed and scale. Microsoft examines observed activity and defenses that limit exposure. The post Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks appeared first on Microsoft ",
-     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
-     "source_name": "Microsoft 安全博客",
-     "source_id": "mssecblog",
-     "published_at": "2027-01-02T00:10:14+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Microsoft 安全博客",
-       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
-       "published_at": "2027-01-02T00:10:14+08:00"
-      },
-      {
-       "name": "Palo Alto Unit 42",
-       "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
-       "published_at": "2027-01-02T00:10:10+08:00"
-      }
-     ],
-     "source_count": 2,
-     "tags": [
-      "ms",
-      "unit42"
-     ]
     }
    ]
   },
@@ -1885,6 +2202,11 @@
       },
       {
        "name": "Google News · WHO 疫情通报",
+       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNaGs3V3RuSWpxbGZzTXZSTXBJSUsxQVBvakdheUJDR2x4M3UyLVhWSFFyd2ppUG9FTVZ5Ui1TWnBKQjhJMGpMVHJwWG9lZ2RyTm9ocVR3czFxaVZONEpBcWJsZDNNQ0d4RUxGLUo5dEppNVhKT1lMd3JMbTlhRDljWHR4WEU2Sjg?oc=5",
+       "published_at": "2027-01-02T04:40:05+08:00"
+      },
+      {
+       "name": "Google News · WHO 疫情通报",
        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMk0wTjU5Q0dyT01nZjJQRmwyM2duellWaEN3T21XZEVqTTFiS1NEcGI1VU5kcU13eFk1RE81Sk9zQzJVbkdETTZzSnRiUlBuZTA2U2EtVEpIRmRUSEdpTURfaTJKR1c5dnlKV1F5Z3dTU051VGdGSi1tUnF2LXhIS3k5Mm5FQ1ZzcGtpZ3JBYXUtbE9HQVZzRF9EQTdLLU9qdHN6YnpEbXRWd9IBrwFBVV95cUxPTDFBd1dMazFiUGptc190MXpwanUwcVpjSkswdTJoMVdBcldya0ktbUM0OFpXeEpTRWV0Zlcxcl9QWlEyNWZNdUwtcXJOWDF4OWJqRzFWVGNsMEhHUnAyY1p6NWhvQjB1SGM3Zkpocnp5bGdrNUNfUW1SZ0NKVDZZQk54Q3NMU0o5T3ZFRmlDRVZzdnJMa2JMQWZjeG1WNHJQb2FqaDZmNldUSlktT1hZ?oc=5",
        "published_at": "2027-01-02T01:55:03+08:00"
       },
@@ -1926,11 +2248,6 @@
       {
        "name": "Google News · WHO 疫情通报",
        "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOc0ZKMk5vaG56MzVTNkhfdlZIMXhpbjhreGtkVEE5T3dxSUduUGwzS1hzOXBZNElMMm00Q3pUUUV4TFVXZnBjRzhfRXpmLTk1WXJvM3ZxX3ZpcndtOEJiUXNJZXgtU2JGcmtlLWRxQ0dLNXc5MnRqanVoOC1peWhUbWJscFdrZ2VuQk8xY0gwMlFBTUxWUklkMXNKeTJlQ0g2Nk1lVGRaZktpQUtSR1BrQk1LUnZaT2dxRW1YMEhfR19Bd0p6bE04RjZ3Vy0zd0JvMDhRQWx6WDhSOHVrYno0bmVIMFQ0eEFQa1Q3a01fOUttVlUwRkpaS25Vbw?oc=5",
-       "published_at": "2026-12-31T00:10:07+08:00"
-      },
-      {
-       "name": "Google News · WHO 疫情通报",
-       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOTUVYaUxMNE41SVhubUZ2LVJkS0tTOGQ3ZmNobmhqbE0yUjNJRHlZRGQ5MHVtYWQ5bzM2ZVdEUVl3cnpxa2hudFZzbkhjNnB2X3U0SU53Zjc3R1R3NGpma254YjJXcnZUNlFYZHc4NjA4Z055UV9vcnlqY280RW45VFFRVWJCcDhqX0FZaDRNbzN1QmswSlFpQ2xtaHVyNWE1Y0VyTzFRTXlDX0k3UFpuTWlXdmdhUlhWV2ZoU1Q5VEduUVlMSURlM2V3?oc=5",
        "published_at": "2026-12-31T00:10:07+08:00"
       },
       {
@@ -2451,7 +2768,7 @@
   {
    "key": "tech",
    "name": "科技",
-   "total": 842,
+   "total": 841,
    "items": [
     {
      "id": "sig-594a17a784b25710",
@@ -2462,7 +2779,7 @@
      "url": "https://www.kernel.org/",
      "source_name": "kernel.org 版本发布",
      "source_id": "linux-kernel-releases",
-     "published_at": "2027-01-02T23:40:22+08:00",
+     "published_at": "2027-01-02T23:55:25+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -2474,7 +2791,7 @@
       {
        "name": "kernel.org 版本发布",
        "url": "https://www.kernel.org/",
-       "published_at": "2027-01-02T23:40:22+08:00"
+       "published_at": "2027-01-02T23:55:25+08:00"
       }
      ],
      "source_count": 1,
@@ -2491,7 +2808,7 @@
      "url": "https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1",
      "source_name": "Lobsters",
      "source_id": "lobsters",
-     "published_at": "2027-01-02T23:40:08+08:00",
+     "published_at": "2027-01-02T23:55:07+08:00",
      "cvss": null,
      "in_the_wild": false,
      "region": {
@@ -2503,12 +2820,41 @@
       {
        "name": "Lobsters",
        "url": "https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1",
-       "published_at": "2027-01-02T23:40:08+08:00"
+       "published_at": "2027-01-02T23:55:07+08:00"
       }
      ],
      "source_count": 1,
      "tags": [
       "buzz"
+     ]
+    },
+    {
+     "id": "sig-c375880533763640",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Prerelease-Alpha",
+     "summary": "Release created at Sat Jan 2 23:41:35 CST 2027 Synchronize Alpha branch code updates, keeping only the latest version 我应该下载哪个文件? / Which file should I download? 二进制文件筛选 / Binary file selector 查看文档 / Docs What's Changed fix: format floats as plain decimals in weak string decoding by @farisbasha in #3",
+     "url": "https://github.com/MetaCubeX/mihomo/releases/tag/Prerelease-Alpha",
+     "source_name": "mihomo（Clash Meta）版本",
+     "source_id": "mihomo-rel",
+     "published_at": "2027-01-02T23:43:11+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "mihomo（Clash Meta）版本",
+       "url": "https://github.com/MetaCubeX/mihomo/releases/tag/Prerelease-Alpha",
+       "published_at": "2027-01-02T23:43:11+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "proxy"
      ]
     },
     {
@@ -2964,7 +3310,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "CoMaps release 2026.12.27 – Indoor maps",
-     "summary": "HN 135 分 · 32 评论",
+     "summary": "HN 148 分 · 37 评论",
      "url": "https://www.comaps.app/news/2026-12-27/Release-2026.12.27-release-notes/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -2994,7 +3340,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "Greece becomes first EU country to ban social media for children under 15",
-     "summary": "HN 110 分 · 67 评论",
+     "summary": "HN 125 分 · 87 评论",
      "url": "https://knews.kathimerini.com.cy/en/news/greece-becomes-first-eu-country-to-ban-social-media-for-children-under-15",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3053,7 +3399,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "3D cutaway of the USS Enterprise (NCC-1701-D)",
-     "summary": "HN 194 分 · 62 评论",
+     "summary": "HN 213 分 · 69 评论",
      "url": "https://42-decks.vercel.app/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3083,7 +3429,7 @@
      "category": "tech",
      "kind": "signal",
      "title": "Ajax is a fine-tuned Qwen 3.5 9B from pewdiepie",
-     "summary": "HN 145 分 · 126 评论",
+     "summary": "HN 152 分 · 129 评论",
      "url": "https://data.pewdiepie.com/",
      "source_name": "Hacker News 头条",
      "source_id": "hn",
@@ -3286,11 +3632,6 @@
       },
       {
        "name": "Techmeme（推特科技圈人工版）",
-       "url": "",
-       "published_at": "2027-01-01T02:55:26+08:00"
-      },
-      {
-       "name": "Techmeme（推特科技圈人工版）",
        "url": "https://www.techmeme.com/261230/p37#a261230p37",
        "published_at": "2027-01-01T00:10:08+08:00"
       },
@@ -3335,7 +3676,7 @@
        "published_at": "2026-12-29T00:10:08+08:00"
       }
      ],
-     "source_count": 17,
+     "source_count": 16,
      "tags": [
       "buzz"
      ]
@@ -3495,35 +3836,6 @@
      "tags": [
       "cn"
      ]
-    },
-    {
-     "id": "sig-c2092c69a05bcd30",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Steam On Linux Ends 2026 With 4.4% Marketshare",
-     "summary": "Valve today updated the Steam Survey with the results for December 2026. Steam on Linux ended the year with a nice bump to its userbase...",
-     "url": "https://www.phoronix.com/news/Steam-Survey-December-2026",
-     "source_name": "Phoronix（Linux 硬件/内核）",
-     "source_id": "phoronix",
-     "published_at": "2027-01-02T08:40:06+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Phoronix（Linux 硬件/内核）",
-       "url": "https://www.phoronix.com/news/Steam-Survey-December-2026",
-       "published_at": "2027-01-02T08:40:06+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "linux"
-     ]
     }
    ]
   }
@@ -3536,7 +3848,7 @@
    "ok": true,
    "error": null,
    "items": 24,
-   "seconds": 4.2
+   "seconds": 2.5
   },
   {
    "id": "oss-sec",
@@ -3545,7 +3857,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.9
+   "seconds": 1.8
   },
   {
    "id": "ubuntu-usn",
@@ -3554,7 +3866,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.1
+   "seconds": 1.9
   },
   {
    "id": "nvd-critical",
@@ -3563,7 +3875,7 @@
    "ok": true,
    "error": null,
    "items": 28,
-   "seconds": 11.9
+   "seconds": 9.4
   },
   {
    "id": "cisa-kev",
@@ -3572,7 +3884,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 4.1
+   "seconds": 3.0
   },
   {
    "id": "gnews-sec",
@@ -3581,7 +3893,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 4.3
+   "seconds": 2.8
   },
   {
    "id": "gnews-health-gd",
@@ -3590,7 +3902,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.4
+   "seconds": 1.8
   },
   {
    "id": "gnews-who",
@@ -3599,7 +3911,7 @@
    "ok": true,
    "error": null,
    "items": 24,
-   "seconds": 1.8
+   "seconds": 1.7
   },
   {
    "id": "techmeme",
@@ -3608,7 +3920,7 @@
    "ok": true,
    "error": null,
    "items": 12,
-   "seconds": 3.9
+   "seconds": 64.0
   },
   {
    "id": "hn",
@@ -3616,8 +3928,8 @@
    "category": "tech",
    "ok": true,
    "error": null,
-   "items": 24,
-   "seconds": 2.5
+   "items": 23,
+   "seconds": 1.4
   },
   {
    "id": "lobsters",
@@ -3626,7 +3938,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 3.2
+   "seconds": 1.6
   },
   {
    "id": "phoronix",
@@ -3644,7 +3956,7 @@
    "ok": true,
    "error": null,
    "items": 30,
-   "seconds": 1.1
+   "seconds": 1.2
   },
   {
    "id": "arch-advisory",
@@ -3653,7 +3965,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.7
+   "seconds": 1.9
   },
   {
    "id": "gentoo-glsa",
@@ -3662,7 +3974,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 1.9
+   "seconds": 0.9
   },
   {
    "id": "ghsa-critical",
@@ -3689,7 +4001,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 8.4
+   "seconds": 6.4
   },
   {
    "id": "sans-isc",
@@ -3698,7 +4010,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.3
+   "seconds": 1.0
   },
   {
    "id": "seclists-fulldisc",
@@ -3707,7 +4019,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.3
+   "seconds": 2.0
   },
   {
    "id": "talos",
@@ -3716,7 +4028,7 @@
    "ok": true,
    "error": null,
    "items": 5,
-   "seconds": 2.1
+   "seconds": 2.6
   },
   {
    "id": "unit42",
@@ -3725,7 +4037,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.6
+   "seconds": 1.1
   },
   {
    "id": "securelist",
@@ -3743,7 +4055,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 7.4
+   "seconds": 6.0
   },
   {
    "id": "msrc",
@@ -3752,7 +4064,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 8.1
+   "seconds": 6.1
   },
   {
    "id": "schneier",
@@ -3761,7 +4073,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.2
+   "seconds": 1.4
   },
   {
    "id": "mozilla-sec",
@@ -3770,7 +4082,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.1
+   "seconds": 2.8
   },
   {
    "id": "anquanke",
@@ -3779,7 +4091,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "xz-aliyun",
@@ -3788,7 +4100,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.8
+   "seconds": 0.5
   },
   {
    "id": "freebuf",
@@ -3797,7 +4109,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.6
+   "seconds": 0.5
   },
   {
    "id": "proxmox-forum",
@@ -3806,7 +4118,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.0
+   "seconds": 0.9
   },
   {
    "id": "caddy-community",
@@ -3815,7 +4127,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 5.4
+   "seconds": 3.3
   },
   {
    "id": "caddy-releases",
@@ -3824,7 +4136,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 2.6
+   "seconds": 1.9
   },
   {
    "id": "redis-releases",
@@ -3833,7 +4145,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.1
+   "seconds": 0.9
   },
   {
    "id": "grafana-rel",
@@ -3842,7 +4154,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.3
+   "seconds": 2.2
   },
   {
    "id": "grafana-blog",
@@ -3851,7 +4163,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.7
+   "seconds": 5.1
   },
   {
    "id": "postgres-news",
@@ -3866,10 +4178,10 @@
    "id": "docker-blog",
    "name": "Docker 博客",
    "category": "tech",
-   "ok": true,
-   "error": null,
-   "items": 10,
-   "seconds": 3.5
+   "ok": false,
+   "error": "RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
+   "items": 0,
+   "seconds": 11.9
   },
   {
    "id": "cloudflare-blog",
@@ -3878,7 +4190,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "id": "mihomo-rel",
@@ -3887,7 +4199,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.2
+   "seconds": 1.6
   },
   {
    "id": "immich-rel",
@@ -3896,7 +4208,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.3
+   "seconds": 2.6
   },
   {
    "id": "selfh-st",
@@ -3905,7 +4217,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 30.9
+   "seconds": 4.7
   },
   {
    "id": "jeffgeerling",
@@ -3914,7 +4226,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.1
+   "seconds": 4.4
   },
   {
    "id": "linux-kernel-releases",
@@ -3923,7 +4235,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 0.8
+   "seconds": 2.5
   },
   {
    "id": "lwn-headlines",
@@ -3932,7 +4244,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.4
+   "seconds": 1.2
   },
   {
    "id": "servethehome",
@@ -3941,7 +4253,7 @@
    "ok": true,
    "error": null,
    "items": 6,
-   "seconds": 1.2
+   "seconds": 0.9
   },
   {
    "id": "ars-technica",
@@ -3950,7 +4262,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 1.2
   },
   {
    "id": "simonwillison",
@@ -3959,7 +4271,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 58.5
+   "seconds": 5.7
   },
   {
    "id": "go-blog",
@@ -3968,7 +4280,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.1
+   "seconds": 2.3
   },
   {
    "id": "rust-blog",
@@ -3977,7 +4289,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.6
+   "seconds": 2.0
   },
   {
    "id": "github-blog",
@@ -3986,7 +4298,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.4
+   "seconds": 1.6
   },
   {
    "id": "solidot",
@@ -4022,7 +4334,7 @@
    "ok": true,
    "error": null,
    "items": 3,
-   "seconds": 2.1
+   "seconds": 1.3
   },
   {
    "id": "hko-warning",
@@ -4031,7 +4343,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 0.1
+   "seconds": 1.3
   },
   {
    "id": "hko-current",
@@ -4040,7 +4352,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 0.9
+   "seconds": 0.1
   },
   {
    "id": "who-news",
@@ -4049,7 +4361,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.0
+   "seconds": 2.6
   },
   {
    "id": "fed-press",
@@ -4058,7 +4370,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.7
+   "seconds": 0.9
   },
   {
    "id": "cointelegraph",
@@ -4067,7 +4379,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 1.0
+   "seconds": 3.0
   },
   {
    "id": "decrypt",
@@ -4076,7 +4388,7 @@
    "ok": false,
    "error": "RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
    "items": 0,
-   "seconds": 9.7
+   "seconds": 9.9
   },
   {
    "id": "theblock",
@@ -4085,7 +4397,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.9
+   "seconds": 1.0
   },
   {
    "id": "thedefiant",
@@ -4094,14 +4406,14 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 2.5
+   "seconds": 3.0
   }
  ],
  "stats": {
-  "facts_in": 3383,
-  "clusters": 1824,
-  "items": 1812,
-  "ledger_rows": "12863→12736"
+  "facts_in": 3388,
+  "clusters": 1827,
+  "items": 1815,
+  "ledger_rows": "12868→12742"
  },
  "disclaimer": "信息按来源原文整理，不含建议；详情请查看原文链接。"
 }
