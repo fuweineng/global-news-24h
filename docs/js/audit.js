@@ -6,14 +6,22 @@
   var DATA_URL = 'data/audit.json';
   var MAX_RETRIES = 3;       // 首次请求失败后最多再重试 3 次
   var RETRY_DELAY = 1000;    // 每次重试间隔约 1s
+  var I18N = window.GN_I18N;
+  var lang = I18N ? I18N.currentLang() : 'zh';
+  var lastData = null;
+  var loadError = false;
 
   var STATUS = {
-    pass: { cls: 'pass', label: '通过' },
-    warn: { cls: 'warn', label: '警告' },
-    fail: { cls: 'fail', label: '不通过' }
+    pass: { cls: 'pass', key: 'audit.status.pass' },
+    warn: { cls: 'warn', key: 'audit.status.warn' },
+    fail: { cls: 'fail', key: 'audit.status.fail' }
   };
 
-  var RULE_LABELS = { emotion: '情绪', irony: '反讽' };
+  var RULE_KEYS = { emotion: 'audit.rule.emotion', irony: 'audit.rule.irony' };
+
+  function t(key, vars) {
+    return I18N ? I18N.t(key, vars) : key;
+  }
 
   // ── Helpers ─────────────────────────────────────
   function esc(s) {
@@ -47,7 +55,7 @@
 
   function badge(status) {
     var m = statusMeta(status);
-    return '<span class="badge ' + m.cls + '">' + m.label + '</span>';
+    return '<span class="badge ' + m.cls + '">' + esc(t(m.key)) + '</span>';
   }
 
   function formatObserved(v) {
@@ -59,11 +67,12 @@
   }
 
   function fmtTime(iso) {
-    if (!iso) return '未知';
+    if (!iso) return t('audit.unknown');
     var d = new Date(iso);
     if (isNaN(d.getTime())) return String(iso);
+    var locale = lang === 'en' ? 'en-US' : (lang === 'yue' ? 'zh-HK' : 'zh-CN');
     try {
-      return d.toLocaleString('zh-CN', {
+      return d.toLocaleString(locale, {
         year: 'numeric', month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit'
       });
@@ -76,18 +85,18 @@
     if (!metric || typeof metric !== 'object') return '';
     var bits = [];
     if (metric.processed != null || metric.total != null) {
-      bits.push('已加工 ' + toInt(metric.processed) + '/' + toInt(metric.total));
+      bits.push(t('audit.metric_processed', { processed: toInt(metric.processed), total: toInt(metric.total) }));
     }
-    if (metric.hits != null) bits.push('命中 ' + toInt(metric.hits));
-    if (metric.zero_rate_sources != null) bits.push('零加工源 ' + toInt(metric.zero_rate_sources));
-    if (metric.sources_total != null) bits.push('源总数 ' + toInt(metric.sources_total));
+    if (metric.hits != null) bits.push(t('audit.metric_hits', { n: toInt(metric.hits) }));
+    if (metric.zero_rate_sources != null) bits.push(t('audit.metric_zero_sources', { n: toInt(metric.zero_rate_sources) }));
+    if (metric.sources_total != null) bits.push(t('audit.metric_sources_total', { n: toInt(metric.sources_total) }));
     return bits.join(' · ');
   }
 
   // ── 加载状态 ────────────────────────────────────
   function setLoading(text) {
     var el = byId('generated-at');
-    if (el) el.textContent = text || '加载中…';
+    if (el) el.textContent = text || t('ui.loading');
   }
 
   function showNotice(text) {
@@ -107,7 +116,7 @@
     var lastErr = null;
     for (var attempt = 0; attempt <= MAX_RETRIES; attempt++) {
       try {
-        setLoading('加载中…');
+        setLoading(t('ui.loading'));
         var resp = await fetch(DATA_URL, { cache: 'no-cache' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         var data = await resp.json();
@@ -123,12 +132,40 @@
     throw lastErr || new Error('audit data unavailable');
   }
 
+  // ── 静态文案 / 语言开关 ──────────────────────────
+  function applyStaticTexts() {
+    document.querySelectorAll('[data-i18n]').forEach(function (node) {
+      node.textContent = t(node.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) {
+      node.setAttribute('placeholder', t(node.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (node) {
+      node.setAttribute('title', t(node.getAttribute('data-i18n-title')));
+    });
+    if (document.title !== undefined) {
+      document.title = t('audit.title') + ' — ' + t('audit.subtitle') + ' | ' + t('site.name');
+    }
+  }
+
+  function updateLangButtons() {
+    var sw = byId('lang-switch');
+    if (!sw) return;
+    sw.querySelectorAll('.lang-btn').forEach(function (btn) {
+      var active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
   // ── 渲染：更新时间 / 总状态 ──────────────────────
   function renderGeneratedAt(iso) {
     var el = byId('generated-at');
     if (!el) return;
     el.textContent = fmtTime(iso);
     if (iso) el.title = String(iso);
+    var upd = byId('last-updated');
+    if (upd) upd.textContent = iso && I18N ? I18N.formatUpdated(iso) : '--:--';
   }
 
   function renderSummary(summary) {
@@ -139,7 +176,7 @@
     var total = Number(summary.checks_total);
     if (isFinite(total) && total > 0) {
       html += '<span class="audit-summary-count">' +
-        esc(toInt(summary.checks_passed)) + '/' + esc(toInt(total)) + ' 项通过</span>';
+        esc(t('audit.summary_count', { passed: toInt(summary.checks_passed), total: toInt(total) })) + '</span>';
     }
     el.innerHTML = html;
   }
@@ -150,7 +187,7 @@
     if (!el) return;
     var list = Array.isArray(checks) ? checks : [];
     if (!list.length) {
-      el.innerHTML = '<div class="audit-empty">暂无审计项</div>';
+      el.innerHTML = '<div class="audit-empty">' + esc(t('audit.empty_checks')) + '</div>';
       return;
     }
 
@@ -161,19 +198,19 @@
       var meta = [];
 
       if (c.threshold != null && c.threshold !== '') {
-        meta.push('<span>阈值 ' + esc(c.threshold) + '</span>');
+        meta.push('<span>' + esc(t('audit.threshold', { v: c.threshold })) + '</span>');
       }
       var mt = metricText(c.metric);
       if (mt) meta.push('<span>' + esc(mt) + '</span>');
 
       var raw = obs.raw
-        ? '<span class="audit-observed-raw" title="原始值 ' + esc(obs.raw) + '">' + esc(obs.raw) + '</span>'
+        ? '<span class="audit-observed-raw" title="' + esc(t('audit.raw_value', { v: obs.raw })) + '">' + esc(obs.raw) + '</span>'
         : '';
-      var titleAttr = '原始值 ' + (obs.raw || obs.main);
+      var titleAttr = t('audit.raw_value', { v: obs.raw || obs.main });
 
       return '<article class="audit-card status-' + m.cls + '">' +
         '<div class="audit-card-head">' +
-          '<span class="audit-card-label">' + esc(c.label || c.id || '未命名审计项') + '</span>' +
+          '<span class="audit-card-label">' + esc(c.label || c.id || t('audit.unnamed_check')) + '</span>' +
           badge(c.status) +
         '</div>' +
         '<div class="audit-observed" title="' + esc(titleAttr) + '">' +
@@ -191,7 +228,7 @@
     if (!el) return;
     var list = Array.isArray(rows) ? rows.slice() : [];
     if (!list.length) {
-      el.innerHTML = '<div class="audit-empty">暂无分源数据</div>';
+      el.innerHTML = '<div class="audit-empty">' + esc(t('audit.empty_by_source')) + '</div>';
       return;
     }
 
@@ -210,7 +247,7 @@
       var pct = (rate * 100).toFixed(1) + '%';
 
       return '<tr' + (zero ? ' class="is-zero"' : '') + '>' +
-        '<td class="audit-src">' + esc(r.source || '未知来源') + '</td>' +
+        '<td class="audit-src">' + esc(r.source || t('audit.unknown_source')) + '</td>' +
         '<td>' + esc(toInt(total)) + '</td>' +
         '<td>' + esc(toInt(processed)) + '</td>' +
         '<td>' + esc(pct) + '</td>' +
@@ -218,7 +255,8 @@
     }).join('');
 
     el.innerHTML = '<table class="audit-table">' +
-      '<thead><tr><th>源</th><th>总数</th><th>已加工</th><th>比率</th></tr></thead>' +
+      '<thead><tr><th>' + esc(t('audit.table_source')) + '</th><th>' + esc(t('audit.table_total')) + '</th>' +
+      '<th>' + esc(t('audit.table_processed')) + '</th><th>' + esc(t('audit.table_rate')) + '</th></tr></thead>' +
       '<tbody>' + trs + '</tbody>' +
       '</table>';
   }
@@ -229,19 +267,19 @@
     if (!el) return;
     var list = Array.isArray(hits) ? hits : [];
     if (!list.length) {
-      el.innerHTML = '<div class="audit-empty">未发现残留</div>';
+      el.innerHTML = '<div class="audit-empty">' + esc(t('audit.neutrality_empty')) + '</div>';
       return;
     }
 
     el.innerHTML = '<ul class="audit-hits">' + list.map(function (h) {
       h = h || {};
-      var rule = RULE_LABELS[h.rule] || h.rule || '未知';
+      var rule = RULE_KEYS[h.rule] ? t(RULE_KEYS[h.rule]) : (h.rule || t('audit.unknown_rule'));
 
       return '<li class="audit-hit">' +
         '<div class="audit-hit-head">' +
-          '<span class="audit-hit-source">' + esc(h.source || '未知来源') + '</span>' +
+          '<span class="audit-hit-source">' + esc(h.source || t('audit.unknown_source')) + '</span>' +
           '<span class="audit-hit-rule">' + esc(rule) + '</span>' +
-          (h.matched ? '<span class="audit-hit-word">命中：' + esc(h.matched) + '</span>' : '') +
+          (h.matched ? '<span class="audit-hit-word">' + esc(t('audit.hit_word', { word: h.matched })) + '</span>' : '') +
         '</div>' +
         (h.title ? '<div class="audit-hit-orig">' + esc(h.title) + '</div>' : '') +
         (h.zh_title ? '<div class="audit-hit-zh">' + esc(h.zh_title) + '</div>' : '') +
@@ -252,7 +290,7 @@
   // ── 渲染：诚实性 ────────────────────────────────
   function chips(items, cls) {
     var list = Array.isArray(items) ? items : [];
-    if (!list.length) return '<span class="audit-muted">无</span>';
+    if (!list.length) return '<span class="audit-muted">' + esc(t('audit.none')) + '</span>';
     return '<ul class="audit-chips">' + list.map(function (x) {
       return '<li class="audit-chip' + (cls ? ' ' + cls : '') + '">' + esc(x) + '</li>';
     }).join('') + '</ul>';
@@ -266,20 +304,20 @@
     el.innerHTML =
       '<div class="audit-honesty-grid">' +
         '<div class="audit-honesty-col">' +
-          '<h3 class="audit-honesty-label">声明覆盖（claimed）</h3>' +
+          '<h3 class="audit-honesty-label">' + esc(t('audit.honesty_claimed')) + '</h3>' +
           chips(f.claimed) +
         '</div>' +
         '<div class="audit-honesty-col">' +
-          '<h3 class="audit-honesty-label">实际产出（actually_producing）</h3>' +
+          '<h3 class="audit-honesty-label">' + esc(t('audit.honesty_producing')) + '</h3>' +
           chips(f.actually_producing) +
         '</div>' +
       '</div>' +
       '<div class="audit-honesty-col">' +
-        '<h3 class="audit-honesty-label">虚假声明（false_claims）</h3>' +
+        '<h3 class="audit-honesty-label">' + esc(t('audit.honesty_false')) + '</h3>' +
         chips(f.false_claims, 'is-false') +
       '</div>' +
       '<div class="audit-honesty-col">' +
-        '<h3 class="audit-honesty-label">失联源（dead_sources）</h3>' +
+        '<h3 class="audit-honesty-label">' + esc(t('audit.honesty_dead')) + '</h3>' +
         chips(deadSources, 'is-dead') +
       '</div>';
   }
@@ -296,20 +334,48 @@
 
   // ── 启动 ────────────────────────────────────────
   async function init() {
-    setLoading('加载中…');
+    setLoading(t('ui.loading'));
     try {
       var data = await fetchAudit();
+      lastData = data;
+      loadError = false;
       hideNotice();
       renderAll(data);
     } catch (err) {
       // 最终仍失败：保留“加载中”语感，引导重试，而非“加载失败”。
-      setLoading('加载中…');
-      showNotice('数据加载中，请重试');
+      loadError = true;
+      setLoading(t('ui.loading'));
+      showNotice(t('audit.load_retry'));
       if (typeof console !== 'undefined' && console.warn) {
         console.warn('[audit] 数据加载失败:', err && err.message ? err.message : err);
       }
     }
   }
 
+  var sw = byId('lang-switch');
+  if (sw) {
+    sw.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!I18N) return;
+        lang = I18N.setLang(btn.dataset.lang);
+      });
+    });
+  }
+
+  window.addEventListener('gn-lang-change', function (e) {
+    lang = (e && e.detail) || (I18N ? I18N.currentLang() : 'zh');
+    applyStaticTexts();
+    updateLangButtons();
+    if (lastData) {
+      renderAll(lastData);
+    } else if (loadError) {
+      setLoading(t('ui.loading'));
+      showNotice(t('audit.load_retry'));
+    }
+  });
+
+  lang = I18N ? I18N.currentLang() : 'zh';
+  applyStaticTexts();
+  updateLangButtons();
   init();
 })();

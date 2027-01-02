@@ -1129,6 +1129,24 @@ export default {
       });
     }
 
+    // 2027-01：静态站内的干净 URL 路由（页面本身是 docs/ 下的静态文件）
+    //   /topic/<id>          → /topic.html?id=<id>
+    //   /daily/YYYY-MM-DD    → /daily.html?date=YYYY-MM-DD
+    const topicMatch = url.pathname.match(/^\/topic\/([^/]+)\/?$/);
+    if (topicMatch && (request.method === 'GET' || request.method === 'HEAD')) {
+      const target = new URL('/topic.html', url.origin);
+      let id = topicMatch[1];
+      try { id = decodeURIComponent(id); } catch { /* 保持原样 */ }
+      target.search = `?id=${encodeURIComponent(id)}`;
+      return env.ASSETS.fetch(new Request(target.toString(), request));
+    }
+    const dailyMatch = url.pathname.match(/^\/daily\/(\d{4}-\d{2}-\d{2})\/?$/);
+    if (dailyMatch && (request.method === 'GET' || request.method === 'HEAD')) {
+      const target = new URL('/daily.html', url.origin);
+      target.search = `?date=${dailyMatch[1]}`;
+      return env.ASSETS.fetch(new Request(target.toString(), request));
+    }
+
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
       if (request.method === 'OPTIONS') {
         return new Response(null, { status: 204, headers: CORS_HEADERS });

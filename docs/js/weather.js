@@ -7,8 +7,15 @@
   var markerLayer = null;
   var lastData = null;
   var onlineOnly = false;
+  var loadingState = false;
+  var errorMsg = null;
+  var I18N = window.GN_I18N;
+  var lang = I18N ? I18N.currentLang() : 'zh';
 
   function $(id) { return document.getElementById(id); }
+  function t(key, vars) {
+    return I18N ? I18N.t(key, vars) : key;
+  }
   function num(v, unit) {
     if (v === null || v === undefined || Number.isNaN(Number(v))) return null;
     return Number(v) + (unit || '');
@@ -25,20 +32,16 @@
 
   function windDirName(deg) {
     if (deg === null || deg === undefined) return '';
-    var names = ['北', '东北', '东', '东南', '南', '西南', '西', '西北'];
     var idx = Math.round(((Number(deg) % 360) / 45)) % 8;
-    return names[idx] + '风';
+    if (idx < 0) idx += 8;
+    var key = 'weather.dir.' + idx;
+    var label = t(key);
+    return label === key ? '' : label;
   }
 
   function timeAgo(iso) {
     if (!iso) return '—';
-    var t = Date.parse(iso);
-    if (!Number.isFinite(t)) return String(iso);
-    var sec = Math.max(0, Math.round((Date.now() - t) / 1000));
-    if (sec < 60) return sec + ' 秒前';
-    if (sec < 3600) return Math.round(sec / 60) + ' 分钟前';
-    if (sec < 86400) return Math.round(sec / 3600) + ' 小时前';
-    return Math.round(sec / 86400) + ' 天前';
+    return I18N ? I18N.timeAgo(iso) : String(iso);
   }
 
   function el(tag, cls, text) {
@@ -50,38 +53,79 @@
 
   function metricsText(obs) {
     var parts = [];
-    if (obs.humidity_pct !== null && obs.humidity_pct !== undefined) parts.push('湿度 ' + num(obs.humidity_pct, '%'));
-    if (obs.pressure_hpa !== null && obs.pressure_hpa !== undefined) parts.push('气压 ' + num(obs.pressure_hpa, ' hPa'));
+    if (obs.humidity_pct !== null && obs.humidity_pct !== undefined) parts.push(t('weather.humidity') + ' ' + num(obs.humidity_pct, '%'));
+    if (obs.pressure_hpa !== null && obs.pressure_hpa !== undefined) parts.push(t('weather.pressure') + ' ' + num(obs.pressure_hpa, ' hPa'));
     if (obs.wind_ms !== null && obs.wind_ms !== undefined) {
-      var w = '风速 ' + num(obs.wind_ms, ' m/s');
-      if (obs.wind_dir_deg !== null && obs.wind_dir_deg !== undefined) w += ' ' + windDirName(obs.wind_dir_deg);
+      var w = t('weather.wind_speed') + ' ' + num(obs.wind_ms, ' m/s');
+      if (obs.wind_dir_deg !== null && obs.wind_dir_deg !== undefined) {
+        var dir = windDirName(obs.wind_dir_deg);
+        if (dir) w += ' ' + dir;
+      }
       parts.push(w);
     }
-    if (obs.rain_mm !== null && obs.rain_mm !== undefined) parts.push('降雨 ' + num(obs.rain_mm, ' mm'));
+    if (obs.rain_mm !== null && obs.rain_mm !== undefined) parts.push(t('weather.rain') + ' ' + num(obs.rain_mm, ' mm'));
     if (obs.pm25 !== null && obs.pm25 !== undefined) parts.push('PM2.5 ' + num(obs.pm25));
     if (obs.co2 !== null && obs.co2 !== undefined) parts.push('CO2 ' + num(obs.co2));
     return parts;
   }
 
+  function applyStaticTexts() {
+    document.querySelectorAll('[data-i18n]').forEach(function (node) {
+      node.textContent = t(node.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (node) {
+      node.setAttribute('placeholder', t(node.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (node) {
+      node.setAttribute('title', t(node.getAttribute('data-i18n-title')));
+    });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(function (node) {
+      node.setAttribute('aria-label', t(node.getAttribute('data-i18n-aria-label')));
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (node) {
+      node.innerHTML = t(node.getAttribute('data-i18n-html'));
+    });
+    if (document.title !== undefined) {
+      document.title = t('weather.title') + ' — ' + t('weather.subtitle') + ' | ' + t('site.name');
+    }
+  }
+
+  function updateLangButtons() {
+    var sw = $('lang-switch');
+    if (!sw) return;
+    sw.querySelectorAll('.lang-btn').forEach(function (btn) {
+      var active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
   function renderStats(data) {
     var online = data.stations.filter(function (s) { return s.online; }).length;
-    $('wx-stats').textContent =
-      data.count + ' 个站点 · ' + online + ' 个在线 · 更新于 ' + new Date(data.generated_at).toLocaleTimeString();
-    $('wx-footer').textContent = (data.privacy || '') + ' · 数据来自用户本地传感器，不含建议。';
+    $('wx-stats').textContent = t('weather.stats', {
+      count: data.count,
+      online: online,
+      time: I18N ? I18N.formatTime(data.generated_at) : ''
+    });
+    var upd = $('last-updated');
+    if (upd && data.generated_at) {
+      upd.textContent = I18N ? I18N.formatUpdated(data.generated_at) : data.generated_at;
+    }
+    $('wx-footer').textContent = t('weather.footer', { privacy: data.privacy || '' });
   }
 
   function renderList(stations) {
     var list = $('wx-list');
     list.textContent = '';
     if (!stations.length) {
-      list.appendChild(el('div', 'loading', '暂无站点数据。'));
+      list.appendChild(el('div', 'loading', t('weather.empty_stations')));
       return;
     }
     stations.forEach(function (s) {
       var card = el('div', 'wx-card');
       var head = el('div', 'wx-card-head');
-      head.appendChild(el('span', 'wx-card-name', s.name || '未命名站点'));
-      head.appendChild(el('span', 'wx-badge' + (s.online ? ' is-online' : ''), s.online ? '在线' : '离线'));
+      head.appendChild(el('span', 'wx-card-name', s.name || t('weather.unnamed_station')));
+      head.appendChild(el('span', 'wx-badge' + (s.online ? ' is-online' : ''), s.online ? t('weather.online') : t('weather.offline')));
       card.appendChild(head);
 
       var obs = s.observation || {};
@@ -91,12 +135,15 @@
       card.appendChild(tempEl);
 
       var m = el('div', 'wx-metrics');
-      metricsText(obs).forEach(function (t) { m.appendChild(el('span', null, t)); });
-      if (!m.childNodes.length) m.appendChild(el('span', null, '暂无读数'));
+      metricsText(obs).forEach(function (txt) { m.appendChild(el('span', null, txt)); });
+      if (!m.childNodes.length) m.appendChild(el('span', null, t('weather.no_readings')));
       card.appendChild(m);
 
-      card.appendChild(el('div', 'wx-meta',
-        '网格 ' + s.cell_id + '（' + s.grid_deg + '°）· 更新 ' + timeAgo(s.updated_at)));
+      card.appendChild(el('div', 'wx-meta', t('weather.grid_meta', {
+        cell: s.cell_id,
+        deg: s.grid_deg,
+        time: timeAgo(s.updated_at)
+      })));
       list.appendChild(card);
     });
   }
@@ -104,12 +151,15 @@
   function popupNode(s) {
     var obs = s.observation || {};
     var wrap = el('div', 'wx-popup');
-    wrap.appendChild(el('b', null, s.name || '未命名站点'));
+    wrap.appendChild(el('b', null, s.name || t('weather.unnamed_station')));
     var lines = [];
-    if (obs.temp_c !== undefined && obs.temp_c !== null) lines.push('气温 ' + num(obs.temp_c, '°C'));
-    metricsText(obs).forEach(function (t) { lines.push(t); });
-    lines.forEach(function (t) { wrap.appendChild(el('div', null, t)); });
-    wrap.appendChild(el('div', null, '网格 ' + s.cell_id + ' · 更新 ' + timeAgo(s.updated_at)));
+    if (obs.temp_c !== undefined && obs.temp_c !== null) lines.push(t('weather.temp') + ' ' + num(obs.temp_c, '°C'));
+    metricsText(obs).forEach(function (txt) { lines.push(txt); });
+    lines.forEach(function (txt) { wrap.appendChild(el('div', null, txt)); });
+    wrap.appendChild(el('div', null, t('weather.grid_meta_short', {
+      cell: s.cell_id,
+      time: timeAgo(s.updated_at)
+    })));
     return wrap;
   }
 
@@ -118,7 +168,7 @@
     map = window.L.map('wx-map', { worldCopyJump: true }).setView([28, 112], 4);
     window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '© OpenStreetMap',
+      attribution: '© OpenStreetMap'
     }).addTo(map);
     markerLayer = window.L.layerGroup().addTo(map);
     return true;
@@ -140,9 +190,9 @@
         className: 'wx-marker',
         html: '<span class="wx-dot" style="background:' + tempColor(temp) + '">' + label + '</span>',
         iconSize: [34, 34],
-        iconAnchor: [17, 17],
+        iconAnchor: [17, 17]
       });
-      window.L.marker([s.lat, s.lon], { icon: icon, title: s.name || '' })
+      window.L.marker([s.lat, s.lon], { icon: icon, title: s.name || t('weather.unnamed_station') })
         .bindPopup(popupNode(s))
         .addTo(markerLayer);
       bounds.push([s.lat, s.lon]);
@@ -159,27 +209,63 @@
   }
 
   function load() {
+    errorMsg = null;
+    loadingState = true;
     $('wx-list').textContent = '';
-    $('wx-list').appendChild(el('div', 'loading', '加载中…'));
+    $('wx-list').appendChild(el('div', 'loading', t('ui.loading')));
     fetch(API, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
+        loadingState = false;
         lastData = data;
         render();
       })
       .catch(function (err) {
-        $('wx-stats').textContent = '加载失败';
+        loadingState = false;
+        errorMsg = err && err.message ? err.message : String(err);
+        $('wx-stats').textContent = t('weather.load_failed');
         var list = $('wx-list');
         list.textContent = '';
-        list.appendChild(el('div', 'loading', '读取失败：' + err.message));
+        list.appendChild(el('div', 'loading', t('weather.read_failed', { msg: errorMsg })));
       });
   }
+
+  var sw = $('lang-switch');
+  if (sw) {
+    sw.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!I18N) return;
+        lang = I18N.setLang(btn.dataset.lang);
+      });
+    });
+  }
+
+  window.addEventListener('gn-lang-change', function (e) {
+    lang = (e && e.detail) || (I18N ? I18N.currentLang() : 'zh');
+    applyStaticTexts();
+    updateLangButtons();
+    if (lastData) {
+      render();
+    } else if (errorMsg) {
+      $('wx-stats').textContent = t('weather.load_failed');
+      var list = $('wx-list');
+      list.textContent = '';
+      list.appendChild(el('div', 'loading', t('weather.read_failed', { msg: errorMsg })));
+    } else if (loadingState) {
+      $('wx-list').textContent = '';
+      $('wx-list').appendChild(el('div', 'loading', t('ui.loading')));
+    }
+  });
 
   $('wx-online').addEventListener('change', function (e) {
     onlineOnly = !!e.target.checked;
     render();
   });
   $('wx-refresh').addEventListener('click', load);
+
+  lang = I18N ? I18N.currentLang() : 'zh';
+  applyStaticTexts();
+  updateLangButtons();
 
   if (!window.L) {
     $('wx-map').style.display = 'none';

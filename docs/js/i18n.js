@@ -1,0 +1,793 @@
+// 全球24h — 三语 i18n（zh / yue / en），纯原生 JS，无依赖
+(function () {
+  'use strict';
+
+  var LANGS = ['zh', 'yue', 'en'];
+  var STORAGE_KEY = 'news.lang';
+  var HTML_LANG = { zh: 'zh-CN', yue: 'zh-HK', en: 'en' };
+
+  var STRINGS = {
+    zh: {
+      'site.name': '全球24h',
+      'site.subtitle': '国际新闻 · 三语',
+
+      'nav.home': '要闻',
+      'nav.daily': '早报',
+      'nav.rank': '排行',
+      'nav.gz': '广州24h',
+      'nav.gov': '政务',
+      'nav.weather': '气象',
+      'nav.signal': '情报',
+      'nav.audit': '审计',
+
+      'cat.world': '国际',
+      'cat.politics': '政治',
+      'cat.business': '商业',
+      'cat.finance': '财经',
+      'cat.technology': '科技',
+      'cat.science': '科学',
+      'cat.health': '健康',
+      'cat.sports': '体育',
+      'cat.entertainment': '娱乐',
+      'cat.asia': '亚洲',
+      'cat.china': '中国',
+      'cat.europe': '欧洲',
+      'cat.startups': '创业',
+      'cat.culture': '文化',
+      'cat.society': '社会',
+      'cat.life': '生活',
+
+      'time.just': '刚刚',
+      'time.sec': '{n}秒前',
+      'time.min': '{n}分钟前',
+      'time.hour': '{n}小时前',
+      'time.day': '{n}天前',
+      'time.updated': '{time} 更新',
+
+      'ui.loading': '加载中…',
+      'ui.empty': '暂无资讯',
+      'ui.load_more': '加载更多',
+      'ui.load_failed': '加载失败，请刷新页面',
+      'ui.back_top': '回到顶部',
+      'ui.all': '全部',
+      'ui.search_placeholder': '搜索标题 / 摘要 / 来源',
+      'ui.search_empty': '没有匹配的结果',
+      'ui.sources': '数据来源：{list}',
+      'ui.sources_more': '等 {n} 家',
+      'ui.no_translation': '暂无译文',
+      'ui.count': '{n} 条',
+      'ui.related': '相关报道',
+      'ui.topic': '话题',
+      'ui.topics': '热门话题',
+      'ui.view_topic': '查看话题',
+      'ui.sources_count': '{n} 个来源',
+      'ui.updated_at': '更新于 {time}',
+
+      'daily.title': '每日早报',
+      'daily.sub': '每日重点 · 中立摘要',
+      'daily.today': '今日',
+      'daily.archive': '往期',
+      'daily.empty': '今日早报未生成',
+
+      'rank.title': '热门排行',
+      'rank.sub': '多源热度 · 公开规则',
+      'rank.rule': '计分：报道源数 ×2 + 报道条数 + 时间衰减',
+      'rank.rule_en': 'Scoring: sources ×2 + articles + recency decay',
+
+      'gz.title': '广州24h',
+      'gz.sub': '政务 · 湾区 · 气象 时间线',
+
+      'channel.title': '频道',
+
+      'topic.title': '话题详情',
+      'topic.timeline': '时间线',
+      'topic.sources': '来源',
+      'topic.no_articles': '暂无相关报道',
+
+      'gov.title': '政务公开',
+      'gov.subtitle': '佛山五区 · 广州',
+      'gov.search_placeholder': '搜索标题 / 摘要 / 标签 / 地区',
+      'gov.hide_promo': '隐藏会议 / 调研 / 表彰类',
+      'gov.stat_total': '条目',
+      'gov.stat_latest': '最新一条',
+      'gov.empty': '暂无数据',
+      'gov.no_match': '没有符合条件的条目',
+      'gov.date_unknown': '日期未知',
+      'gov.all_regions': '全部地区',
+      'gov.all_genres': '全部体裁',
+      'gov.all_categories': '全部栏目',
+      'gov.all_tags': '全部标签',
+      'gov.attachments': '附件',
+      'gov.region_other': '其他',
+      'gov.sources_label': '数据来源',
+      'gov.genre.policy': '政策文件',
+      'gov.genre.notice': '通知公告',
+      'gov.genre.honor': '表彰荣誉',
+      'gov.genre.meeting': '会议活动',
+      'gov.genre.inspection': '调研检查',
+      'gov.genre.business': '业务动态',
+
+      'signal.title': '情报',
+      'signal.subtitle': '原始信息 · 来源链接',
+      'signal.cat.macro': '宏观与政策',
+      'signal.cat.crypto': '加密货币',
+      'signal.cat.security': '安全漏洞',
+      'signal.cat.weather': '天气与预警',
+      'signal.cat.health': '疫情与公共卫生',
+      'signal.cat.tech': '科技',
+      'signal.in_the_wild': '在野利用',
+      'signal.source_count': '{n} 家来源',
+      'signal.section_empty': '这一栏暂时没有条目',
+      'signal.empty': '暂无条目',
+      'signal.no_data': '数据没加载到，稍后刷新一次',
+      'signal.items_label': '条目',
+      'signal.sources_title': '信息源状态',
+      'signal.no_data_short': '无数据',
+      'signal.footer': '原始事实 {facts} 条 · 合并 {clusters} 个事件 · 展示 {items} 条',
+      'signal.load_failed': '加载失败：{msg}',
+
+      'weather.title': '众包气象',
+      'weather.subtitle': '人类一手信息源 · 位置已模糊',
+      'weather.online_only': '仅在线（45 分钟内）',
+      'weather.refresh': '刷新',
+      'weather.map_aria': '众包气象站点地图',
+      'weather.map_fallback': '地图组件未加载（离线或被拦截），以下为站点列表。',
+      'weather.list_title': '站点与最新读数',
+      'weather.about_title': '关于这些数据',
+      'weather.about_p': '数据来自用户在自己局域网内运行的传感器采集器，经 <code>/api/weather-map</code> 公开。每个站点只公开<b>网格中心坐标</b>（默认 0.01° ≈ 1.1 km，可更粗）、5 分钟取整的时间戳和白名单数值字段；不保存原始坐标、IP 或设备标识。读数未经校准审核，不含建议或分级，请自行判断。',
+      'weather.deploy_title': '部署你的传感器（人类或 AI 都可以）',
+      'weather.deploy_p': '把局域网设备（ESP32 + BME280、树莓派、WeeWX 导出等）接到采集器，开启分享即可成为本站的信息源：',
+      'weather.deploy_pre': '# 1. 下载采集器（Python 标准库，无第三方依赖）\ncurl -O https://raw.githubusercontent.com/fuweineng/global-news-24h/main/sensor/collector.py\n\n# 2. 写入 collector.json（station.lat/lon、devices[].url、share.enabled=true）\n# 3. 先 dry-run 验证，再运行一次完成注册与首次上传\npython3 collector.py --config collector.json --dry-run\npython3 collector.py --config collector.json --once',
+      'weather.sensor_links_html': '完整接入说明（给 AI agent 的 Markdown）：<a href="/api/sensor-guide">/api/sensor-guide</a> · <a href="https://github.com/fuweineng/global-news-24h/tree/main/sensor" target="_blank" rel="noopener">sensor/README.md</a> · MCP 工具 <code>list_weather_stations</code> / <code>get_weather_map</code>（端点 <code>/mcp</code>）。',
+      'weather.revoke_html': '撤回自己的数据：<code>DELETE /api/stations/self</code>（携带注册时返回的 Bearer token）。',
+      'weather.stats': '{count} 个站点 · {online} 个在线 · 更新于 {time}',
+      'weather.footer': '{privacy} · 数据来自用户本地传感器，不含建议。',
+      'weather.humidity': '湿度',
+      'weather.pressure': '气压',
+      'weather.wind_speed': '风速',
+      'weather.rain': '降雨',
+      'weather.temp': '气温',
+      'weather.dir.0': '北风',
+      'weather.dir.1': '东北风',
+      'weather.dir.2': '东风',
+      'weather.dir.3': '东南风',
+      'weather.dir.4': '南风',
+      'weather.dir.5': '西南风',
+      'weather.dir.6': '西风',
+      'weather.dir.7': '西北风',
+      'weather.empty_stations': '暂无站点数据。',
+      'weather.no_readings': '暂无读数',
+      'weather.unnamed_station': '未命名站点',
+      'weather.online': '在线',
+      'weather.offline': '离线',
+      'weather.grid_meta': '网格 {cell}（{deg}°）· 更新 {time}',
+      'weather.grid_meta_short': '网格 {cell} · 更新 {time}',
+      'weather.load_failed': '加载失败',
+      'weather.read_failed': '读取失败：{msg}',
+
+      'audit.title': 'news 审计',
+      'audit.subtitle': '内容中立化质量',
+      'audit.updated_label': '数据更新：',
+      'audit.section_checks': '审计项',
+      'audit.section_by_source': '按源覆盖率',
+      'audit.section_neutrality': '中立度命中',
+      'audit.section_honesty': '诚实性',
+      'audit.footer_sources': '数据来源:',
+      'audit.disclaimer': '本页为自动审计结果，仅反映当前数据快照，不代表内容已达标。',
+      'audit.status.pass': '通过',
+      'audit.status.warn': '警告',
+      'audit.status.fail': '不通过',
+      'audit.rule.emotion': '情绪',
+      'audit.rule.irony': '反讽',
+      'audit.unknown': '未知',
+      'audit.summary_count': '{passed}/{total} 项通过',
+      'audit.empty_checks': '暂无审计项',
+      'audit.unnamed_check': '未命名审计项',
+      'audit.threshold': '阈值 {v}',
+      'audit.raw_value': '原始值 {v}',
+      'audit.metric_processed': '已加工 {processed}/{total}',
+      'audit.metric_hits': '命中 {n}',
+      'audit.metric_zero_sources': '零加工源 {n}',
+      'audit.metric_sources_total': '源总数 {n}',
+      'audit.empty_by_source': '暂无分源数据',
+      'audit.unknown_source': '未知来源',
+      'audit.table_source': '源',
+      'audit.table_total': '总数',
+      'audit.table_processed': '已加工',
+      'audit.table_rate': '比率',
+      'audit.neutrality_empty': '未发现残留',
+      'audit.hit_word': '命中：{word}',
+      'audit.unknown_rule': '未知',
+      'audit.honesty_claimed': '声明覆盖（claimed）',
+      'audit.honesty_producing': '实际产出（actually_producing）',
+      'audit.honesty_false': '虚假声明（false_claims）',
+      'audit.honesty_dead': '失联源（dead_sources）',
+      'audit.none': '无',
+      'audit.load_retry': '数据加载中，请重试'
+    },
+
+    yue: {
+      'site.name': '全球24h',
+      'site.subtitle': '國際新聞 · 三語',
+
+      'nav.home': '要聞',
+      'nav.daily': '早報',
+      'nav.rank': '排行',
+      'nav.gz': '廣州24h',
+      'nav.gov': '政務',
+      'nav.weather': '氣象',
+      'nav.signal': '情報',
+      'nav.audit': '審計',
+
+      'cat.world': '國際',
+      'cat.politics': '政治',
+      'cat.business': '商業',
+      'cat.finance': '財經',
+      'cat.technology': '科技',
+      'cat.science': '科學',
+      'cat.health': '健康',
+      'cat.sports': '體育',
+      'cat.entertainment': '娛樂',
+      'cat.asia': '亞洲',
+      'cat.china': '中國',
+      'cat.europe': '歐洲',
+      'cat.startups': '創業',
+      'cat.culture': '文化',
+      'cat.society': '社會',
+      'cat.life': '生活',
+
+      'time.just': '啱啱',
+      'time.sec': '{n}秒前',
+      'time.min': '{n}分鐘前',
+      'time.hour': '{n}個鐘前',
+      'time.day': '{n}日前',
+      'time.updated': '{time} 更新',
+
+      'ui.loading': '載入中…',
+      'ui.empty': '暫時冇資訊',
+      'ui.load_more': '載入更多',
+      'ui.load_failed': '載入失敗，請重新整理頁面',
+      'ui.back_top': '返去頂部',
+      'ui.all': '全部',
+      'ui.search_placeholder': '搜尋標題 / 摘要 / 來源',
+      'ui.search_empty': '冇搵到相關結果',
+      'ui.sources': '資料來源：{list}',
+      'ui.sources_more': '等 {n} 家',
+      'ui.no_translation': '暫時未有譯文',
+      'ui.count': '{n} 條',
+      'ui.related': '相關報道',
+      'ui.topic': '話題',
+      'ui.topics': '熱門話題',
+      'ui.view_topic': '睇話題',
+      'ui.sources_count': '{n} 個來源',
+      'ui.updated_at': '更新於 {time}',
+
+      'daily.title': '每日早報',
+      'daily.sub': '每日重點 · 中立摘要',
+      'daily.today': '今日',
+      'daily.archive': '往期',
+      'daily.empty': '今日早報未生成',
+
+      'rank.title': '熱門排行',
+      'rank.sub': '多源熱度 · 公開規則',
+      'rank.rule': '計分：報道源數 ×2 + 報道條數 + 時間衰減',
+      'rank.rule_en': 'Scoring: sources ×2 + articles + recency decay',
+
+      'gz.title': '廣州24h',
+      'gz.sub': '政務 · 灣區 · 氣象 時間線',
+
+      'channel.title': '頻道',
+
+      'topic.title': '話題詳情',
+      'topic.timeline': '時間線',
+      'topic.sources': '來源',
+      'topic.no_articles': '暫時冇相關報道',
+
+      'gov.title': '政務公開',
+      'gov.subtitle': '佛山五區 · 廣州',
+      'gov.search_placeholder': '搜尋標題 / 摘要 / 標籤 / 地區',
+      'gov.hide_promo': '隱藏會議 / 調研 / 表彰類',
+      'gov.stat_total': '條目',
+      'gov.stat_latest': '最新一條',
+      'gov.empty': '暫時冇資料',
+      'gov.no_match': '冇符合條件嘅條目',
+      'gov.date_unknown': '日期不詳',
+      'gov.all_regions': '全部地區',
+      'gov.all_genres': '全部體裁',
+      'gov.all_categories': '全部欄目',
+      'gov.all_tags': '全部標籤',
+      'gov.attachments': '附件',
+      'gov.region_other': '其他',
+      'gov.sources_label': '資料來源',
+      'gov.genre.policy': '政策文件',
+      'gov.genre.notice': '通知公告',
+      'gov.genre.honor': '表彰榮譽',
+      'gov.genre.meeting': '會議活動',
+      'gov.genre.inspection': '調研檢查',
+      'gov.genre.business': '業務動態',
+
+      'signal.title': '情報',
+      'signal.subtitle': '原始資訊 · 來源連結',
+      'signal.cat.macro': '宏觀與政策',
+      'signal.cat.crypto': '加密貨幣',
+      'signal.cat.security': '安全漏洞',
+      'signal.cat.weather': '天氣與預警',
+      'signal.cat.health': '疫情與公共衛生',
+      'signal.cat.tech': '科技',
+      'signal.in_the_wild': '在野利用',
+      'signal.source_count': '{n} 家來源',
+      'signal.section_empty': '呢欄暫時冇條目',
+      'signal.empty': '暫時冇條目',
+      'signal.no_data': '資料未載入到，稍後再整理一次',
+      'signal.items_label': '條目',
+      'signal.sources_title': '資訊源狀態',
+      'signal.no_data_short': '冇資料',
+      'signal.footer': '原始事實 {facts} 條 · 合併 {clusters} 個事件 · 展示 {items} 條',
+      'signal.load_failed': '載入失敗：{msg}',
+
+      'weather.title': '眾包氣象',
+      'weather.subtitle': '人類一手資訊源 · 位置已模糊',
+      'weather.online_only': '只睇在線（45 分鐘內）',
+      'weather.refresh': '重新整理',
+      'weather.map_aria': '眾包氣象站點地圖',
+      'weather.map_fallback': '地圖組件未載入（離線或被攔截），以下為站點列表。',
+      'weather.list_title': '站點與最新讀數',
+      'weather.about_title': '關於呢啲資料',
+      'weather.about_p': '資料來自用戶喺自己局域網內運行嘅感應器採集器，經 <code>/api/weather-map</code> 公開。每個站點只公開<b>網格中心坐標</b>（預設 0.01° ≈ 1.1 km，可以更粗）、5 分鐘取整嘅時間戳同白名單數值欄位；唔會保存原始坐標、IP 或裝置標識。讀數未經校準審核，不含建議或分級，請自行判斷。',
+      'weather.deploy_title': '部署你嘅感應器（人類或 AI 都得）',
+      'weather.deploy_p': '將局域網裝置（ESP32 + BME280、樹莓派、WeeWX 匯出等）接到採集器，開啟分享就可以成為本站嘅資訊源：',
+      'weather.deploy_pre': '# 1. 下載採集器（Python 標準庫，無第三方依賴）\ncurl -O https://raw.githubusercontent.com/fuweineng/global-news-24h/main/sensor/collector.py\n\n# 2. 寫入 collector.json（station.lat/lon、devices[].url、share.enabled=true）\n# 3. 先 dry-run 驗證，再運行一次完成註冊與首次上傳\npython3 collector.py --config collector.json --dry-run\npython3 collector.py --config collector.json --once',
+      'weather.sensor_links_html': '完整接入說明（畀 AI agent 嘅 Markdown）：<a href="/api/sensor-guide">/api/sensor-guide</a> · <a href="https://github.com/fuweineng/global-news-24h/tree/main/sensor" target="_blank" rel="noopener">sensor/README.md</a> · MCP 工具 <code>list_weather_stations</code> / <code>get_weather_map</code>（端點 <code>/mcp</code>）。',
+      'weather.revoke_html': '撤回自己嘅資料：<code>DELETE /api/stations/self</code>（攜帶註冊時返回嘅 Bearer token）。',
+      'weather.stats': '{count} 個站點 · {online} 個在線 · 更新於 {time}',
+      'weather.footer': '{privacy} · 資料來自用戶本地感應器，不含建議。',
+      'weather.humidity': '濕度',
+      'weather.pressure': '氣壓',
+      'weather.wind_speed': '風速',
+      'weather.rain': '降雨',
+      'weather.temp': '氣溫',
+      'weather.dir.0': '北風',
+      'weather.dir.1': '東北風',
+      'weather.dir.2': '東風',
+      'weather.dir.3': '東南風',
+      'weather.dir.4': '南風',
+      'weather.dir.5': '西南風',
+      'weather.dir.6': '西風',
+      'weather.dir.7': '西北風',
+      'weather.empty_stations': '暫時冇站點資料。',
+      'weather.no_readings': '暫時冇讀數',
+      'weather.unnamed_station': '未命名站點',
+      'weather.online': '在線',
+      'weather.offline': '離線',
+      'weather.grid_meta': '網格 {cell}（{deg}°）· 更新 {time}',
+      'weather.grid_meta_short': '網格 {cell} · 更新 {time}',
+      'weather.load_failed': '載入失敗',
+      'weather.read_failed': '讀取失敗：{msg}',
+
+      'audit.title': 'news 審計',
+      'audit.subtitle': '內容中立化質量',
+      'audit.updated_label': '資料更新：',
+      'audit.section_checks': '審計項',
+      'audit.section_by_source': '按來源覆蓋率',
+      'audit.section_neutrality': '中立度命中',
+      'audit.section_honesty': '誠實性',
+      'audit.footer_sources': '資料來源:',
+      'audit.disclaimer': '本頁為自動審計結果，只反映目前資料快照，唔代表內容已達標。',
+      'audit.status.pass': '通過',
+      'audit.status.warn': '警告',
+      'audit.status.fail': '唔通過',
+      'audit.rule.emotion': '情緒',
+      'audit.rule.irony': '反諷',
+      'audit.unknown': '未知',
+      'audit.summary_count': '{passed}/{total} 項通過',
+      'audit.empty_checks': '暫時冇審計項',
+      'audit.unnamed_check': '未命名審計項',
+      'audit.threshold': '閾值 {v}',
+      'audit.raw_value': '原始值 {v}',
+      'audit.metric_processed': '已加工 {processed}/{total}',
+      'audit.metric_hits': '命中 {n}',
+      'audit.metric_zero_sources': '零加工源 {n}',
+      'audit.metric_sources_total': '來源總數 {n}',
+      'audit.empty_by_source': '暫時冇分源資料',
+      'audit.unknown_source': '未知來源',
+      'audit.table_source': '來源',
+      'audit.table_total': '總數',
+      'audit.table_processed': '已加工',
+      'audit.table_rate': '比率',
+      'audit.neutrality_empty': '未發現殘留',
+      'audit.hit_word': '命中：{word}',
+      'audit.unknown_rule': '未知',
+      'audit.honesty_claimed': '聲明覆蓋（claimed）',
+      'audit.honesty_producing': '實際產出（actually_producing）',
+      'audit.honesty_false': '虛假聲明（false_claims）',
+      'audit.honesty_dead': '失聯源（dead_sources）',
+      'audit.none': '冇',
+      'audit.load_retry': '資料載入中，請重試'
+    },
+
+    en: {
+      'site.name': 'Global 24h',
+      'site.subtitle': 'International news, three languages',
+
+      'nav.home': 'Top',
+      'nav.daily': 'Daily',
+      'nav.rank': 'Rank',
+      'nav.gz': 'GZ 24h',
+      'nav.gov': 'Gov',
+      'nav.weather': 'Weather',
+      'nav.signal': 'Signals',
+      'nav.audit': 'Audit',
+
+      'cat.world': 'World',
+      'cat.politics': 'Politics',
+      'cat.business': 'Business',
+      'cat.finance': 'Finance',
+      'cat.technology': 'Tech',
+      'cat.science': 'Science',
+      'cat.health': 'Health',
+      'cat.sports': 'Sports',
+      'cat.entertainment': 'Entertainment',
+      'cat.asia': 'Asia',
+      'cat.china': 'China',
+      'cat.europe': 'Europe',
+      'cat.startups': 'Startups',
+      'cat.culture': 'Culture',
+      'cat.society': 'Society',
+      'cat.life': 'Life',
+
+      'time.just': 'just now',
+      'time.sec': '{n}s ago',
+      'time.min': '{n}m ago',
+      'time.hour': '{n}h ago',
+      'time.day': '{n}d ago',
+      'time.updated': 'Updated {time}',
+
+      'ui.loading': 'Loading…',
+      'ui.empty': 'No stories yet',
+      'ui.load_more': 'Load more',
+      'ui.load_failed': 'Failed to load. Please refresh.',
+      'ui.back_top': 'Back to top',
+      'ui.all': 'All',
+      'ui.search_placeholder': 'Search titles, summaries, sources',
+      'ui.search_empty': 'No matching results',
+      'ui.sources': 'Sources: {list}',
+      'ui.sources_more': 'and {n} others',
+      'ui.no_translation': 'translation unavailable',
+      'ui.count': '{n} items',
+      'ui.related': 'Related coverage',
+      'ui.topic': 'Topic',
+      'ui.topics': 'Trending topics',
+      'ui.view_topic': 'View topic',
+      'ui.sources_count': '{n} sources',
+      'ui.updated_at': 'Updated {time}',
+
+      'daily.title': 'Daily brief',
+      'daily.sub': "Today's highlights, neutral summaries",
+      'daily.today': 'Today',
+      'daily.archive': 'Archive',
+      'daily.empty': 'No brief yet today',
+
+      'rank.title': 'Ranking',
+      'rank.sub': 'Multi-source heat, transparent rules',
+      'rank.rule': 'Scoring: sources ×2 + articles + recency decay',
+      'rank.rule_en': 'Scoring: sources ×2 + articles + recency decay',
+
+      'gz.title': 'Guangzhou 24h',
+      'gz.sub': 'Government, GBA, weather timeline',
+
+      'channel.title': 'Channel',
+
+      'topic.title': 'Topic',
+      'topic.timeline': 'Timeline',
+      'topic.sources': 'Sources',
+      'topic.no_articles': 'No coverage yet',
+
+      'gov.title': 'Government transparency',
+      'gov.subtitle': 'Foshan districts · Guangzhou',
+      'gov.search_placeholder': 'Search titles, summaries, tags, regions',
+      'gov.hide_promo': 'Hide meetings, inspections, awards',
+      'gov.stat_total': 'Items',
+      'gov.stat_latest': 'Latest',
+      'gov.empty': 'No data yet',
+      'gov.no_match': 'No matching items',
+      'gov.date_unknown': 'Date unknown',
+      'gov.all_regions': 'All regions',
+      'gov.all_genres': 'All types',
+      'gov.all_categories': 'All categories',
+      'gov.all_tags': 'All tags',
+      'gov.attachments': 'Attachments',
+      'gov.region_other': 'Other',
+      'gov.sources_label': 'Sources',
+      'gov.genre.policy': 'Policy documents',
+      'gov.genre.notice': 'Notices',
+      'gov.genre.honor': 'Awards',
+      'gov.genre.meeting': 'Meetings',
+      'gov.genre.inspection': 'Inspections',
+      'gov.genre.business': 'Updates',
+
+      'signal.title': 'Signals',
+      'signal.subtitle': 'Primary facts · source links',
+      'signal.cat.macro': 'Macro & policy',
+      'signal.cat.crypto': 'Crypto',
+      'signal.cat.security': 'Vulnerabilities',
+      'signal.cat.weather': 'Weather & alerts',
+      'signal.cat.health': 'Health & outbreaks',
+      'signal.cat.tech': 'Tech',
+      'signal.in_the_wild': 'Exploited in the wild',
+      'signal.source_count': '{n} sources',
+      'signal.section_empty': 'No items in this section yet',
+      'signal.empty': 'No items yet',
+      'signal.no_data': 'Data failed to load, try refreshing later',
+      'signal.items_label': 'Items',
+      'signal.sources_title': 'Source status',
+      'signal.no_data_short': 'No data',
+      'signal.footer': '{facts} raw facts · {clusters} merged events · {items} shown',
+      'signal.load_failed': 'Failed to load: {msg}',
+
+      'weather.title': 'Crowdsourced weather',
+      'weather.subtitle': 'Human-sourced sensors · locations blurred',
+      'weather.online_only': 'Online only (within 45 min)',
+      'weather.refresh': 'Refresh',
+      'weather.map_aria': 'Crowdsourced weather station map',
+      'weather.map_fallback': 'Map failed to load (offline or blocked); showing the station list below.',
+      'weather.list_title': 'Stations and latest readings',
+      'weather.about_title': 'About these data',
+      'weather.about_p': 'Data comes from sensors run by users on their local networks and published via <code>/api/weather-map</code>. Each station exposes only a <b>grid-cell center</b> (default 0.01° ≈ 1.1 km, configurable), a timestamp rounded to 5 minutes, and whitelisted numeric fields; raw coordinates, IPs and device identifiers are not stored. Readings are uncalibrated and unaudited, with no advice or grading; judge for yourself.',
+      'weather.deploy_title': 'Deploy your sensor (humans or AI)',
+      'weather.deploy_p': 'Connect a local device (ESP32 + BME280, Raspberry Pi, WeeWX export, etc.) to the collector and enable sharing to become a source on this site:',
+      'weather.deploy_pre': '# 1. Download the collector (Python standard library, no third-party deps)\ncurl -O https://raw.githubusercontent.com/fuweineng/global-news-24h/main/sensor/collector.py\n\n# 2. Write collector.json (station.lat/lon, devices[].url, share.enabled=true)\n# 3. Dry-run first, then run once to register and upload\npython3 collector.py --config collector.json --dry-run\npython3 collector.py --config collector.json --once',
+      'weather.sensor_links_html': 'Full integration guide (Markdown for AI agents): <a href="/api/sensor-guide">/api/sensor-guide</a> · <a href="https://github.com/fuweineng/global-news-24h/tree/main/sensor" target="_blank" rel="noopener">sensor/README.md</a> · MCP tools <code>list_weather_stations</code> / <code>get_weather_map</code> (endpoint <code>/mcp</code>).',
+      'weather.revoke_html': 'Withdraw your data: <code>DELETE /api/stations/self</code> (with the Bearer token returned at registration).',
+      'weather.stats': '{count} stations · {online} online · Updated {time}',
+      'weather.footer': '{privacy} · Data from user-local sensors, no advice.',
+      'weather.humidity': 'Humidity',
+      'weather.pressure': 'Pressure',
+      'weather.wind_speed': 'Wind',
+      'weather.rain': 'Rain',
+      'weather.temp': 'Temp',
+      'weather.dir.0': 'N wind',
+      'weather.dir.1': 'NE wind',
+      'weather.dir.2': 'E wind',
+      'weather.dir.3': 'SE wind',
+      'weather.dir.4': 'S wind',
+      'weather.dir.5': 'SW wind',
+      'weather.dir.6': 'W wind',
+      'weather.dir.7': 'NW wind',
+      'weather.empty_stations': 'No station data yet.',
+      'weather.no_readings': 'No readings',
+      'weather.unnamed_station': 'Unnamed station',
+      'weather.online': 'Online',
+      'weather.offline': 'Offline',
+      'weather.grid_meta': 'Grid {cell} ({deg}°) · Updated {time}',
+      'weather.grid_meta_short': 'Grid {cell} · Updated {time}',
+      'weather.load_failed': 'Failed to load',
+      'weather.read_failed': 'Load failed: {msg}',
+
+      'audit.title': 'News audit',
+      'audit.subtitle': 'Content neutrality quality',
+      'audit.updated_label': 'Data updated:',
+      'audit.section_checks': 'Checks',
+      'audit.section_by_source': 'Coverage by source',
+      'audit.section_neutrality': 'Neutrality hits',
+      'audit.section_honesty': 'Honesty',
+      'audit.footer_sources': 'Sources:',
+      'audit.disclaimer': 'Automated audit of the current data snapshot; not a claim that content meets the standard.',
+      'audit.status.pass': 'Pass',
+      'audit.status.warn': 'Warn',
+      'audit.status.fail': 'Fail',
+      'audit.rule.emotion': 'Emotion',
+      'audit.rule.irony': 'Irony',
+      'audit.unknown': 'Unknown',
+      'audit.summary_count': '{passed}/{total} passed',
+      'audit.empty_checks': 'No checks yet',
+      'audit.unnamed_check': 'Unnamed check',
+      'audit.threshold': 'Threshold {v}',
+      'audit.raw_value': 'Raw value {v}',
+      'audit.metric_processed': 'Processed {processed}/{total}',
+      'audit.metric_hits': 'Hits {n}',
+      'audit.metric_zero_sources': 'Zero-output sources {n}',
+      'audit.metric_sources_total': 'Total sources {n}',
+      'audit.empty_by_source': 'No per-source data yet',
+      'audit.unknown_source': 'Unknown source',
+      'audit.table_source': 'Source',
+      'audit.table_total': 'Total',
+      'audit.table_processed': 'Processed',
+      'audit.table_rate': 'Rate',
+      'audit.neutrality_empty': 'No residual hits',
+      'audit.hit_word': 'Hit: {word}',
+      'audit.unknown_rule': 'Unknown',
+      'audit.honesty_claimed': 'Claimed coverage (claimed)',
+      'audit.honesty_producing': 'Actually producing (actually_producing)',
+      'audit.honesty_false': 'False claims (false_claims)',
+      'audit.honesty_dead': 'Dead sources (dead_sources)',
+      'audit.none': 'None',
+      'audit.load_retry': 'Data is loading, please retry'
+    }
+  };
+
+  function hasText(s) {
+    return typeof s === 'string' && s.trim() !== '';
+  }
+
+  function normalizeLang(v) {
+    if (typeof v !== 'string') return 'zh';
+    var s = v.trim().toLowerCase();
+    if (s === 'zh' || s === 'zh-cn' || s === 'zh-hans') return 'zh';
+    if (s === 'yue' || s === 'zh-hk' || s === 'zh-hant' || s === 'yue-hk') return 'yue';
+    if (s === 'en' || s === 'en-us' || s === 'en-gb') return 'en';
+    return 'zh';
+  }
+
+  function readStored() {
+    try {
+      if (window.localStorage) return window.localStorage.getItem(STORAGE_KEY);
+    } catch (e) { /* 隐私模式等场景忽略 */ }
+    return null;
+  }
+
+  function writeStored(lang) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function readUrlLang() {
+    try {
+      var search = (window.location && window.location.search) || '';
+      if (!search) return null;
+      var params = new URLSearchParams(search);
+      var raw = params.get('lang');
+      return raw ? raw : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function currentLang() {
+    var rawUrl = readUrlLang();
+    if (rawUrl) {
+      var l = normalizeLang(rawUrl);
+      // 仅在 URL 参数是合法语言代码时写入 localStorage
+      var low = rawUrl.trim().toLowerCase();
+      if (LANGS.indexOf(low) !== -1 || low === 'zh-cn' || low === 'zh-hk') {
+        writeStored(l);
+      }
+      return l;
+    }
+    var saved = readStored();
+    if (saved) return normalizeLang(saved);
+    return 'zh';
+  }
+
+  function applyHtmlLang(lang) {
+    try {
+      if (document && document.documentElement) {
+        document.documentElement.lang = HTML_LANG[lang] || 'zh-CN';
+      }
+    } catch (e) { /* 忽略 */ }
+  }
+
+  function setLang(v) {
+    var lang = normalizeLang(v);
+    writeStored(lang);
+    applyHtmlLang(lang);
+    try {
+      if (typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+        window.dispatchEvent(new window.CustomEvent('gn-lang-change', { detail: lang }));
+      }
+    } catch (e) { /* 忽略 */ }
+    return lang;
+  }
+
+  function t(key, vars) {
+    var lang = currentLang();
+    var dict = STRINGS[lang] || STRINGS.zh;
+    var s;
+    if (Object.prototype.hasOwnProperty.call(dict, key)) s = dict[key];
+    else if (Object.prototype.hasOwnProperty.call(STRINGS.zh, key)) s = STRINGS.zh[key];
+    else s = key;
+    if (vars && typeof s === 'string') {
+      s = s.replace(/\{(\w+)\}/g, function (m, name) {
+        return Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : m;
+      });
+    }
+    return s;
+  }
+
+  function langLabel(code) {
+    var lang = normalizeLang(code);
+    if (lang === 'yue') return '粵';
+    if (lang === 'en') return 'EN';
+    return '中文';
+  }
+
+  function pickTitle(article) {
+    var a = article || {};
+    var lang = currentLang();
+    if (lang === 'yue') {
+      if (hasText(a.yue_title)) return a.yue_title;
+      if (hasText(a.zh_title)) return a.zh_title;
+      return a.title || '';
+    }
+    if (lang === 'en') {
+      if (hasText(a.title)) return a.title;
+      if (hasText(a.zh_title)) return a.zh_title;
+      return a.yue_title || '';
+    }
+    if (hasText(a.zh_title)) return a.zh_title;
+    if (hasText(a.title)) return a.title;
+    return a.yue_title || '';
+  }
+
+  function pickSummary(article, preview) {
+    var a = article || {};
+    var lang = currentLang();
+    var s = '';
+    if (lang === 'yue') {
+      s = hasText(a.yue_summary) ? a.yue_summary : (hasText(a.zh_summary) ? a.zh_summary : (a.summary || ''));
+    } else if (lang === 'en') {
+      s = hasText(a.summary) ? a.summary : (hasText(a.zh_summary) ? a.zh_summary : (a.yue_summary || ''));
+    } else {
+      s = hasText(a.zh_summary) ? a.zh_summary : (hasText(a.summary) ? a.summary : (a.yue_summary || ''));
+    }
+    s = s || '';
+    if (preview && s.length > preview) s = s.slice(0, preview) + '…';
+    return s;
+  }
+
+  function isMissingYue(article) {
+    return !article || !hasText(article.yue_title);
+  }
+
+  function timeAgo(iso) {
+    if (!iso) return '--';
+    var dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '--';
+    var diff = Math.floor((Date.now() - dt.getTime()) / 1000);
+    if (diff < 0) return t('time.just');
+    if (diff < 60) return diff < 5 ? t('time.just') : t('time.sec', { n: diff });
+    if (diff < 3600) return t('time.min', { n: Math.floor(diff / 60) });
+    if (diff < 86400) return t('time.hour', { n: Math.floor(diff / 3600) });
+    return t('time.day', { n: Math.floor(diff / 86400) });
+  }
+
+  function formatTime(iso) {
+    if (!iso) return '--';
+    var dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '--';
+    var lang = currentLang();
+    var locale = lang === 'en' ? 'en-US' : (lang === 'yue' ? 'zh-HK' : 'zh-CN');
+    try {
+      return dt.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      var hh = String(dt.getHours()).padStart(2, '0');
+      var mm = String(dt.getMinutes()).padStart(2, '0');
+      return hh + ':' + mm;
+    }
+  }
+
+  function formatUpdated(iso) {
+    if (!iso) return '--';
+    var dt = new Date(iso);
+    if (isNaN(dt.getTime())) return '--';
+    return t('time.updated', { time: formatTime(iso) });
+  }
+
+  applyHtmlLang(currentLang());
+
+  window.GN_I18N = {
+    LANGS: LANGS,
+    normalizeLang: normalizeLang,
+    currentLang: currentLang,
+    setLang: setLang,
+    t: t,
+    langLabel: langLabel,
+    pickTitle: pickTitle,
+    pickSummary: pickSummary,
+    timeAgo: timeAgo,
+    formatTime: formatTime,
+    formatUpdated: formatUpdated,
+    isMissingYue: isMissingYue,
+    STRINGS: STRINGS
+  };
+})();

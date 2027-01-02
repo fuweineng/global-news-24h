@@ -2,14 +2,25 @@
 (function () {
   'use strict';
 
-  const DATA_FILE = '/data/gov.json';
-  const PAGE_SIZE = 30;
-  const PROMO_GENRES = ['会议活动', '调研检查', '表彰荣誉'];
-  const GENRE_ORDER = ['政策文件', '通知公告', '表彰荣誉', '会议活动', '调研检查', '业务动态'];
-  const STORAGE_KEY = 'gov-hide-promo';
+  var DATA_FILE = '/data/gov.json';
+  var PAGE_SIZE = 30;
+  var PROMO_GENRES = ['会议活动', '调研检查', '表彰荣誉'];
+  var GENRE_ORDER = ['政策文件', '通知公告', '表彰荣誉', '会议活动', '调研检查', '业务动态'];
+  var GENRE_KEYS = {
+    '政策文件': 'policy',
+    '通知公告': 'notice',
+    '表彰荣誉': 'honor',
+    '会议活动': 'meeting',
+    '调研检查': 'inspection',
+    '业务动态': 'business'
+  };
+  var STORAGE_KEY = 'gov-hide-promo';
+  var I18N = window.GN_I18N;
+  var lang = I18N ? I18N.currentLang() : 'zh';
 
-  const state = {
+  var state = {
     all: [],
+    total: null,
     updated: null,
     region: null,
     genre: null,
@@ -18,22 +29,28 @@
     hidePromo: false,
     query: '',
     visible: PAGE_SIZE,
-    loading: false
+    loading: false,
+    error: false
   };
 
-  const $newsList = document.getElementById('news-list');
-  const $loading = document.getElementById('loading');
-  const $empty = document.getElementById('empty');
-  const $loadMore = document.getElementById('load-more');
-  const $main = document.getElementById('main-feed');
-  const $fab = document.getElementById('fab');
-  const $updateTime = document.getElementById('last-updated');
-  const $regionBar = document.getElementById('region-bar');
-  const $genreBar = document.getElementById('genre-bar');
-  const $catBar = document.getElementById('category-bar');
-  const $tagBar = document.getElementById('tag-bar');
-  const $hidePromo = document.getElementById('hide-promo');
-  const $query = document.getElementById('nh-query');
+  var $newsList = document.getElementById('news-list');
+  var $loading = document.getElementById('loading');
+  var $empty = document.getElementById('empty');
+  var $loadMore = document.getElementById('load-more');
+  var $main = document.getElementById('main-feed');
+  var $fab = document.getElementById('fab');
+  var $updateTime = document.getElementById('last-updated');
+  var $regionBar = document.getElementById('region-bar');
+  var $genreBar = document.getElementById('genre-bar');
+  var $catBar = document.getElementById('category-bar');
+  var $tagBar = document.getElementById('tag-bar');
+  var $hidePromo = document.getElementById('hide-promo');
+  var $query = document.getElementById('nh-query');
+  var $langSwitch = document.getElementById('lang-switch');
+
+  function t(key, vars) {
+    return I18N ? I18N.t(key, vars) : key;
+  }
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -41,13 +58,28 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function genreLabel(genre) {
+    var k = GENRE_KEYS[genre];
+    return k ? t('gov.genre.' + k) : genre;
+  }
+
   function shortDate(published) {
-    if (!published) return '日期未知';
-    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(published);
+    if (!published) return t('gov.date_unknown');
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(published);
     if (!m) return published;
-    const now = new Date();
-    const sameYear = String(now.getFullYear()) === m[1];
-    return sameYear ? `${Number(m[2])}月${Number(m[3])}日` : `${m[1]}-${m[2]}-${m[3]}`;
+    var now = new Date();
+    var sameYear = String(now.getFullYear()) === m[1];
+    if (lang === 'en') {
+      var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      if (!isNaN(d.getTime())) {
+        try {
+          return d.toLocaleDateString('en-US', sameYear
+            ? { month: 'short', day: 'numeric' }
+            : { year: 'numeric', month: 'short', day: 'numeric' });
+        } catch (e) { /* fallthrough */ }
+      }
+    }
+    return sameYear ? Number(m[2]) + '月' + Number(m[3]) + '日' : m[1] + '-' + m[2] + '-' + m[3];
   }
 
   function catClass(category) {
@@ -55,7 +87,7 @@
     return 'tag-gov';
   }
 
-  const GENRE_CLASS = {
+  var GENRE_CLASS = {
     '政策文件': 'tag-policy',
     '通知公告': 'tag-gov',
     '会议活动': 'tag-meeting',
@@ -75,7 +107,7 @@
     if (state.category && article.category !== state.category) return false;
     if (state.tag && !(article.tags || []).includes(state.tag)) return false;
     if (state.query) {
-      const haystack = [
+      var haystack = [
         article.title, article.summary, (article.tags || []).join(' '),
         article.category, article.genre || '', article.region_name || '',
         (article.sources || [article.source]).join(' ')
@@ -89,44 +121,79 @@
     return state.all.filter(matches);
   }
 
+  // ── Static texts ──────────────────────────────
+  function applyStaticTexts() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+    if (document.title !== undefined) {
+      document.title = t('gov.title') + ' — ' + t('gov.subtitle') + ' | ' + t('site.name');
+    }
+  }
+
+  function updateLangButtons() {
+    if (!$langSwitch) return;
+    $langSwitch.querySelectorAll('.lang-btn').forEach(function (btn) {
+      var active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function updateUpdated() {
+    if (!$updateTime) return;
+    if (!state.updated) {
+      $updateTime.textContent = '--:--';
+      return;
+    }
+    $updateTime.textContent = I18N ? I18N.formatUpdated(state.updated) : state.updated;
+  }
+
   function renderFeed() {
-    const list = filtered();
-    const visible = list.slice(0, state.visible);
+    if (state.error) return;
+    var list = filtered();
+    var visible = list.slice(0, state.visible);
 
     if (!visible.length) {
       $newsList.innerHTML = '';
       $empty.style.display = 'block';
-      $empty.textContent = state.all.length ? '没有符合条件的条目' : '暂无数据';
+      $empty.textContent = state.all.length ? t('gov.no_match') : t('gov.empty');
       $loadMore.style.display = 'none';
       return;
     }
     $empty.style.display = 'none';
 
-    $newsList.innerHTML = visible.map(a => {
-      const tags = (a.tags || []).slice(0, 6)
-        .map(t => `<span class="news-tag tag-default">${esc(t)}</span>`).join('');
-      const summary = a.summary ? `<div class="nh-summary">${esc(a.summary)}</div>` : '';
-      const genre = a.genre ? `<span class="news-tag ${GENRE_CLASS[a.genre] || 'tag-default'}" title="${esc((a.genre_hits || []).join('、'))}">${esc(a.genre)}</span>` : '';
-      const region = a.region_name ? `<span class="news-tag tag-region">${esc(shortRegion(a.region_name))}</span>` : '';
-      const atts = (a.attachments || []);
-      const attBox = atts.length ? `
-        <div class="nh-atts">
-          <span class="nh-atts-label">📎 附件</span>
-          ${atts.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`).join('')}
-        </div>` : '';
-      return `
-        <div class="news-item">
-          <div class="news-meta">
-            ${region}
-            <span class="news-tag ${catClass(a.category)}">${esc(a.category)}</span>
-            ${genre}
-            ${tags}
-            <span class="news-time">${esc(shortDate(a.published))}</span>
-          </div>
-          <a class="news-title" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a>
-          ${summary}
-          ${attBox}
-        </div>`;
+    $newsList.innerHTML = visible.map(function (a) {
+      var tags = (a.tags || []).slice(0, 6)
+        .map(function (tg) { return '<span class="news-tag tag-default">' + esc(tg) + '</span>'; }).join('');
+      var summary = a.summary ? '<div class="nh-summary">' + esc(a.summary) + '</div>' : '';
+      var genre = a.genre ? '<span class="news-tag ' + (GENRE_CLASS[a.genre] || 'tag-default') + '" title="' + esc((a.genre_hits || []).join('、')) + '">' + esc(genreLabel(a.genre)) + '</span>' : '';
+      var region = a.region_name ? '<span class="news-tag tag-region">' + esc(shortRegion(a.region_name)) + '</span>' : '';
+      var atts = (a.attachments || []);
+      var attBox = atts.length ? (
+        '<div class="nh-atts">' +
+          '<span class="nh-atts-label">📎 ' + esc(t('gov.attachments')) + '</span>' +
+          atts.map(function (f) { return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.name) + '</a>'; }).join('') +
+        '</div>') : '';
+      return (
+        '<div class="news-item">' +
+          '<div class="news-meta">' +
+            region +
+            '<span class="news-tag ' + catClass(a.category) + '">' + esc(a.category) + '</span>' +
+            genre +
+            tags +
+            '<span class="news-time">' + esc(shortDate(a.published)) + '</span>' +
+          '</div>' +
+          '<a class="news-title" href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + '</a>' +
+          summary +
+          attBox +
+        '</div>');
     }).join('');
 
     $loadMore.style.display = state.visible < list.length ? 'block' : 'none';
@@ -138,124 +205,163 @@
   };
 
   function chip(label, active, onClick) {
-    const btn = document.createElement('button');
+    var btn = document.createElement('button');
     btn.className = 'cat-chip' + (active ? ' active' : '');
     btn.textContent = label;
     btn.addEventListener('click', onClick);
     return btn;
   }
 
-  function buildChips() {
+  function buildChips(keepVisible) {
     $regionBar.innerHTML = '';
     $genreBar.innerHTML = '';
     $catBar.innerHTML = '';
     $tagBar.innerHTML = '';
-    state.visible = PAGE_SIZE;
+    if (!keepVisible) state.visible = PAGE_SIZE;
 
-    const regions = {};
-    state.all.forEach(a => {
-      const r = a.region_name || '其他';
+    var regions = {};
+    state.all.forEach(function (a) {
+      var r = a.region_name || t('gov.region_other');
       regions[r] = (regions[r] || 0) + 1;
     });
 
-    $regionBar.appendChild(chip('全部地区', state.region === null, () => {
+    $regionBar.appendChild(chip(t('gov.all_regions'), state.region === null, function () {
       state.region = null; buildChips(); renderFeed();
     }));
-    Object.entries(regions).sort((a, b) => b[1] - a[1]).forEach(([region, count]) => {
-      $regionBar.appendChild(chip(`${shortRegion(region)}(${count})`, state.region === region, () => {
+    Object.entries(regions).sort(function (a, b) { return b[1] - a[1]; }).forEach(function (entry) {
+      var region = entry[0], count = entry[1];
+      $regionBar.appendChild(chip(shortRegion(region) + '(' + count + ')', state.region === region, function () {
         state.region = region; buildChips(); renderFeed();
       }));
     });
 
-    const genres = {};
-    state.all.forEach(a => {
+    var genres = {};
+    state.all.forEach(function (a) {
       if (a.genre) genres[a.genre] = (genres[a.genre] || 0) + 1;
     });
 
-    $genreBar.appendChild(chip('全部体裁', state.genre === null, () => {
+    $genreBar.appendChild(chip(t('gov.all_genres'), state.genre === null, function () {
       state.genre = null; buildChips(); renderFeed();
     }));
-    const genreNames = Object.keys(genres).sort((a, b) => {
-      const ia = GENRE_ORDER.indexOf(a), ib = GENRE_ORDER.indexOf(b);
+    var genreNames = Object.keys(genres).sort(function (a, b) {
+      var ia = GENRE_ORDER.indexOf(a), ib = GENRE_ORDER.indexOf(b);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
     });
-    genreNames.forEach(genre => {
-      $genreBar.appendChild(chip(`${genre}(${genres[genre]})`, state.genre === genre, () => {
+    genreNames.forEach(function (genre) {
+      $genreBar.appendChild(chip(genreLabel(genre) + '(' + genres[genre] + ')', state.genre === genre, function () {
         state.genre = genre; buildChips(); renderFeed();
       }));
     });
 
-    const categories = {};
-    state.all.forEach(a => {
+    var categories = {};
+    state.all.forEach(function (a) {
       categories[a.category] = (categories[a.category] || 0) + 1;
     });
 
-    $catBar.appendChild(chip('全部栏目', state.category === null, () => {
+    $catBar.appendChild(chip(t('gov.all_categories'), state.category === null, function () {
       state.category = null; buildChips(); renderFeed();
     }));
-    Object.entries(categories).sort((a, b) => b[1] - a[1]).slice(0, 12).forEach(([cat, count]) => {
-      $catBar.appendChild(chip(`${cat}(${count})`, state.category === cat, () => {
+    Object.entries(categories).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 12).forEach(function (entry) {
+      var cat = entry[0], count = entry[1];
+      $catBar.appendChild(chip(cat + '(' + count + ')', state.category === cat, function () {
         state.category = cat; buildChips(); renderFeed();
       }));
     });
 
-    const tags = {};
-    state.all.forEach(a => (a.tags || []).forEach(t => {
-      tags[t] = (tags[t] || 0) + 1;
-    }));
+    var tags = {};
+    state.all.forEach(function (a) {
+      (a.tags || []).forEach(function (tg) {
+        tags[tg] = (tags[tg] || 0) + 1;
+      });
+    });
 
-    $tagBar.appendChild(chip('全部标签', state.tag === null, () => {
+    $tagBar.appendChild(chip(t('gov.all_tags'), state.tag === null, function () {
       state.tag = null; buildChips(); renderFeed();
     }));
-    Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 12).forEach(([tag, count]) => {
-      $tagBar.appendChild(chip(`${tag}(${count})`, state.tag === tag, () => {
-        state.tag = tag; buildChips(); renderFeed();
+    Object.entries(tags).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 12).forEach(function (entry) {
+      var tg = entry[0], count = entry[1];
+      $tagBar.appendChild(chip(tg + '(' + count + ')', state.tag === tg, function () {
+        state.tag = tg; buildChips(); renderFeed();
       }));
     });
   }
 
-  function renderStats(data) {
-    document.getElementById('stat-total').textContent = data.total || state.all.length;
-    const latest = state.all[0];
+  function renderStats() {
+    document.getElementById('stat-total').textContent =
+      state.total != null ? state.total : state.all.length;
+    var latest = state.all[0];
     document.getElementById('stat-latest').textContent = latest ? shortDate(latest.published) : '--';
   }
 
   async function loadNews() {
     if (state.loading) return;
     state.loading = true;
+    state.error = false;
     $loading.style.display = 'block';
+    $loading.textContent = t('ui.loading');
     try {
-      const resp = await fetch(DATA_FILE, { cache: 'no-cache' });
+      var resp = await fetch(DATA_FILE, { cache: 'no-cache' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
+      var data = await resp.json();
       state.all = data.articles || [];
+      state.total = data.total;
       state.updated = data.updated;
 
-      if (data.updated && $updateTime) {
-        const dt = new Date(data.updated);
-        $updateTime.textContent = dt.toLocaleString('zh-CN', {
-          month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
-        }) + ' 更新';
-      }
-
-      renderStats(data);
-      buildChips();
+      updateUpdated();
+      renderStats();
+      buildChips(true);
       renderFeed();
     } catch (e) {
       console.error('load nanhai:', e);
-      $newsList.innerHTML = '<div class="empty">加载失败，请刷新页面</div>';
+      state.error = true;
+      $newsList.innerHTML = '<div class="empty">' + esc(t('ui.load_failed')) + '</div>';
     } finally {
       state.loading = false;
       $loading.style.display = 'none';
     }
   }
 
+  function rerenderAll() {
+    applyStaticTexts();
+    updateLangButtons();
+    updateUpdated();
+    if (state.error) {
+      $newsList.innerHTML = '<div class="empty">' + esc(t('ui.load_failed')) + '</div>';
+      return;
+    }
+    if (state.all.length) {
+      renderStats();
+      buildChips(true);
+      renderFeed();
+    } else {
+      $empty.textContent = t('gov.empty');
+    }
+  }
+
+  function updateLangButtonsInit() {
+    updateLangButtons();
+  }
+
+  if ($langSwitch) {
+    $langSwitch.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!I18N) return;
+        lang = I18N.setLang(btn.dataset.lang);
+      });
+    });
+  }
+
+  window.addEventListener('gn-lang-change', function (e) {
+    lang = (e && e.detail) || (I18N ? I18N.currentLang() : 'zh');
+    rerenderAll();
+  });
+
   try {
     state.hidePromo = localStorage.getItem(STORAGE_KEY) === '1';
   } catch (e) { /* 隐私模式下忽略 */ }
   if ($hidePromo) {
     $hidePromo.checked = state.hidePromo;
-    $hidePromo.addEventListener('change', () => {
+    $hidePromo.addEventListener('change', function () {
       state.hidePromo = $hidePromo.checked;
       state.visible = PAGE_SIZE;
       try { localStorage.setItem(STORAGE_KEY, state.hidePromo ? '1' : '0'); } catch (e) {}
@@ -263,20 +369,20 @@
     });
   }
 
-  let queryTimer = null;
-  $query.addEventListener('input', () => {
+  var queryTimer = null;
+  $query.addEventListener('input', function () {
     clearTimeout(queryTimer);
-    queryTimer = setTimeout(() => {
+    queryTimer = setTimeout(function () {
       state.query = $query.value.trim().toLowerCase();
       state.visible = PAGE_SIZE;
       renderFeed();
     }, 150);
   });
 
-  $main.addEventListener('scroll', () => {
+  $main.addEventListener('scroll', function () {
     $fab.classList.toggle('show', $main.scrollTop > 200);
     if ($main.scrollTop + $main.clientHeight >= $main.scrollHeight - 150) {
-      const list = filtered();
+      var list = filtered();
       if (state.visible < list.length) {
         state.visible += PAGE_SIZE;
         renderFeed();
@@ -289,6 +395,10 @@
   };
 
   setInterval(loadNews, 600000);
+
+  lang = I18N ? I18N.currentLang() : 'zh';
+  applyStaticTexts();
+  updateLangButtonsInit();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadNews);

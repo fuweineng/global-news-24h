@@ -1,44 +1,45 @@
-// 全球 24h 新闻 — 中英双语信息流
+// 全球 24h 新闻 — 三语信息流（zh / yue / en）
 (function() {
   'use strict';
 
   const CDN_BASE = '/data/';
   const NEWS_FILE = CDN_BASE + 'news.json';
+  const TOPICS_FILE = CDN_BASE + 'topics.json';
   const PAGE_SIZE = 30;
-  const LANG_KEY = 'news.lang';
+  const I18N = window.GN_I18N;
 
   let allArticles = [];
+  let topics = [];
   let visibleCount = PAGE_SIZE;
   let activeCategory = null;
+  let searchQuery = '';
   let loading = false;
-  let lang = 'zh';
+  let lastUpdated = '';
+  let lang = I18N ? I18N.currentLang() : 'zh';
 
   const $newsList = document.getElementById('news-list');
   const $loading = document.getElementById('loading');
   const $empty = document.getElementById('empty');
   const $loadMore = document.getElementById('load-more');
+  const $loadMoreBtn = document.getElementById('load-more-btn');
   const $main = document.getElementById('main-feed');
   const $fab = document.getElementById('fab');
+  const $fabBtn = document.getElementById('fab-btn');
   const $updateTime = document.getElementById('last-updated');
   const $catBar = document.getElementById('category-bar');
   const $langSwitch = document.getElementById('lang-switch');
   const $footerSources = document.getElementById('footer-sources');
+  const $searchInput = document.getElementById('search-input');
+  const $topicsSection = document.getElementById('topics-section');
+  const $topicsTitle = document.getElementById('topics-title');
+  const $topicsList = document.getElementById('topics-list');
 
   // ── Helpers ────────────────────────────────────
-  function timeAgo(published) {
-    if (!published) return '--';
-    const dt = new Date(published);
-    if (isNaN(dt.getTime())) return '--';
-    const diff = Math.floor((Date.now() - dt.getTime()) / 1000);
-    if (diff < 0) return '刚刚';
-    if (diff < 60) return diff + '秒前';
-    if (diff < 3600) return Math.floor(diff / 60) + '分钟前';
-    if (diff < 86400) return Math.floor(diff / 3600) + '小时前';
-    return Math.floor(diff / 86400) + '天前';
+  function t(key, vars) {
+    return I18N ? I18N.t(key, vars) : key;
   }
 
   // 含 2 个以上汉字即视为已有中文标题
-  // （中英混排标题里英文品牌名很长，按占比判定会把正常译文误判为未翻译）
   function isChinese(s) {
     if (!s || typeof s !== 'string') return false;
     let cjk = 0;
@@ -49,26 +50,28 @@
     return false;
   }
 
+  function hasText(s) {
+    return typeof s === 'string' && s.trim() !== '';
+  }
+
   function tagClass(cat) {
     const map = {
       world: 'tag-world', politics: 'tag-politics',
       business: 'tag-business', finance: 'tag-finance',
       technology: 'tag-technology', science: 'tag-science',
       health: 'tag-health', sports: 'tag-sports',
-      entertainment: 'tag-entertainment', asia: 'tag-asia'
+      entertainment: 'tag-entertainment', asia: 'tag-asia',
+      china: 'tag-china', europe: 'tag-europe',
+      startups: 'tag-startups', culture: 'tag-culture',
+      society: 'tag-society', life: 'tag-life'
     };
     return map[cat] || 'tag-default';
   }
 
   function tagLabel(cat) {
-    const map = {
-      world: '国际', politics: '政治', business: '商业',
-      finance: '财经', technology: '科技', science: '科学',
-      health: '健康', sports: '体育', entertainment: '娱乐',
-      asia: '亚洲', china: '中国', europe: '欧洲',
-      startups: '创业'
-    };
-    return map[cat] || cat;
+    const key = 'cat.' + cat;
+    const label = t(key);
+    return label === key ? (cat || '') : label;
   }
 
   function esc(s) {
@@ -77,15 +80,55 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function timeAgo(iso) {
+    return I18N ? I18N.timeAgo(iso) : '--';
+  }
+
+  // ── Static texts ──────────────────────────────
+  function applyStaticTexts() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
+    });
+    if (document.title !== undefined) {
+      document.title = t('site.name') + ' — ' + t('site.subtitle');
+    }
+  }
+
+  // ── Search + filter ───────────────────────────
+  function matchesQuery(art, q) {
+    if (!q) return true;
+    const needle = q.toLowerCase();
+    const fields = [
+      I18N ? I18N.pickTitle(art) : art.zh_title,
+      art.title, art.zh_title, art.yue_title,
+      art.summary, art.zh_summary, art.yue_summary,
+      art.source
+    ];
+    for (let i = 0; i < fields.length; i++) {
+      const f = fields[i];
+      if (typeof f === 'string' && f.toLowerCase().indexOf(needle) !== -1) return true;
+    }
+    return false;
+  }
+
   function getFiltered() {
     let list = [...allArticles];
     if (activeCategory) {
       list = list.filter(a => a.category === activeCategory);
     }
+    if (searchQuery) {
+      list = list.filter(a => matchesQuery(a, searchQuery));
+    }
     return list.reverse(); // newest first
   }
 
-  // ── Render ────────────────────────────────────
+  // ── Render feed ───────────────────────────────
   function renderFeed() {
     const sorted = getFiltered();
     const visible = sorted.slice(0, visibleCount);
@@ -93,6 +136,7 @@
     if (visible.length === 0) {
       $newsList.innerHTML = '';
       $empty.style.display = 'block';
+      $empty.textContent = searchQuery ? t('ui.search_empty') : t('ui.empty');
       $loadMore.style.display = 'none';
       return;
     }
@@ -100,27 +144,46 @@
 
     $newsList.innerHTML = visible.map(art => {
       const origTitle = art.title || art.zh_title || '';
+      let titleText = I18N ? I18N.pickTitle(art) : (art.zh_title || origTitle);
       let titleHtml;
       let summaryHtml = '';
 
       if (lang === 'en') {
-        titleHtml = esc(origTitle || '--');
-      } else if (isChinese(art.zh_title)) {
-        titleHtml = esc(art.zh_title);
+        titleHtml = esc(titleText || '--');
+      } else if (lang === 'yue') {
+        if (hasText(art.yue_title)) {
+          titleHtml = esc(titleText);
+        } else {
+          // 缺粤语译文：回退中文并标注 ·中
+          titleHtml = esc(titleText || origTitle || '--') +
+            `<span class="lang-fallback" title="${esc(t('ui.no_translation'))}">·中</span>`;
+        }
       } else {
-        // 无可用中文标题：如实展示原文，并标注 ·EN
-        titleHtml = esc(origTitle || '--') +
-          '<span class="lang-fallback" title="该条暂无中文译文">·EN</span>';
+        // zh
+        if (isChinese(art.zh_title)) {
+          titleHtml = esc(titleText);
+        } else {
+          titleHtml = esc(origTitle || '--') +
+            `<span class="lang-fallback" title="${esc(t('ui.no_translation'))}">·EN</span>`;
+        }
       }
 
-      if (lang === 'zh' && isChinese(art.zh_summary)) {
-        summaryHtml = `<div class="news-summary">${esc(art.zh_summary)}</div>`;
+      let summary = '';
+      if (lang === 'en') {
+        summary = hasText(art.summary) ? art.summary : '';
+      } else if (lang === 'yue') {
+        summary = hasText(art.yue_summary) ? art.yue_summary : (hasText(art.zh_summary) ? art.zh_summary : '');
+      } else {
+        summary = hasText(art.zh_summary) ? art.zh_summary : '';
+      }
+      if (hasText(summary)) {
+        summaryHtml = `<div class="news-summary">${esc(summary)}</div>`;
       }
 
       return `
         <a class="news-item" href="${esc(art.link)}" target="_blank" rel="noopener">
           <div class="news-meta">
-            <span class="news-tag ${tagClass(art.category)}">${tagLabel(art.category)}</span>
+            <span class="news-tag ${tagClass(art.category)}">${esc(tagLabel(art.category))}</span>
             <span class="news-source">${esc(art.source)}</span>
             <span class="news-time">${timeAgo(art.published)}</span>
           </div>
@@ -133,19 +196,52 @@
     $loadMore.style.display = visibleCount < sorted.length ? 'block' : 'none';
   }
 
-  // ── Language switch ──────────────────────────
-  function readLang() {
+  // ── Topics ────────────────────────────────────
+  function renderTopics() {
+    if (!$topicsSection || !$topicsList) return;
+    if (!$topics || topics.length === 0) {
+      $topicsSection.hidden = true;
+      $topicsList.innerHTML = '';
+      return;
+    }
+    $topicsSection.hidden = false;
+    if ($topicsTitle) $topicsTitle.textContent = t('ui.topics');
+
+    const shown = topics.slice(0, 5);
+    $topicsList.innerHTML = shown.map(topic => {
+      const title = I18N ? I18N.pickTitle(topic) : (topic.zh_title || topic.title || '');
+      const nSources = typeof topic.source_count === 'number' ? topic.source_count : (Array.isArray(topic.sources) ? topic.sources.length : 0);
+      const nArticles = typeof topic.article_count === 'number' ? topic.article_count : (Array.isArray(topic.articles) ? topic.articles.length : 0);
+      const cat = topic.category ? `<span class="news-tag ${tagClass(topic.category)}">${esc(tagLabel(topic.category))}</span>` : '';
+      return `
+        <a class="topic-card" href="/topic/${esc(topic.id)}">
+          <div class="topic-card-title">${esc(title)}</div>
+          <div class="topic-meta">
+            ${cat}
+            <span>${esc(t('ui.sources_count', { n: nSources }))}</span>
+            <span>${esc(t('ui.count', { n: nArticles }))}</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  async function loadTopics() {
+    if (!$topicsSection) return;
     try {
-      const saved = localStorage.getItem(LANG_KEY);
-      if (saved === 'zh' || saved === 'en') return saved;
-    } catch (e) { /* 隐私模式等场景忽略 */ }
-    return 'zh';
+      const resp = await fetch(TOPICS_FILE, { cache: 'no-cache' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      topics = Array.isArray(data.topics) ? data.topics : [];
+      renderTopics();
+    } catch (e) {
+      // 404 或失败：静默隐藏
+      topics = [];
+      if ($topicsSection) $topicsSection.hidden = true;
+    }
   }
 
-  function saveLang(value) {
-    try { localStorage.setItem(LANG_KEY, value); } catch (e) { /* 忽略 */ }
-  }
-
+  // ── Language switch ──────────────────────────
   function updateLangButtons() {
     if (!$langSwitch) return;
     $langSwitch.querySelectorAll('.lang-btn').forEach(btn => {
@@ -155,21 +251,43 @@
     });
   }
 
-  function setLang(value) {
-    if (value !== 'zh' && value !== 'en') return;
-    lang = value;
-    saveLang(value);
+  function updateUpdateTime() {
+    if (!$updateTime) return;
+    if (!lastUpdated) {
+      $updateTime.textContent = '--:--';
+      return;
+    }
+    $updateTime.textContent = I18N ? I18N.formatUpdated(lastUpdated) : lastUpdated;
+  }
+
+  function rerenderAll() {
+    applyStaticTexts();
     updateLangButtons();
-    renderFeed(); // 复用当前分类与 visibleCount，不重新请求
+    updateUpdateTime();
+    initCategories();
+    renderTopics();
+    renderFeed();
+    updateFooterSources();
+  }
+
+  function switchLang(value) {
+    if (!I18N) return;
+    lang = I18N.setLang(value);
   }
 
   function initLangSwitch() {
     if (!$langSwitch) return;
     $langSwitch.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+      btn.addEventListener('click', () => switchLang(btn.dataset.lang));
     });
     updateLangButtons();
   }
+
+  window.addEventListener('gn-lang-change', e => {
+    const detail = e && e.detail;
+    if (detail) lang = detail;
+    rerenderAll();
+  });
 
   // ── Footer sources ───────────────────────────
   function updateFooterSources() {
@@ -181,17 +299,25 @@
     });
     const names = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
     if (!allArticles.length || names.length === 0) {
-      $footerSources.textContent = '数据来源: --';
+      $footerSources.textContent = t('ui.sources', { list: '--' });
       return;
     }
-    $footerSources.textContent = '数据来源: ' +
-      names.slice(0, 8).join(' · ') + ' 等 ' + names.length + ' 家';
+    const top = names.slice(0, 8).join(' · ');
+    let list = top;
+    if (names.length > 8) {
+      list = top + ' ' + t('ui.sources_more', { n: names.length - 8 });
+    }
+    $footerSources.textContent = t('ui.sources', { list });
   }
 
   window.loadMore = function() {
     visibleCount += PAGE_SIZE;
     renderFeed();
   };
+
+  if ($loadMoreBtn) {
+    $loadMoreBtn.addEventListener('click', window.loadMore);
+  }
 
   // ── Category filter ──────────────────────────
   function initCategories() {
@@ -202,17 +328,15 @@
     });
     const entries = Object.entries(cats).sort((a, b) => b[1] - a[1]);
 
-    // 刷新数据后重建，避免重复追加；保留当前筛选
     $catBar.innerHTML = '';
     if (activeCategory && !cats[activeCategory]) activeCategory = null;
 
-    // "全部" chip
     const allChip = document.createElement('button');
     allChip.className = 'cat-chip' + (activeCategory ? '' : ' active');
-    allChip.textContent = '全部';
+    allChip.textContent = t('ui.all');
     allChip.dataset.cat = '';
     allChip.addEventListener('click', () => {
-      document.querySelectorAll('.cat-chip').forEach(el => el.classList.remove('active'));
+      $catBar.querySelectorAll('.cat-chip').forEach(el => el.classList.remove('active'));
       allChip.classList.add('active');
       activeCategory = null;
       visibleCount = PAGE_SIZE;
@@ -226,7 +350,7 @@
       chip.textContent = `${tagLabel(cat)}(${count})`;
       chip.dataset.cat = cat;
       chip.addEventListener('click', () => {
-        document.querySelectorAll('.cat-chip').forEach(el => el.classList.remove('active'));
+        $catBar.querySelectorAll('.cat-chip').forEach(el => el.classList.remove('active'));
         chip.classList.add('active');
         activeCategory = cat;
         visibleCount = PAGE_SIZE;
@@ -236,11 +360,21 @@
     });
   }
 
+  // ── Search ───────────────────────────────────
+  if ($searchInput) {
+    $searchInput.addEventListener('input', () => {
+      searchQuery = $searchInput.value.trim();
+      visibleCount = PAGE_SIZE;
+      renderFeed();
+    });
+  }
+
   // ── Load ─────────────────────────────────────
   async function loadNews() {
     if (loading) return;
     loading = true;
     $loading.style.display = 'block';
+    $loading.textContent = t('ui.loading');
     try {
       const resp = await fetch(NEWS_FILE, { cache: 'no-cache' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -248,12 +382,9 @@
       allArticles = data.articles || [];
       visibleCount = PAGE_SIZE;
 
-      // Update time
-      if (data.updated && $updateTime) {
-        try {
-          const dt = new Date(data.updated);
-          $updateTime.textContent = dt.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) + ' 更新';
-        } catch { $updateTime.textContent = '--:-- 更新'; }
+      if (data.updated) {
+        lastUpdated = data.updated;
+        updateUpdateTime();
       }
 
       initCategories();
@@ -261,7 +392,9 @@
       updateFooterSources();
     } catch (e) {
       console.error('loadNews:', e);
-      $newsList.innerHTML = '<div class="empty">加载失败，请刷新页面</div>';
+      $loading.style.display = 'none';
+      $newsList.innerHTML = `<div class="empty">${esc(t('ui.load_failed'))}</div>`;
+      $loadMore.style.display = 'none';
     } finally {
       loading = false;
       $loading.style.display = 'none';
@@ -285,16 +418,22 @@
     $main.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  if ($fabBtn) {
+    $fabBtn.addEventListener('click', window.scrollToTop);
+  }
+
   // ── Auto refresh every 5 min ───────────────
-  setInterval(() => { loadNews(); }, 300000);
+  setInterval(() => { loadNews(); loadTopics(); }, 300000);
 
   // ── Boot ───────────────────────────────────
-  lang = readLang();
+  lang = I18N ? I18N.currentLang() : 'zh';
+  applyStaticTexts();
   initLangSwitch();
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadNews);
+    document.addEventListener('DOMContentLoaded', () => { loadNews(); loadTopics(); });
   } else {
     loadNews();
+    loadTopics();
   }
 })();

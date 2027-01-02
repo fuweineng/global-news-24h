@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="政务公开">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/gov.css">
 </head>
@@ -22,23 +23,38 @@
   <header class="header">
     <div class="header-inner">
       <div class="header-left">
-        <span class="header-logo">🏛 政务公开</span>
-        <span class="header-subtitle">佛山五区 · 广州</span>
+        <span class="header-logo">🏛 <span data-i18n="gov.title">政务公开</span></span>
+        <span class="header-subtitle" data-i18n="gov.subtitle">佛山五区 · 广州</span>
       </div>
       <div class="header-right">
-        <a class="nav-link" href="index.html">全球24h</a>
-        <a class="nav-link" href="signal.html" title="情报">🛰 情报</a>
-        <a class="nav-link" href="weather.html" title="众包气象">🌡 气象</a>
-        <a class="nav-link" href="audit.html" title="内容质量审计">审计</a>
-        <span class="update-time" id="last-updated">--:-- 更新</span>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="显示语言">
+          <button type="button" data-lang="zh" class="lang-btn active" aria-pressed="true">中文</button>
+          <button type="button" data-lang="yue" class="lang-btn" aria-pressed="false">粵</button>
+          <button type="button" data-lang="en" class="lang-btn" aria-pressed="false">EN</button>
+        </div>
+        <span class="update-time" id="last-updated">--:--</span>
       </div>
     </div>
   </header>
 
+  <!-- SITE NAV -->
+  <nav class="site-nav" aria-label="站点导航">
+    <div class="site-nav-inner">
+      <a class="site-nav-link" href="index.html" data-i18n="nav.home">要闻</a>
+      <a class="site-nav-link" href="daily.html" data-i18n="nav.daily">早报</a>
+      <a class="site-nav-link" href="rank.html" data-i18n="nav.rank">排行</a>
+      <a class="site-nav-link" href="gz.html" data-i18n="nav.gz">广州24h</a>
+      <a class="site-nav-link active" href="gov.html" data-i18n="nav.gov">政务</a>
+      <a class="site-nav-link" href="weather.html" data-i18n="nav.weather">气象</a>
+      <a class="site-nav-link" href="signal.html" data-i18n="nav.signal">情报</a>
+      <a class="site-nav-link" href="audit.html" data-i18n="nav.audit">审计</a>
+    </div>
+  </nav>
+
   <!-- SEARCH -->
   <div class="nh-search">
-    <input id="nh-query" type="search" placeholder="搜索标题 / 摘要 / 标签 / 地区" autocomplete="off">
-    <label class="nh-toggle"><input id="hide-promo" type="checkbox"> 隐藏会议 / 调研 / 表彰类</label>
+    <input id="nh-query" type="search" placeholder="搜索标题 / 摘要 / 标签 / 地区" data-i18n-placeholder="gov.search_placeholder" autocomplete="off">
+    <label class="nh-toggle"><input id="hide-promo" type="checkbox"> <span data-i18n="gov.hide_promo">隐藏会议 / 调研 / 表彰类</span></label>
   </div>
 
   <!-- FILTER -->
@@ -52,28 +68,34 @@
   <!-- LIST -->
   <main class="main" id="main-feed">
     <section class="nh-stats" id="nh-stats">
-      <div class="nh-stat"><span class="nh-stat-num" id="stat-total">--</span><span class="nh-stat-label">条目</span></div>
-      <div class="nh-stat"><span class="nh-stat-num" id="stat-latest">--</span><span class="nh-stat-label">最新一条</span></div>
+      <div class="nh-stat"><span class="nh-stat-num" id="stat-total">--</span><span class="nh-stat-label" data-i18n="gov.stat_total">条目</span></div>
+      <div class="nh-stat"><span class="nh-stat-num" id="stat-latest">--</span><span class="nh-stat-label" data-i18n="gov.stat_latest">最新一条</span></div>
     </section>
     <div id="news-list"></div>
-    <div class="loading" id="loading">加载中...</div>
-    <div class="empty" id="empty" style="display:none">暂无数据</div>
+    <div class="loading" id="loading" data-i18n="ui.loading">加载中…</div>
+    <div class="empty" id="empty" style="display:none" data-i18n="gov.empty">暂无数据</div>
     <div class="load-more" id="load-more" style="display:none">
-      <button onclick="loadMore()">加载更多</button>
+      <button onclick="loadMore()" data-i18n="ui.load_more">加载更多</button>
     </div>
   </main>
 
   <!-- FOOTER -->
   <footer class="footer">
-    <span>数据来源: 佛山市南海区 / 顺德区 / 禅城区 / 三水区 / 高明区人民政府网 · 广州市人民政府网 · 广东省政务搜索 · <a href="data/gov.json" target="_blank" rel="noopener">gov.json</a></span>
+    <span><span data-i18n="gov.sources_label">数据来源</span>: 佛山市南海区 / 顺德区 / 禅城区 / 三水区 / 高明区人民政府网 · 广州市人民政府网 · 广东省政务搜索 · <a href="data/gov.json" target="_blank" rel="noopener">gov.json</a></span>
   </footer>
 </div>
 
 <!-- FAB -->
 <div class="fab" id="fab">
-  <button class="fab-btn" onclick="scrollToTop()" title="回到顶部">↑</button>
+  <button class="fab-btn" onclick="scrollToTop()" title="回到顶部" data-i18n-title="ui.back_top">↑</button>
 </div>
 
+<script src="js/i18n.js"></script>
 <script src="js/gov.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+}
+</script>
 </body>
 </html>

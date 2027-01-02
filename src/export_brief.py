@@ -137,6 +137,16 @@ def bigrams(t: str) -> set[str]:
     return {zh[i:i + 2] for i in range(len(zh) - 1)}
 
 
+def is_chinese(text: str) -> bool:
+    """判断是否为中文文本：至少含 2 个汉字且汉字占比 >= 0.25。"""
+    t = (text or "").strip()
+    if not t:
+        return False
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", t))
+    visible = len(re.sub(r"\s", "", t))
+    return cjk >= 2 and visible > 0 and cjk / visible >= 0.25
+
+
 # 相对时间必须落成绝对日期（2026-11-16 用户抓到的 bug）：
 # 11-16 的稿写「流星雨之王后天凌晨迎来极大」，第二天早上（11-17）照读「后天」，
 # 观众听到的「后天」其实是 11-19 —— 差咗两日，等于报错。
@@ -183,10 +193,20 @@ def pick(articles: list[dict], now: dt.datetime, window_h: float, limit: int) ->
                 _time = when.astimezone(dt.timezone(dt.timedelta(hours=8))).strftime("%H:%M")
             except Exception:
                 _time = ""
+        zh_title = (a.get("zh_title") or "").strip()
+        yue_title = (a.get("yue_title") or "").strip()
+        zh_summary = (a.get("zh_summary") or "").strip()
+        yue_summary = (a.get("yue_summary") or "").strip()
+        # brief 优先中文摘要（非空且是中文），否则用中文标题，绝不落英文原文
+        brief_text = zh_summary if is_chinese(zh_summary) else (zh_title or title)
         pool.append({
             "id": str(abs(hash(str(_id))) % (10 ** 12)),
             "title": title, "full_title": title,
-            "brief": (a.get("zh_summary") or a.get("summary") or "").strip(),
+            "zh_title": zh_title,
+            "yue_title": yue_title,
+            "zh_summary": zh_summary,
+            "yue_summary": yue_summary,
+            "brief": brief_text.strip(),
             "source": a.get("source", ""), "time": _time,
             "published": published,
             "url": a.get("link") or a.get("url", ""),

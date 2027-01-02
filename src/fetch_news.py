@@ -14,10 +14,14 @@ import urllib.request
 import urllib.parse
 import urllib.error
 import re
+from concurrent.futures import ThreadPoolExecutor, wait
 
 MYMEMORY_API = "https://api.mymemory.translated.net/get"
 CACHE_FILE = Path('data/news_cache.json')
 NEWS_FILE = Path('data/news.json')
+# 注意：data/fetch_failures.json 已被 fetch_nanhai.py 用作 dict 形态的失败缓存，
+# 为避免互相覆盖，国际新闻源的失败记录单独写 data/news_fetch_failures.json。
+FAILURES_FILE = Path('data/news_fetch_failures.json')
 
 # ── 抓取规模控制 ─────────────────────────────────────
 MAX_PER_SOURCE = 6   # 每源最多取几条（源多了以后优先保证来源多样性）
@@ -29,7 +33,9 @@ TRANSLATE_MAX_CHARS = 150000 # 单轮送进翻译 API 的字符上限，防止�
 COVERAGE_TARGET = 0.90       # 中文标题覆盖率告警阈值
 TRANSLATE_RETRY_DELAYS = (0.5, 1.5, 4.0)  # 失败重试的指数退避
 MYMEMORY_QUOTA_MARK = 'MYMEMORY WARNING'
-RSS_TIMEOUT = 15  # 单个 RSS 源的抓取超时（秒），防止挂起源拖住整个 CI
+RSS_TIMEOUT = int(os.environ.get('RSS_TIMEOUT', '8'))  # 单个 RSS 源的抓取超时（秒），可用环境变量覆盖
+FETCH_WORKERS = max(1, int(os.environ.get('FETCH_WORKERS', '12')))  # 并发抓取线程数
+FETCH_BUDGET = float(os.environ.get('FETCH_BUDGET', '300'))  # 整轮抓取总预算（秒），超时不再等剩余源
 
 # 本轮运行态：额度/预算耗尽后不再发起请求，避免 CI 被重试拖死
 TRANSLATE_STATE = {
@@ -623,6 +629,64 @@ def parse_feed(rss_url):
         raw = resp.read()
     return feedparser.parse(raw)
 
+def _save_fetch_failures(failures):
+    """写本轮失败源清单（成功轮也写，failures 为空数组）。"""
+    try:
+        FAILURES_FILE.parent.mkdir(exist_ok=True)
+        payload = {
+            'updated': datetime.now(timezone.utc).isoformat(),
+            'failures': failures,
+        }
+        with open(FAILURES_FILE, 'w', encoding='utf-8') as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"⚠️ 写失败源清单失败：{type(e).__name__}: {e}")
+
+def _build_articles_for_source(source, feed, cached_ids, seen_normalized, new_articles):
+    """按原有顺序/字段逻辑，把单个源的 feed 条目转成文章（只在主线程调用）。"""
+    if not feed.entries:
+        print(f"⚠️ {source['name']} 无条目：{source['rss']}")
+    for entry in feed.entries[:MAX_PER_SOURCE]:
+        article_id = hashlib.md5(f"{source['id']}-{entry.title}".encode()).hexdigest()[:12]
+
+        if article_id in cached_ids:
+            continue
+
+        raw_title = clean_text(entry.title)
+        raw_summary = clean_text(entry.get('summary', ''))
+        normalized = normalize_title(raw_title)
+        if normalized in seen_normalized:
+            print(f"  ⚠️ 跳过重复：{raw_title[:40]}...")
+            continue
+        seen_normalized.add(normalized)
+
+        try:
+            published_iso, published_raw = parse_published(entry)
+            time_str = (datetime.fromisoformat(published_iso).strftime('%H:%M')
+                        if published_iso else '--:--')
+        except Exception:
+            published_iso, published_raw = None, clean_text(entry.get('published', ''))
+            time_str = '--:--'
+
+        article = {
+            'id': article_id,
+            'title': raw_title,
+            'link': entry.link,
+            'published': published_iso,
+            'time': time_str,
+            'source': source['name'],
+            'summary': clip_to_sentence(raw_summary),
+            'category': source['categories'][0] if source.get('categories') else 'world',
+            'original_lang': source.get('language', 'en'),
+            'priority': source.get('priority', 2),
+            'zh_title': '',
+            'zh_summary': '',
+            'one_line': ''
+        }
+        if published_iso is None and published_raw:
+            article['published_raw'] = published_raw
+        new_articles.append(article)
+
 def fetch_news():
     sources_file = Path('src/sources.json')
     if not sources_file.exists():
@@ -640,58 +704,73 @@ def fetch_news():
 
     new_articles = []
     seen_normalized = set()
-    print(f"📰 抓取 {len(sources)} 个源（缓存已有 {len(cached_articles)} 篇）...")
+    failures = []
+    started_at = time.monotonic()
+    deadline = started_at + FETCH_BUDGET
+    print(f"📰 抓取 {len(sources)} 个源（缓存已有 {len(cached_articles)} 篇，"
+          f"并发 {FETCH_WORKERS}，单源超时 {RSS_TIMEOUT}s，总预算 {FETCH_BUDGET:g}s）...")
 
-    for source in sources:
+    executor = ThreadPoolExecutor(max_workers=FETCH_WORKERS, thread_name_prefix='rss')
+    index_by_future = {}
+    done = set()
+    not_done = set()
+    try:
+        for idx, source in enumerate(sources):
+            fut = executor.submit(parse_feed, source['rss'])
+            index_by_future[fut] = idx
+        remaining = max(0.0, deadline - time.monotonic())
+        done, not_done = wait(set(index_by_future.keys()), timeout=remaining)
+    finally:
+        for fut in index_by_future:
+            if fut not in done:
+                fut.cancel()
+        # 不等未完成的慢源；取消仍在排队的任务
+        executor.shutdown(wait=False, cancel_futures=True)
+
+    done_index = {index_by_future[f]: f for f in done}
+    success_count = 0
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for idx, source in enumerate(sources):
+        fut = done_index.get(idx)
+        if fut is None:
+            err = f"fetch budget exceeded ({FETCH_BUDGET:g}s) or not completed"
+            print(f"⚠️ {source['name']} 失败：{err}")
+            failures.append({
+                'name': source.get('name', ''),
+                'rss': source.get('rss', ''),
+                'error': err,
+                'at': now_iso,
+            })
+            continue
+        exc = fut.exception()
+        if exc is not None:
+            err = f"{type(exc).__name__}: {exc}"
+            print(f"⚠️ {source['name']} 失败：{err}")
+            failures.append({
+                'name': source.get('name', ''),
+                'rss': source.get('rss', ''),
+                'error': err,
+                'at': now_iso,
+            })
+            continue
         try:
-            feed = parse_feed(source['rss'])
-            if not feed.entries:
-                print(f"⚠️ {source['name']} 无条目：{source['rss']}")
-            for entry in feed.entries[:MAX_PER_SOURCE]:
-                article_id = hashlib.md5(f"{source['id']}-{entry.title}".encode()).hexdigest()[:12]
-
-                if article_id in cached_ids:
-                    continue
-
-                raw_title = clean_text(entry.title)
-                raw_summary = clean_text(entry.get('summary', ''))
-                normalized = normalize_title(raw_title)
-                if normalized in seen_normalized:
-                    print(f"  ⚠️ 跳过重复：{raw_title[:40]}...")
-                    continue
-                seen_normalized.add(normalized)
-
-                try:
-                    published_iso, published_raw = parse_published(entry)
-                    time_str = (datetime.fromisoformat(published_iso).strftime('%H:%M')
-                                if published_iso else '--:--')
-                except Exception:
-                    published_iso, published_raw = None, clean_text(entry.get('published', ''))
-                    time_str = '--:--'
-
-                article = {
-                    'id': article_id,
-                    'title': raw_title,
-                    'link': entry.link,
-                    'published': published_iso,
-                    'time': time_str,
-                    'source': source['name'],
-                    'summary': clip_to_sentence(raw_summary),
-                    'category': source['categories'][0] if source.get('categories') else 'world',
-                    'original_lang': source.get('language', 'en'),
-                    'priority': source.get('priority', 2),
-                    'zh_title': '',
-                    'zh_summary': '',
-                    'one_line': ''
-                }
-                if published_iso is None and published_raw:
-                    article['published_raw'] = published_raw
-                new_articles.append(article)
+            _build_articles_for_source(source, fut.result(), cached_ids,
+                                       seen_normalized, new_articles)
+            success_count += 1
         except Exception as e:
-            print(f"⚠️ {source['name']} 失败：{e}")
-        time.sleep(0.2)
+            err = f"{type(e).__name__}: {e}"
+            print(f"⚠️ {source['name']} 失败：{err}")
+            failures.append({
+                'name': source.get('name', ''),
+                'rss': source.get('rss', ''),
+                'error': err,
+                'at': now_iso,
+            })
 
-    print(f"✅ 本轮新抓 {len(new_articles)} 篇（缓存 {len(cached_articles)} 篇）")
+    _save_fetch_failures(failures)
+    elapsed = time.monotonic() - started_at
+    print(f"✅ 本轮抓取完成：成功 {success_count} 源 / 失败 {len(failures)} 源 / "
+          f"耗时 {elapsed:.1f}s / 新文章 {len(new_articles)} 篇（缓存 {len(cached_articles)} 篇）")
     return new_articles, cached_articles
 
 def load_cache():

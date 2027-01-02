@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="情报">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/signal.css">
 </head>
@@ -21,17 +22,32 @@
   <header class="header">
     <div class="header-inner">
       <div class="header-left">
-        <span class="header-logo">🛰 情报</span>
-        <span class="header-subtitle">原始信息 · 来源链接</span>
+        <span class="header-logo">🛰 <span data-i18n="signal.title">情报</span></span>
+        <span class="header-subtitle" data-i18n="signal.subtitle">原始信息 · 来源链接</span>
       </div>
       <div class="header-right">
-        <a class="nav-link" href="index.html">全球24h</a>
-        <a class="nav-link" href="gov.html">政务公开</a>
-        <a class="nav-link" href="weather.html" title="众包气象">🌡 气象</a>
-        <span class="update-time" id="last-updated">--:-- 更新</span>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="显示语言">
+          <button type="button" data-lang="zh" class="lang-btn active" aria-pressed="true">中文</button>
+          <button type="button" data-lang="yue" class="lang-btn" aria-pressed="false">粵</button>
+          <button type="button" data-lang="en" class="lang-btn" aria-pressed="false">EN</button>
+        </div>
+        <span class="update-time" id="last-updated">--:--</span>
       </div>
     </div>
   </header>
+
+  <nav class="site-nav" aria-label="站点导航">
+    <div class="site-nav-inner">
+      <a class="site-nav-link" href="index.html" data-i18n="nav.home">要闻</a>
+      <a class="site-nav-link" href="daily.html" data-i18n="nav.daily">早报</a>
+      <a class="site-nav-link" href="rank.html" data-i18n="nav.rank">排行</a>
+      <a class="site-nav-link" href="gz.html" data-i18n="nav.gz">广州24h</a>
+      <a class="site-nav-link" href="gov.html" data-i18n="nav.gov">政务</a>
+      <a class="site-nav-link" href="weather.html" data-i18n="nav.weather">气象</a>
+      <a class="site-nav-link active" href="signal.html" data-i18n="nav.signal">情报</a>
+      <a class="site-nav-link" href="audit.html" data-i18n="nav.audit">审计</a>
+    </div>
+  </nav>
 
   <div class="sg-stats" id="sg-stats"></div>
 
@@ -40,11 +56,11 @@
   </nav>
 
   <main class="main" id="sg-main">
-    <div class="loading" id="sg-loading">加载中…</div>
+    <div class="loading" id="sg-loading" data-i18n="ui.loading">加载中…</div>
   </main>
 
   <section class="sg-sources">
-    <h3>信息源状态</h3>
+    <h3 data-i18n="signal.sources_title">信息源状态</h3>
     <div id="sg-sources"></div>
     <p class="sg-disclaimer" id="sg-disclaimer"></p>
   </section>
@@ -54,6 +70,12 @@
   </footer>
 </div>
 
+<script src="js/i18n.js"></script>
 <script src="js/signal.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+}
+</script>
 </body>
 </html>
