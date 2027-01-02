@@ -1134,7 +1134,7 @@ export default {
     //   /daily/YYYY-MM-DD    → /daily.html?date=YYYY-MM-DD
     const topicMatch = url.pathname.match(/^\/topic\/([^/]+)\/?$/);
     if (topicMatch && (request.method === 'GET' || request.method === 'HEAD')) {
-      const target = new URL('/topic.html', url.origin);
+      const target = new URL('/topic', url.origin);
       let id = topicMatch[1];
       try { id = decodeURIComponent(id); } catch { /* 保持原样 */ }
       target.search = `?id=${encodeURIComponent(id)}`;
@@ -1142,7 +1142,7 @@ export default {
     }
     const dailyMatch = url.pathname.match(/^\/daily\/(\d{4}-\d{2}-\d{2})\/?$/);
     if (dailyMatch && (request.method === 'GET' || request.method === 'HEAD')) {
-      const target = new URL('/daily.html', url.origin);
+      const target = new URL('/daily', url.origin);
       target.search = `?date=${dailyMatch[1]}`;
       return env.ASSETS.fetch(new Request(target.toString(), request));
     }
