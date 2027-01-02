@@ -4,7 +4,7 @@
 
 ## 两层界面
 
-- 人类浏览：HTML 页面（`/` 国际新闻、`/map` 资讯地图、`/gz` 广州24h、`/gov` 政务公开、`/weather` 众包气象、`/daily` 每日早报、`/rank` 排行、`/search` 全站搜索、`/sources` 来源与抓取状态、`/more` 更多入口、`/signal` 情报、`/audit` 审计）。支持 中文 / 粵 / EN 三种界面语言。
+- 人类浏览：HTML 页面（`/` 国际新闻、`/map` 资讯地图、`/gz` 广州24h、`/gov` 政务公开、`/weather` 众包气象、`/daily` 每日早报、`/rank` 排行、`/search` 全站搜索、`/sources` 来源与抓取状态、`/music` 音乐（世界电台地图 + 30 秒试听）、`/more` 更多入口、`/signal` 情报、`/audit` 审计）。支持 中文 / 粵 / EN 三种界面语言。
 - AI agent：MCP 端点 `https://news.unknow.one/mcp`
   - 传输：Streamable HTTP，JSON-RPC 2.0，无状态，无鉴权
   - 协议版本：2026-07-28（最新，无状态，`server/discover`）以及旧版 2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05（`initialize` 握手仍兼容）
@@ -53,6 +53,7 @@
 - `/data/daily/index.json` 每日早报归档索引（按日期 `/data/daily/YYYY-MM-DD.json`）
 - `/data/search_index.json` 站内统一搜索索引（news + gba + gov + topics）
 - `/data/sources.json` RSS 来源与最近一轮抓取状态（成功/失败、错误原因）
+- `/data/music.json` 世界电台目录（Radio Browser 公共目录，含经纬度、语言、标签、流地址）
 - `/data/news.json` 国际新闻（字段：`title` 原文标题、`zh_title` 中文、`yue_title` 粤语、`summary`/`zh_summary`/`yue_summary`；专名保留拉丁原文如 Trump）
 - `/data/signals.json` signals 层（schema 2.0.0）
 - `/data/signal.json` 情报条目（schema 2.0.0）

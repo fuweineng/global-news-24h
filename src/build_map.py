@@ -258,12 +258,24 @@ def main():
         })
 
     # 2. gba
+    # 注意：zhtb 频道会转载羊城晚报/央视/新华社等非珠海稿件，不能只按频道 city 码归到珠海。
+    # 顺序：先按标题摘要地名匹配（最具体）→ 再按媒体来源所在城市 → 仍无法判断则不定位。
     gba = load("data/gba_news.json", {}) or {}
     for a in gba.get("articles", []):
         total += 1
-        k = CITY_CODE.get(str(a.get("city") or "").lower())
+        src = str(a.get("source") or "")
+        sid = str(a.get("source_id") or "").lower()
+        text = " ".join(str(a.get(f) or "") for f in ("title", "zh_title", "summary", "zh_summary"))
+        k = match_place(text)
         if not k:
-            k = match_place(" ".join(str(a.get(f) or "") for f in ("title", "zh_title", "summary")))
+            if ("珠海" in src) or ("观海融媒" in src) or ("特区报" in src):
+                k = "zhuhai"
+            elif "中山" in src or sid == "zsnews":
+                k = "zhongshan"
+            elif ("广州" in src) or ("羊城晚报" in src) or ("南方" in src) or ("信息时报" in src) or ("新快报" in src) or (sid.startswith("dayoo_gz")):
+                k = "guangzhou"
+            elif ("广东" in src) or sid == "dayoo_gd":
+                k = "guangdong"
         if not k:
             continue
         located += 1
