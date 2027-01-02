@@ -1,8 +1,8 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2027-01-03T00:12:01+08:00",
- "as_of": "2027-01-03T00:12:01+08:00",
- "count": 1679,
+ "generated_at": "2027-01-03T00:26:15+08:00",
+ "as_of": "2027-01-03T00:26:15+08:00",
+ "count": 1685,
  "sections": [
   {
    "key": "macro",
@@ -665,8 +665,190 @@
   {
    "key": "security",
    "name": "安全漏洞",
-   "total": 378,
+   "total": 381,
    "items": [
+    {
+     "id": "sig-139fef578bb4a0f0",
+     "category": "security",
+     "kind": "signal",
+     "title": "Linux Kernel <= 6.18.71 / <= 7.3.11 / <= 7.4.0 -- Unguarded Division by Zero and Signed Overflow Panic in Rust Delta::div",
+     "summary": "Posted by Daniel Owens via Fulldisclosure on Jan 02 The Linux kernel s -- versions =7.4.0, =7.3.11, and =6.18.71 -- Rust time abstraction (`rust/kernel/time.rs`) implements `core::ops::Div` for its `Delta` duration type as a bare `self.value / rhs.value` on 64-bit architectures and an unguarded call",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/19",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-03T00:25:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/19",
+       "published_at": "2027-01-03T00:25:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/17",
+       "published_at": "2027-01-03T00:25:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/16",
+       "published_at": "2027-01-03T00:25:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/15",
+       "published_at": "2027-01-03T00:25:10+08:00"
+      }
+     ],
+     "source_count": 4,
+     "tags": [
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-60005f4f890b13f9",
+     "category": "security",
+     "kind": "signal",
+     "title": "Linux Kernel All Supported Versions -- Logitech HID++ Driver Copies Up to 57 Stale Transport-Buffer Bytes Into Short Synchronous Responses",
+     "summary": "Posted by Daniel Owens via Fulldisclosure on Jan 02 The Linux kernel s -- versions =7.4.0, =7.3.11, =6.18.71, =6.12.123, =6.6.166, and =6.1.196 -- Logitech Human Interface Device (HID)++ driver (`drivers/hid/hid-logitech-hidpp.c`) performs an unconditional `*answer = *report;` struct assignment -- c",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/18",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-03T00:25:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/18",
+       "published_at": "2027-01-03T00:25:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/84",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/83",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/82",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/81",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/86",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/85",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      },
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2026/Dec/89",
+       "published_at": "2027-01-02T00:10:10+08:00"
+      }
+     ],
+     "source_count": 8,
+     "tags": [
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-e409e41b0836b786",
+     "category": "security",
+     "kind": "signal",
+     "title": "Ruby on Rails <= 7.2.4 / <= 8.0.5 / <= 8.1.4.1 - Session Hijack and CSP Header Injection via Documented request.session.id Nonce Generator",
+     "summary": "Posted by Daniel Owens via Fulldisclosure on Jan 02 Ruby on Rails -- versions =8.1.4.1, =8.0.5, and =7.2.4 -- documents and ships `config.content_security_policy_nonce_generator = - (request) { request.session.id.to_s }` in both the Securing Rails Applications Guide (`guides/source/security.md`) and",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/14",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-03T00:25:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/14",
+       "published_at": "2027-01-03T00:25:10+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "oss"
+     ]
+    },
+    {
+     "id": "sig-07fb71e947833642",
+     "category": "security",
+     "kind": "signal",
+     "title": "CRuby (MRI) All Supported Versions -- Out-of-Bounds Read in st_general_foreach()",
+     "summary": "Posted by Daniel Owens via Fulldisclosure on Jan 02 CRuby (MRI) -- versions =3.3.14, =3.4.13, =4.0.10, and =4.1.0 -- contains a reachable out-of-bounds read in `st.c` s generic hash-table iterator, `st_general_foreach()`, that a purely Ruby-level finaliser can trigger without either a native extensi",
+     "url": "https://seclists.org/fulldisclosure/2027/Jan/13",
+     "source_name": "Full Disclosure",
+     "source_id": "seclists-fulldisc",
+     "published_at": "2027-01-03T00:25:10+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Full Disclosure",
+       "url": "https://seclists.org/fulldisclosure/2027/Jan/13",
+       "published_at": "2027-01-03T00:25:10+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163595",
+       "published_at": "2026-12-31T20:19:14+08:00"
+      },
+      {
+       "name": "oss-security 邮件列表",
+       "url": "https://seclists.org/oss-sec/2026/q4/1391",
+       "published_at": "2026-12-31T00:10:03+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114632",
+       "published_at": "2026-12-30T00:19:14+08:00"
+      }
+     ],
+     "source_count": 4,
+     "tags": [
+      "cve",
+      "oss"
+     ]
+    },
     {
      "id": "sig-cfa672a7d5b96081",
      "category": "security",
@@ -742,6 +924,11 @@
       },
       {
        "name": "NVD 严重/高危",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162954",
+       "published_at": "2026-12-31T22:19:16+08:00"
+      },
+      {
+       "name": "NVD 严重/高危",
        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162826",
        "published_at": "2026-12-31T01:18:22+08:00"
       },
@@ -754,16 +941,6 @@
        "name": "微软更新指南 MSRC",
        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69720",
        "published_at": "2026-12-31T00:10:15+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71999",
-       "published_at": "2026-12-30T17:18:20+08:00"
-      },
-      {
-       "name": "NVD 严重/高危",
-       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162589",
-       "published_at": "2026-12-30T16:19:26+08:00"
       },
       {
        "name": "NVD 严重/高危",
@@ -861,7 +1038,7 @@
        "published_at": "2026-12-29T02:25:28+08:00"
       }
      ],
-     "source_count": 35,
+     "source_count": 34,
      "tags": [
       "cve",
       "ms",
@@ -1638,137 +1815,6 @@
      "tags": [
       "unit42"
      ]
-    },
-    {
-     "id": "sig-95d00e6606e807f4",
-     "category": "security",
-     "kind": "signal",
-     "title": "1.1.1.1 Leaves Belgium: What About Your IoT Devices&#x3f;, (Tue, Dec 22nd)",
-     "summary": "Being based in Belgium, I&&#x23&#x3b;x26&#x3b;&#x23&#x3b;39&#x3b;m directly affected by the latest \"belgian joke\": Merely blocking a critical internet resource. From January 9, 2027, Cloudflare&#x27s public resolver (1.1.1.1) will stop giving valid answers to Belgian IP addresses&#x5b;1&#x5d;. The c",
-     "url": "https://isc.sans.edu/diary/rss/33648",
-     "source_name": "SANS ISC 日记",
-     "source_id": "sans-isc",
-     "published_at": "2027-01-03T00:10:13+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "SANS ISC 日记",
-       "url": "https://isc.sans.edu/diary/rss/33648",
-       "published_at": "2027-01-03T00:10:13+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "isc"
-     ]
-    },
-    {
-     "id": "sig-7e57e0a631b6d35b",
-     "category": "security",
-     "kind": "signal",
-     "title": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)",
-     "summary": "",
-     "url": "https://isc.sans.edu/diary/rss/33652",
-     "source_name": "SANS ISC 日记",
-     "source_id": "sans-isc",
-     "published_at": "2027-01-03T00:10:13+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "SANS ISC 日记",
-       "url": "https://isc.sans.edu/diary/rss/33652",
-       "published_at": "2027-01-03T00:10:13+08:00"
-      },
-      {
-       "name": "SANS ISC 日记",
-       "url": "https://isc.sans.edu/diary/rss/33660",
-       "published_at": "2027-01-03T00:10:13+08:00"
-      },
-      {
-       "name": "SANS ISC 日记",
-       "url": "https://isc.sans.edu/diary/rss/33646",
-       "published_at": "2027-01-01T00:10:09+08:00"
-      },
-      {
-       "name": "SANS ISC 日记",
-       "url": "https://isc.sans.edu/diary/rss/33642",
-       "published_at": "2026-12-30T00:10:12+08:00"
-      }
-     ],
-     "source_count": 4,
-     "tags": [
-      "isc"
-     ]
-    },
-    {
-     "id": "sig-148d684ced81d1e9",
-     "category": "security",
-     "kind": "signal",
-     "title": "Wireshark's Process Metadata Capture, (Wed, Dec 23rd)",
-     "summary": "Wireshark has a new feature: process metadata capture.&#xd;",
-     "url": "https://isc.sans.edu/diary/rss/33650",
-     "source_name": "SANS ISC 日记",
-     "source_id": "sans-isc",
-     "published_at": "2027-01-03T00:10:13+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "SANS ISC 日记",
-       "url": "https://isc.sans.edu/diary/rss/33650",
-       "published_at": "2027-01-03T00:10:13+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "isc"
-     ]
-    },
-    {
-     "id": "sig-cde9df20e81ea5dd",
-     "category": "security",
-     "kind": "signal",
-     "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
-     "summary": "Wireshark has a new, nifty feature: distribution statistics.&#xd;",
-     "url": "https://isc.sans.edu/diary/rss/33654",
-     "source_name": "SANS ISC 日记",
-     "source_id": "sans-isc",
-     "published_at": "2027-01-03T00:10:13+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "SANS ISC 日记",
-       "url": "https://isc.sans.edu/diary/rss/33654",
-       "published_at": "2027-01-03T00:10:13+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "isc"
-     ]
     }
    ]
   },
@@ -2100,6 +2146,11 @@
       },
       {
        "name": "Google News · WHO 疫情通报",
+       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNaGs3V3RuSWpxbGZzTXZSTXBJSUsxQVBvakdheUJDR2x4M3UyLVhWSFFyd2ppUG9FTVZ5Ui1TWnBKQjhJMGpMVHJwWG9lZ2RyTm9ocVR3czFxaVZONEpBcWJsZDNNQ0d4RUxGLUo5dEppNVhKT1lMd3JMbTlhRDljWHR4WEU2Sjg?oc=5",
+       "published_at": "2027-01-02T04:40:05+08:00"
+      },
+      {
+       "name": "Google News · WHO 疫情通报",
        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMk0wTjU5Q0dyT01nZjJQRmwyM2duellWaEN3T21XZEVqTTFiS1NEcGI1VU5kcU13eFk1RE81Sk9zQzJVbkdETTZzSnRiUlBuZTA2U2EtVEpIRmRUSEdpTURfaTJKR1c5dnlKV1F5Z3dTU051VGdGSi1tUnF2LXhIS3k5Mm5FQ1ZzcGtpZ3JBYXUtbE9HQVZzRF9EQTdLLU9qdHN6YnpEbXRWd9IBrwFBVV95cUxPTDFBd1dMazFiUGptc190MXpwanUwcVpjSkswdTJoMVdBcldya0ktbUM0OFpXeEpTRWV0Zlcxcl9QWlEyNWZNdUwtcXJOWDF4OWJqRzFWVGNsMEhHUnAyY1p6NWhvQjB1SGM3Zkpocnp5bGdrNUNfUW1SZ0NKVDZZQk54Q3NMU0o5T3ZFRmlDRVZzdnJMa2JMQWZjeG1WNHJQb2FqaDZmNldUSlktT1hZ?oc=5",
        "published_at": "2027-01-02T01:55:03+08:00"
       },
@@ -2134,7 +2185,7 @@
        "published_at": "2026-12-31T00:10:07+08:00"
       }
      ],
-     "source_count": 11,
+     "source_count": 12,
      "tags": [
       "gnews",
       "who"
@@ -2355,8 +2406,377 @@
   {
    "key": "tech",
    "name": "科技",
-   "total": 775,
+   "total": 778,
    "items": [
+    {
+     "id": "sig-2a8274057452e499",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Self-Host Weekly (6 November 2026)",
+     "summary": "10 Things I Love About Immich",
+     "url": "https://selfh.st/weekly/2026-11-06/",
+     "source_name": "selfh.st 自托管周报",
+     "source_id": "selfh-st",
+     "published_at": "2027-01-03T00:25:31+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-11-06/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-10-30/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-10-23/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-10-16/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-10-09/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-11-13/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-11-20/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-11-27/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-12-04/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-12-11/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-12-18/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-12-26/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2027-01-01/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      },
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/weekly/2026-10-02/",
+       "published_at": "2027-01-01T00:11:24+08:00"
+      }
+     ],
+     "source_count": 14,
+     "tags": [
+      "homelab"
+     ]
+    },
+    {
+     "id": "sig-7a05ad9877b07f62",
+     "category": "tech",
+     "kind": "signal",
+     "title": "2026 Self-Host User Survey Results",
+     "summary": "Visualized results across 6,200+ responses to 2026's annual user survey",
+     "url": "https://selfh.st/survey/2026-results/",
+     "source_name": "selfh.st 自托管周报",
+     "source_id": "selfh-st",
+     "published_at": "2027-01-03T00:25:31+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/survey/2026-results/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "homelab"
+     ]
+    },
+    {
+     "id": "sig-0c7d4baf3e01613d",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Self-Hosting Wrapped: Year-in-Review Tools",
+     "summary": "Year-in-review tools for your self-hosted services and stack",
+     "url": "https://selfh.st/post/wrapped-year-in-review/",
+     "source_name": "selfh.st 自托管周报",
+     "source_id": "selfh-st",
+     "published_at": "2027-01-03T00:25:31+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "selfh.st 自托管周报",
+       "url": "https://selfh.st/post/wrapped-year-in-review/",
+       "published_at": "2027-01-03T00:25:31+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "homelab"
+     ]
+    },
+    {
+     "id": "sig-594a17a784b25710",
+     "category": "tech",
+     "kind": "signal",
+     "title": "next-20261229: linux-next",
+     "summary": "Version: next-20261229 (linux-next) Released: 2026-12-29",
+     "url": "https://www.kernel.org/",
+     "source_name": "kernel.org 版本发布",
+     "source_id": "linux-kernel-releases",
+     "published_at": "2027-01-03T00:25:23+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "kernel.org 版本发布",
+       "url": "https://www.kernel.org/",
+       "published_at": "2027-01-03T00:25:23+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "kernel"
+     ]
+    },
+    {
+     "id": "sig-03be0a6d77e4bf69",
+     "category": "tech",
+     "kind": "signal",
+     "title": "How to use Docker Sandboxes with Zed and Claude Code",
+     "summary": "Run Claude Code in Zed inside Docker Sandboxes. Connect the sandbox over ACP so the agent builds and runs containers in a microVM, away from your host Docker.",
+     "url": "https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/",
+     "source_name": "Docker 博客",
+     "source_id": "docker-blog",
+     "published_at": "2027-01-03T00:25:22+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Docker 博客",
+       "url": "https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/",
+       "published_at": "2027-01-03T00:25:22+08:00"
+      },
+      {
+       "name": "Docker 博客",
+       "url": "https://www.docker.com/blog/docker-sandboxes-aider/",
+       "published_at": "2027-01-03T00:25:22+08:00"
+      },
+      {
+       "name": "Docker 博客",
+       "url": "https://www.docker.com/blog/docker-sandboxes-cline/",
+       "published_at": "2027-01-03T00:25:22+08:00"
+      }
+     ],
+     "source_count": 3,
+     "tags": [
+      "docker",
+      "stack"
+     ]
+    },
+    {
+     "id": "sig-9aa4d48057d93656",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Ito.ai is Joining Docker",
+     "summary": "Among the many reasons I was personally so excited to join Docker was it was clear to me that the company is determined to find and hire the best. Everywhere you look at Docker, you find innovative, fast-moving teams who know the developer space like the backs of their hands. They know what keeps de",
+     "url": "https://www.docker.com/blog/ito-ai-is-joining-docker/",
+     "source_name": "Docker 博客",
+     "source_id": "docker-blog",
+     "published_at": "2027-01-03T00:25:22+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Docker 博客",
+       "url": "https://www.docker.com/blog/ito-ai-is-joining-docker/",
+       "published_at": "2027-01-03T00:25:22+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "docker",
+      "stack"
+     ]
+    },
+    {
+     "id": "sig-414b6f6b9257f7ee",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Docker Sandboxes Now Come with Built-in Inference",
+     "summary": "Developers can now directly access leading open-weight models with no API keys to configure and no external inference accounts to manage.",
+     "url": "https://www.docker.com/blog/docker-sandboxes-built-in-inference/",
+     "source_name": "Docker 博客",
+     "source_id": "docker-blog",
+     "published_at": "2027-01-03T00:25:22+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Docker 博客",
+       "url": "https://www.docker.com/blog/docker-sandboxes-built-in-inference/",
+       "published_at": "2027-01-03T00:25:22+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "docker",
+      "stack"
+     ]
+    },
+    {
+     "id": "sig-4fb48a28d1ea1aa0",
+     "category": "tech",
+     "kind": "signal",
+     "title": "What we shipped on Docker Hub in 2026",
+     "summary": "Docker Hub is the world's largest container registry, serving more than 20 billion pulls a month. It is the default upstream source for teams building with containers, including those running production environments from their own registries. In 2026, coding agents got really good at building softwa",
+     "url": "https://www.docker.com/blog/what-we-shipped-on-docker-hub-in-2026/",
+     "source_name": "Docker 博客",
+     "source_id": "docker-blog",
+     "published_at": "2027-01-03T00:25:22+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Docker 博客",
+       "url": "https://www.docker.com/blog/what-we-shipped-on-docker-hub-in-2026/",
+       "published_at": "2027-01-03T00:25:22+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "docker",
+      "stack"
+     ]
+    },
+    {
+     "id": "sig-020ae5a193fc7f69",
+     "category": "tech",
+     "kind": "signal",
+     "title": "Blood language: More sweat and tears than proper benchmarking",
+     "summary": "Comments",
+     "url": "https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1",
+     "source_name": "Lobsters",
+     "source_id": "lobsters",
+     "published_at": "2027-01-03T00:25:06+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Lobsters",
+       "url": "https://gist.github.com/fschutt/f5004ca49686f72116dcb2ee999c2fb1",
+       "published_at": "2027-01-03T00:25:06+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "buzz"
+     ]
+    },
+    {
+     "id": "sig-4003de13ad72d5cc",
+     "category": "tech",
+     "kind": "signal",
+     "title": "oss-security - Secureboot bypass using shim >=15.7",
+     "summary": "Comments",
+     "url": "https://www.openwall.com/lists/oss-security/2027/01/02/2",
+     "source_name": "Lobsters",
+     "source_id": "lobsters",
+     "published_at": "2027-01-03T00:25:06+08:00",
+     "cvss": null,
+     "in_the_wild": false,
+     "region": {
+      "level": "global",
+      "name": "global",
+      "parents": []
+     },
+     "sources": [
+      {
+       "name": "Lobsters",
+       "url": "https://www.openwall.com/lists/oss-security/2027/01/02/2",
+       "published_at": "2027-01-03T00:25:06+08:00"
+      }
+     ],
+     "source_count": 1,
+     "tags": [
+      "buzz"
+     ]
+    },
     {
      "id": "sig-5564233772e6dfd4",
      "category": "tech",
@@ -2996,343 +3416,6 @@
      "tags": [
       "cn"
      ]
-    },
-    {
-     "id": "sig-72acd506bf36d9f2",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Security updates for Friday",
-     "summary": "Security updates have been issued by Debian (c-ares), Fedora (cri-tools1.35, cri-tools1.36, deluge, doctl, fastnetmon, helm3, kernel, opentofu, rapidyaml, syncthing, and trafficserver), Mageia (hivex), SUSE (ca-certificates-mozilla, cockpit, cosign, distribution, djvulibre, erlang, ffmpeg-4, firefox",
-     "url": "https://lwn.net/Articles/1116495/",
-     "source_name": "LWN 头条",
-     "source_id": "lwn-headlines",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1116495/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1116733/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1116900/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1117027/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1117143/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1117214/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1116405/",
-       "published_at": "2026-12-30T00:10:24+08:00"
-      }
-     ],
-     "source_count": 7,
-     "tags": [
-      "kernel"
-     ]
-    },
-    {
-     "id": "sig-68425a5e2dcab8e9",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Anacron backdoor discovered in Debian",
-     "summary": "Charlie Schaezlein reported a backdoor in anacron in Debian packages, affecting versions 2.3-46 through 2.3-53, that was added in December 2025 as a bug fix . His announcement contains details on the backdoor and a Python script to check if anacron is vulnerable. There is an updated package for Ubun",
-     "url": "https://lwn.net/Articles/1116500/",
-     "source_name": "LWN 头条",
-     "source_id": "lwn-headlines",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1116500/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "kernel"
-     ]
-    },
-    {
-     "id": "sig-63f1d092a70db3ff",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Ruby 4.1 released",
-     "summary": "As is customary, the Ruby project has made its annual Christmas release. Version&#160;4.1.0 of Ruby is now available. Notable changes in this release include reduced memory usage, post-quantum cryptography (PQC) support, better parallel execution, and performance improvements for ZJIT, the just-in-t",
-     "url": "https://lwn.net/Articles/1116502/",
-     "source_name": "LWN 头条",
-     "source_id": "lwn-headlines",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1116502/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1117144/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 2,
-     "tags": [
-      "kernel"
-     ]
-    },
-    {
-     "id": "sig-d8c2f3a88b651869",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Dynatron J25 4U AMD SP7 Cooler Quick Look",
-     "summary": "Today we are looking at Dynatron's towering 4U J25 cooler for socket SP7 processors. The sizeable cooler is able to remove up to 600 Watts of heat, allowing it handle AMD's most powerful Venice processors The post Dynatron J25 4U AMD SP7 Cooler Quick Look appeared first on ServeTheHome .",
-     "url": "https://www.servethehome.com/dynatron-j25-4u-amd-sp7-cooler-quick-look/",
-     "source_name": "ServeTheHome",
-     "source_id": "servethehome",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "ServeTheHome",
-       "url": "https://www.servethehome.com/dynatron-j25-4u-amd-sp7-cooler-quick-look/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "hardware"
-     ]
-    },
-    {
-     "id": "sig-39fc7c69048ffdbe",
-     "category": "tech",
-     "kind": "signal",
-     "title": "OpenSSH 10.7 released",
-     "summary": "OpenSSH 10.7 has been released with \" an unprecedented number of bug fixes \". This release also constitutes the OpenSSH project's initial response to the growing uncertainty about classical cryptography, especially Finite Field cryptography and Elliptic Curve cryptography in 256-bit prime fields. Ou",
-     "url": "https://lwn.net/Articles/1116736/",
-     "source_name": "LWN 头条",
-     "source_id": "lwn-headlines",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "LWN 头条",
-       "url": "https://lwn.net/Articles/1116736/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      },
-      {
-       "name": "Solidot 奇客",
-       "url": "https://www.solidot.org/story?sid=86280",
-       "published_at": "2026-12-30T00:10:24+08:00"
-      },
-      {
-       "name": "Lobsters",
-       "url": "https://www.openssh.org/releasenotes.html",
-       "published_at": "2026-12-30T00:10:07+08:00"
-      }
-     ],
-     "source_count": 3,
-     "tags": [
-      "buzz",
-      "cn",
-      "kernel"
-     ]
-    },
-    {
-     "id": "sig-85adee0a94ede8f8",
-     "category": "tech",
-     "kind": "signal",
-     "title": "SK hynix Starts Mass Production of 8-High HBM4E",
-     "summary": "SK hynix says that it has completed its HBM4E development and is in mass production of its 8-high HBM4E 32GB stacks The post SK hynix Starts Mass Production of 8-High HBM4E appeared first on ServeTheHome .",
-     "url": "https://www.servethehome.com/sk-hynix-starts-mass-production-of-8-high-hbm4e/",
-     "source_name": "ServeTheHome",
-     "source_id": "servethehome",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "ServeTheHome",
-       "url": "https://www.servethehome.com/sk-hynix-starts-mass-production-of-8-high-hbm4e/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "hardware"
-     ]
-    },
-    {
-     "id": "sig-37e16c0bb8b1f32d",
-     "category": "tech",
-     "kind": "signal",
-     "title": "A look ahead at health news to watch in 2027 after a brutal year with RFK Jr.",
-     "summary": "There's plenty to look forward to, despite RFK Jr.'s anti-vaccine agenda.",
-     "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
-     "source_name": "Ars Technica",
-     "source_id": "ars-technica",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Ars Technica",
-       "url": "https://arstechnica.com/health/2026/12/a-look-ahead-at-health-news-to-watch-in-2027-after-a-brutal-year-with-rfk-jr/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "news"
-     ]
-    },
-    {
-     "id": "sig-0c5099981d850270",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Eggs survive 13-meter drop thanks to sponge soaked in hydrogel",
-     "summary": "Five out of six times, the egg (including the yolk) was still intact after impact.",
-     "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
-     "source_name": "Ars Technica",
-     "source_id": "ars-technica",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Ars Technica",
-       "url": "https://arstechnica.com/science/2026/12/eggs-survive-13-meter-drop-thanks-to-sponge-soaked-in-hydrogel/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "news"
-     ]
-    },
-    {
-     "id": "sig-756dfa12d63995c2",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Politics overrules personal experience: partisanship and antidepressants",
-     "summary": "Reading people info on RFK Jr.'s statements makes an existing polarization worse.",
-     "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-     "source_name": "Ars Technica",
-     "source_id": "ars-technica",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "Ars Technica",
-       "url": "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "news"
-     ]
-    },
-    {
-     "id": "sig-4a0448d48e8329b4",
-     "category": "tech",
-     "kind": "signal",
-     "title": "Microsoft Azure HDv2 Hardware AMD EPYC 9006 Venice Node",
-     "summary": "We found the Microsoft Azure HDv2 hardware on display and wanted to give you a quick look at the new AMD EPYC 9006 node The post Microsoft Azure HDv2 Hardware AMD EPYC 9006 Venice Node appeared first on ServeTheHome .",
-     "url": "https://www.servethehome.com/microsoft-azure-hdv2-hardware-amd-epyc-9006-venice-node/",
-     "source_name": "ServeTheHome",
-     "source_id": "servethehome",
-     "published_at": "2027-01-03T00:10:29+08:00",
-     "cvss": null,
-     "in_the_wild": false,
-     "region": {
-      "level": "global",
-      "name": "global",
-      "parents": []
-     },
-     "sources": [
-      {
-       "name": "ServeTheHome",
-       "url": "https://www.servethehome.com/microsoft-azure-hdv2-hardware-amd-epyc-9006-venice-node/",
-       "published_at": "2027-01-03T00:10:29+08:00"
-      }
-     ],
-     "source_count": 1,
-     "tags": [
-      "hardware"
-     ]
     }
    ]
   }
@@ -3345,7 +3428,7 @@
    "ok": true,
    "error": null,
    "items": 24,
-   "seconds": 11.6
+   "seconds": 4.3
   },
   {
    "id": "oss-sec",
@@ -3363,7 +3446,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.9
+   "seconds": 2.0
   },
   {
    "id": "nvd-critical",
@@ -3372,7 +3455,7 @@
    "ok": true,
    "error": null,
    "items": 28,
-   "seconds": 10.5
+   "seconds": 17.0
   },
   {
    "id": "cisa-kev",
@@ -3381,7 +3464,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 4.3
+   "seconds": 3.2
   },
   {
    "id": "gnews-sec",
@@ -3390,7 +3473,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.2
+   "seconds": 1.9
   },
   {
    "id": "gnews-health-gd",
@@ -3398,8 +3481,8 @@
    "category": "health",
    "ok": true,
    "error": null,
-   "items": 10,
-   "seconds": 1.3
+   "items": 9,
+   "seconds": 1.4
   },
   {
    "id": "gnews-who",
@@ -3408,7 +3491,7 @@
    "ok": true,
    "error": null,
    "items": 24,
-   "seconds": 2.3
+   "seconds": 1.9
   },
   {
    "id": "techmeme",
@@ -3417,7 +3500,7 @@
    "ok": true,
    "error": null,
    "items": 12,
-   "seconds": 35.0
+   "seconds": 53.0
   },
   {
    "id": "hn",
@@ -3425,8 +3508,8 @@
    "category": "tech",
    "ok": true,
    "error": null,
-   "items": 22,
-   "seconds": 1.8
+   "items": 23,
+   "seconds": 3.0
   },
   {
    "id": "lobsters",
@@ -3435,7 +3518,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.2
+   "seconds": 0.9
   },
   {
    "id": "phoronix",
@@ -3444,7 +3527,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.7
+   "seconds": 1.4
   },
   {
    "id": "debian-dsa",
@@ -3453,7 +3536,7 @@
    "ok": true,
    "error": null,
    "items": 30,
-   "seconds": 1.7
+   "seconds": 1.3
   },
   {
    "id": "arch-advisory",
@@ -3462,7 +3545,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 3.3
+   "seconds": 3.0
   },
   {
    "id": "gentoo-glsa",
@@ -3471,7 +3554,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.9
+   "seconds": 0.8
   },
   {
    "id": "ghsa-critical",
@@ -3480,7 +3563,7 @@
    "ok": true,
    "error": null,
    "items": 4,
-   "seconds": 1.8
+   "seconds": 1.6
   },
   {
    "id": "rustsec",
@@ -3489,7 +3572,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.8
+   "seconds": 0.7
   },
   {
    "id": "cisa-advisories",
@@ -3498,7 +3581,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 6.5
+   "seconds": 5.3
   },
   {
    "id": "sans-isc",
@@ -3507,7 +3590,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.2
+   "seconds": 1.1
   },
   {
    "id": "seclists-fulldisc",
@@ -3516,7 +3599,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.4
+   "seconds": 1.1
   },
   {
    "id": "talos",
@@ -3525,7 +3608,7 @@
    "ok": true,
    "error": null,
    "items": 5,
-   "seconds": 2.5
+   "seconds": 1.8
   },
   {
    "id": "unit42",
@@ -3534,7 +3617,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.4
+   "seconds": 1.2
   },
   {
    "id": "securelist",
@@ -3543,7 +3626,7 @@
    "ok": false,
    "error": "RuntimeError: HTTPError: HTTP Error 403: Forbidden",
    "items": 0,
-   "seconds": 11.6
+   "seconds": 11.4
   },
   {
    "id": "mssecblog",
@@ -3552,7 +3635,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 4.3
+   "seconds": 3.7
   },
   {
    "id": "msrc",
@@ -3561,7 +3644,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 7.0
+   "seconds": 5.2
   },
   {
    "id": "schneier",
@@ -3570,7 +3653,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.1
+   "seconds": 1.7
   },
   {
    "id": "mozilla-sec",
@@ -3579,7 +3662,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.8
+   "seconds": 2.2
   },
   {
    "id": "anquanke",
@@ -3588,7 +3671,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 0.6
+   "seconds": 0.7
   },
   {
    "id": "xz-aliyun",
@@ -3597,7 +3680,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 0.4
+   "seconds": 0.5
   },
   {
    "id": "freebuf",
@@ -3615,7 +3698,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 0.9
   },
   {
    "id": "caddy-community",
@@ -3624,7 +3707,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 8.9
+   "seconds": 12.0
   },
   {
    "id": "caddy-releases",
@@ -3633,7 +3716,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 2.3
+   "seconds": 2.0
   },
   {
    "id": "redis-releases",
@@ -3642,7 +3725,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.3
+   "seconds": 0.9
   },
   {
    "id": "grafana-rel",
@@ -3660,7 +3743,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.9
+   "seconds": 2.7
   },
   {
    "id": "postgres-news",
@@ -3669,16 +3752,16 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.0
+   "seconds": 1.2
   },
   {
    "id": "docker-blog",
    "name": "Docker 博客",
    "category": "tech",
-   "ok": false,
-   "error": "RuntimeError: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
-   "items": 0,
-   "seconds": 10.5
+   "ok": true,
+   "error": null,
+   "items": 10,
+   "seconds": 3.3
   },
   {
    "id": "cloudflare-blog",
@@ -3696,7 +3779,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.8
+   "seconds": 1.6
   },
   {
    "id": "immich-rel",
@@ -3705,16 +3788,16 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 3.0
+   "seconds": 1.9
   },
   {
    "id": "selfh-st",
    "name": "selfh.st 自托管周报",
    "category": "tech",
-   "ok": false,
-   "error": "RuntimeError: URLError: <urlopen error _ssl.c:1012: The handshake operation timed out>",
-   "items": 0,
-   "seconds": 78.1
+   "ok": true,
+   "error": null,
+   "items": 15,
+   "seconds": 10.4
   },
   {
    "id": "jeffgeerling",
@@ -3723,7 +3806,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 2.9
+   "seconds": 0.9
   },
   {
    "id": "linux-kernel-releases",
@@ -3732,7 +3815,7 @@
    "ok": true,
    "error": null,
    "items": 9,
-   "seconds": 1.3
+   "seconds": 0.7
   },
   {
    "id": "lwn-headlines",
@@ -3741,7 +3824,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.8
+   "seconds": 1.3
   },
   {
    "id": "servethehome",
@@ -3750,7 +3833,7 @@
    "ok": true,
    "error": null,
    "items": 6,
-   "seconds": 0.9
+   "seconds": 1.1
   },
   {
    "id": "ars-technica",
@@ -3759,7 +3842,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.2
+   "seconds": 1.0
   },
   {
    "id": "simonwillison",
@@ -3768,7 +3851,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 23.9
+   "seconds": 11.6
   },
   {
    "id": "go-blog",
@@ -3777,7 +3860,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 7.1
+   "seconds": 29.2
   },
   {
    "id": "rust-blog",
@@ -3786,7 +3869,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 2.1
+   "seconds": 1.6
   },
   {
    "id": "github-blog",
@@ -3795,7 +3878,7 @@
    "ok": true,
    "error": null,
    "items": 10,
-   "seconds": 1.4
+   "seconds": 2.3
   },
   {
    "id": "solidot",
@@ -3831,7 +3914,7 @@
    "ok": true,
    "error": null,
    "items": 3,
-   "seconds": 1.4
+   "seconds": 0.9
   },
   {
    "id": "hko-warning",
@@ -3849,7 +3932,7 @@
    "ok": true,
    "error": null,
    "items": 1,
-   "seconds": 1.4
+   "seconds": 1.5
   },
   {
    "id": "who-news",
@@ -3858,7 +3941,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 3.9
+   "seconds": 3.0
   },
   {
    "id": "fed-press",
@@ -3867,7 +3950,7 @@
    "ok": true,
    "error": null,
    "items": 15,
-   "seconds": 1.1
+   "seconds": 0.6
   },
   {
    "id": "cointelegraph",
@@ -3876,7 +3959,7 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 1.4
+   "seconds": 2.5
   },
   {
    "id": "decrypt",
@@ -3903,14 +3986,14 @@
    "ok": true,
    "error": null,
    "items": 20,
-   "seconds": 4.0
+   "seconds": 3.5
   }
  ],
  "stats": {
-  "facts_in": 3199,
-  "clusters": 1693,
-  "items": 1679,
-  "ledger_rows": "13324→12419"
+  "facts_in": 3202,
+  "clusters": 1699,
+  "items": 1685,
+  "ledger_rows": "12569→12429"
  },
  "disclaimer": "信息按来源原文整理，不含建议；详情请查看原文链接。"
 }
