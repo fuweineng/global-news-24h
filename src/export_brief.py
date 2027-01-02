@@ -227,7 +227,7 @@ def pick(articles: list[dict], now: dt.datetime, window_h: float, limit: int) ->
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=3)
+    ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--window", type=float, default=30.0, help="回看小时数")
     ap.add_argument("--src", default=str(SRC))
     a = ap.parse_args()
