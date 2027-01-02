@@ -643,7 +643,11 @@
     }
   }
 
+  // 运行时覆盖：用户在页面上点了语言按钮后，URL 里旧的 ?lang= 不应再压过选择
+  var runtimeLang = null;
+
   function currentLang() {
+    if (runtimeLang) return runtimeLang;
     var rawUrl = readUrlLang();
     if (rawUrl) {
       var l = normalizeLang(rawUrl);
@@ -652,6 +656,7 @@
       if (LANGS.indexOf(low) !== -1 || low === 'zh-cn' || low === 'zh-hk') {
         writeStored(l);
       }
+      runtimeLang = l;
       return l;
     }
     var saved = readStored();
@@ -669,6 +674,7 @@
 
   function setLang(v) {
     var lang = normalizeLang(v);
+    runtimeLang = lang;
     writeStored(lang);
     applyHtmlLang(lang);
     try {

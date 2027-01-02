@@ -199,7 +199,7 @@
   // ── Topics ────────────────────────────────────
   function renderTopics() {
     if (!$topicsSection || !$topicsList) return;
-    if (!$topics || topics.length === 0) {
+    if (!topics || topics.length === 0) {
       $topicsSection.hidden = true;
       $topicsList.innerHTML = '';
       return;
