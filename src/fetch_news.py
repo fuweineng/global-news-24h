@@ -369,7 +369,10 @@ def _llm_translate_batch(texts):
         'messages': [
             {'role': 'system',
              'content': ('你是中文新闻编辑。把用户给出的英文新闻标题逐条翻译成简洁、中立、'
-                         '不夸张的中文标题。必须只输出 JSON 对象 {"translations": ["...", ...]}，'
+                         '不夸张的中文标题。不要用疑问式或悬念式标题（不要以「？」结尾，'
+                         '不要写「答案意外」「真相是」之类）；原标题是疑问式时，尽量改写为直接陈述事实的句子。'
+                         '专有名词保留原文拉丁拼写（如 Trump、Apple、Nvidia，不写 特朗普/苹果/英伟达）。'
+                         '必须只输出 JSON 对象 {"translations": ["...", ...]}，'
                          '数组长度与输入完全一致，不要解释。')},
             {'role': 'user', 'content': json.dumps({'titles': texts}, ensure_ascii=False)},
         ],

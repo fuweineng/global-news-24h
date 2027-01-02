@@ -239,7 +239,9 @@ def main() -> int:
     data = json.loads(src.read_text("utf-8"))
     articles = data.get("articles") or []
     # 2026-11-16：并入大洋网（广州日报）本地稿——广东省内 RSS 全死，只能抓频道列表页
-    dayoo = ROOT / "data" / "dayoo.json"
+    dayoo = ROOT / "data" / "gba_news.json"
+    if not dayoo.exists():
+        dayoo = ROOT / "data" / "dayoo.json"
     if dayoo.exists():
         try:
             extra = (json.loads(dayoo.read_text("utf-8")) or {}).get("articles") or []

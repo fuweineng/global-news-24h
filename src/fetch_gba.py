@@ -121,7 +121,15 @@ def parse_zsnews_list(html: str) -> list[dict]:
         m = re.search(r'<a class="l-list-title"[^>]*href="([^"]+)"[^>]*?(?:title="([^"]*)")?[^>]*>(.*?)</a>', block, re.S)
         if not m:
             continue
-        url = m.group(1) if m.group(1).startswith("http") else "https:" + m.group(1)
+        raw_url = m.group(1).strip()
+        if raw_url.startswith("http"):
+            url = raw_url
+        elif raw_url.startswith("//"):
+            url = "https:" + raw_url
+        elif raw_url.startswith("/"):
+            url = "https://www.zsnews.cn" + raw_url
+        else:
+            url = "https://www.zsnews.cn/" + raw_url
         title = clean_text(m.group(2) or m.group(3))
         if len(re.sub(r"[^\u4e00-\u9fff]", "", title)) < 6:
             continue
