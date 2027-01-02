@@ -389,7 +389,9 @@ def source_texts(article):
 
     zh_summary = article.get('zh_summary') or ''
     summary = article.get('summary') or ''
-    src_summary = zh_summary if is_chinese(zh_summary) else summary
+    # 中英混排的中文摘要（如「Draper 伤后…缺席 Australian Open」）可能过不了 is_chinese 的占比阈值；
+    # 只要含汉字就用它，避免 summary 为空时整条摘要被跳过。
+    src_summary = zh_summary if (is_chinese(zh_summary) or any('\u4e00' <= c <= '\u9fff' for c in zh_summary)) else summary
     src_summary = ' '.join(str(src_summary).split())
     return src_title, src_summary
 
